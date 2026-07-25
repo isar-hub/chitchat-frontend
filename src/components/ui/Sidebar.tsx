@@ -74,7 +74,8 @@ export function Sidebar({ isOpen, onClose, initialTab = 'friends' }: SidebarProp
     navigate(`/chat/friend/${friendId}`);
   };
 
-  const handleAddFromHistory = (entry: typeof recentMatches[number]) => {
+  const handleAddFromHistory = (e: React.MouseEvent, entry: typeof recentMatches[number]) => {
+    e.stopPropagation();
     if (!user) return;
     sendFriendRequest(
       user.uid,
@@ -280,7 +281,12 @@ export function Sidebar({ isOpen, onClose, initialTab = 'friends' }: SidebarProp
                 {recentMatches.map(entry => {
                   const status = getRelationStatus(entry.partnerId);
                   return (
-                    <div key={entry.id} className="flex items-center gap-3 bg-white/3 border border-white/5 p-3 rounded-2xl">
+                    <div
+                      key={entry.id}
+                      role="button"
+                      onClick={() => handleOpenFriendChat(entry.partnerId)}
+                      className="cursor-pointer w-full flex items-center gap-3 bg-white/3 border border-white/5 p-3 rounded-2xl hover:bg-white/5 hover:border-white/10 transition-colors"
+                    >
                       <div className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-white shrink-0 overflow-hidden">
                         {entry.profileImageUrl
                           ? <img src={entry.profileImageUrl} alt="avatar" className="w-full h-full object-cover" />
@@ -305,7 +311,7 @@ export function Sidebar({ isOpen, onClose, initialTab = 'friends' }: SidebarProp
                         </span>
                       ) : (
                         <button
-                          onClick={() => handleAddFromHistory(entry)}
+                          onClick={(e) => handleAddFromHistory(e, entry)}
                           className="px-3 py-1.5 rounded-lg bg-primary/20 border border-primary/30 text-primary text-xs font-semibold hover:bg-primary/30 transition-colors flex items-center gap-1 shrink-0"
                         >
                           <UserPlus size={12} />
