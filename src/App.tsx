@@ -34,14 +34,14 @@ function RequireAuth({ children }: { children: ReactNode }) {
       attachListeners(user.uid);
       return () => detachListeners(user.uid);
     }
-  }, [user?.uid]);
+  }, [user?.uid, attachListeners, detachListeners]);
 
   useEffect(() => {
     if (user?.uid) {
       attachMatchHistory(user.uid);
       return () => detachMatchHistory(user.uid);
     }
-  }, [user?.uid]);
+  }, [user?.uid, attachMatchHistory, detachMatchHistory]);
 
   if (!initialized) return <LoadingScreen />;
   if (!user) return <Navigate to="/" replace />;

@@ -43,8 +43,9 @@ export function AvatarPickerModal({ isOpen, hasCustomAvatar, onClose, onSaved, o
       await setDoc(doc(firestore, 'users', user.uid), { profileImageUrl: url }, { merge: true });
       onAvatarResolved?.(url);
       onSaved();
-    } catch (err: any) {
-      setError(err?.message || 'Upload failed. Please try again.');
+    } catch (err) {
+      const error = err as Error;
+      setError(error.message || 'Upload failed. Please try again.');
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';

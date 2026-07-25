@@ -12,7 +12,7 @@ const { mockPush, mockOff, mockRemove } = vi.hoisted(() => ({
 }));
 
 vi.mock('firebase/database', () => ({
-  ref:              vi.fn((db: any, path?: string) => ({ _path: path ?? '' })),
+  ref:              vi.fn((db: unknown, path?: string) => ({ _path: path ?? '' })),
   push:             mockPush,
   onValue:          vi.fn(),
   onDisconnect:     vi.fn(() => ({ remove: vi.fn(() => Promise.resolve()) })),
@@ -38,7 +38,7 @@ vi.mock('firebase/auth', () => ({
 }));
 
 vi.mock('firebase/firestore', () => ({
-  doc:    vi.fn((db: any, col: string, id: string) => ({ _col: col, _id: id })),
+  doc:    vi.fn((db: unknown, col: string, id: string) => ({ _col: col, _id: id })),
   setDoc: vi.fn(() => Promise.resolve()),
 }));
 
@@ -136,7 +136,7 @@ describe('Regression #11 — message capped at 2000 chars', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 describe('Regression #10 — timestamp fallback is "Just now"', () => {
   it('null timestamp produces "Just now"', () => {
-    const m = { timestamp: null } as any;
+    const m = { timestamp: null as number | null };
     const time = m.timestamp
       ? new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       : 'Just now';
@@ -162,7 +162,7 @@ describe('Regression #4 — disconnect() removes .info/connected listener', () =
   it('disconnect calls off() with .info/connected path', () => {
     useChatStore.setState({ userId: 'u1', isConnected: true });
     useChatStore.getState().disconnect();
-    const paths = mockOff.mock.calls.map((c: any[]) => c[0]?._path).filter(Boolean);
+    const paths = mockOff.mock.calls.map(c => (c[0] as { _path?: string })?._path).filter(Boolean);
     expect(paths).toContain('.info/connected');
   });
 });

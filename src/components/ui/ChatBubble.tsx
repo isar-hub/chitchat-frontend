@@ -14,10 +14,9 @@ interface ChatBubbleProps {
   viewed?: boolean;
   onView?: () => void;
   time?: string;
-  partnerName?: string;
 }
 
-export function ChatBubble({ type, message, imageUrl, videoUrl, viewOnce, viewed, onView, time, partnerName }: ChatBubbleProps) {
+export function ChatBubble({ type, message, imageUrl, videoUrl, viewOnce, viewed, onView, time }: ChatBubbleProps) {
   const [showViewer, setShowViewer] = useState(false);
 
   if (type === 'system') {

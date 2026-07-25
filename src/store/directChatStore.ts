@@ -12,6 +12,7 @@ export interface DirectMessage {
   viewed?: boolean;
   from: 'user' | 'partner';
   time: string;
+  timestamp: number;
 }
 
 interface DirectChatState {
@@ -63,8 +64,9 @@ export const useDirectChatStore = create<DirectChatState>((set, get) => ({
               time: m.timestamp
                 ? new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                 : 'Just now',
+              timestamp: m.timestamp || Date.now(),
             };
-          }).sort((a, b) => a.id.localeCompare(b.id))
+          }).sort((a, b) => a.timestamp - b.timestamp)
         : [];
       set({ messages: msgs });
     });

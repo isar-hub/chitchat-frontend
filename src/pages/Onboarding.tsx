@@ -25,7 +25,7 @@ export default function Onboarding() {
       setMyGender(gender!);
       await continueAsGuest();
       navigate('/desktop');
-    } catch (err: any) {
+    } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setSigningIn(false);
@@ -40,9 +40,10 @@ export default function Onboarding() {
       setMyGender(gender!);
       await signInWithGoogle();
       navigate('/desktop');
-    } catch (err: any) {
+    } catch (err) {
+      const error = err as { code?: string; message?: string };
       // Ignore user-cancelled popup — not an error worth showing
-      if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
+      if (error?.code !== 'auth/popup-closed-by-user' && error?.code !== 'auth/cancelled-popup-request') {
         setError(getErrorMessage(err));
       }
     } finally {
@@ -175,8 +176,9 @@ export default function Onboarding() {
   );
 }
 
-function getErrorMessage(err: any): string {
-  switch (err?.code) {
+function getErrorMessage(err: unknown): string {
+  const error = err as { code?: string; message?: string } | null;
+  switch (error?.code) {
     case 'auth/network-request-failed':
       return 'No internet connection. Please check your network and try again.';
     case 'auth/too-many-requests':

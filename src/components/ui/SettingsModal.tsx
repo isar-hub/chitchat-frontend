@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { X, ChevronLeft, User, Link2, Lock, Ban, Search } from 'lucide-react';
-import { useAuthStore } from '@/store/authStore';
-import { firestore } from '@/lib/firebase';
-import { doc, getDoc } from 'firebase/firestore';
-import { resolveAvatarUrl } from '@/lib/avatars';
-import { ProfileSettingsPanel } from '@/components/ui/settings/ProfileSettingsPanel';
-import { AccountSettingsPanel } from '@/components/ui/settings/AccountSettingsPanel';
-import { PrivacySettingsPanel } from '@/components/ui/settings/PrivacySettingsPanel';
-import { BlockedSettingsPanel } from '@/components/ui/settings/BlockedSettingsPanel';
+import React, { useState } from "react";
+import { X, ChevronLeft, User, Link2, Lock, Ban, Search } from "lucide-react";
+import { useAuthStore } from "@/store/authStore";
+import { firestore } from "@/lib/firebase";
+import { doc, getDoc, type DocumentData } from "firebase/firestore";
+import { resolveAvatarUrl } from "@/lib/avatars";
+import { ProfileSettingsPanel } from "@/components/ui/settings/ProfileSettingsPanel";
+import { AccountSettingsPanel } from "@/components/ui/settings/AccountSettingsPanel";
+import { PrivacySettingsPanel } from "@/components/ui/settings/PrivacySettingsPanel";
+import { BlockedSettingsPanel } from "@/components/ui/settings/BlockedSettingsPanel";
 
-type View = 'root' | 'profile' | 'account' | 'privacy' | 'blocked';
+type View = "root" | "profile" | "account" | "privacy" | "blocked";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -17,42 +17,74 @@ interface SettingsModalProps {
   onSaved?: () => void;
 }
 
-const MENU_ITEMS: { id: View; label: string; subtitle: string; icon: React.ReactNode }[] = [
-  { id: 'profile', label: 'Profile', subtitle: 'avatars, username, interest', icon: <User size={20} /> },
-  { id: 'account', label: 'Account', subtitle: 'Linked Accounts', icon: <Link2 size={20} /> },
-  { id: 'privacy', label: 'Privacy', subtitle: 'account delete, friend Request', icon: <Lock size={20} /> },
-  { id: 'blocked', label: 'Blocked', subtitle: 'Unblock-list,unblock', icon: <Ban size={20} /> },
+const MENU_ITEMS: {
+  id: View;
+  label: string;
+  subtitle: string;
+  icon: React.ReactNode;
+}[] = [
+  {
+    id: "profile",
+    label: "Profile",
+    subtitle: "avatars, username, interest",
+    icon: <User size={20} />,
+  },
+  {
+    id: "account",
+    label: "Account",
+    subtitle: "Linked Accounts",
+    icon: <Link2 size={20} />,
+  },
+  {
+    id: "privacy",
+    label: "Privacy",
+    subtitle: "account delete, friend Request",
+    icon: <Lock size={20} />,
+  },
+  {
+    id: "blocked",
+    label: "Blocked",
+    subtitle: "Unblock-list,unblock",
+    icon: <Ban size={20} />,
+  },
 ];
 
 const TITLES: Record<View, string> = {
-  root: 'settings',
-  profile: 'Profile',
-  account: 'Account',
-  privacy: 'Privacy',
-  blocked: 'Blocked',
+  root: "settings",
+  profile: "Profile",
+  account: "Account",
+  privacy: "Privacy",
+  blocked: "Blocked",
 };
 
-export function SettingsModal({ isOpen, onClose, onSaved }: SettingsModalProps) {
+export function SettingsModal({
+  isOpen,
+  onClose,
+  onSaved,
+}: SettingsModalProps) {
   const { user } = useAuthStore();
-  const [view, setView] = useState<View>('root');
-  const [search, setSearch] = useState('');
-  const [profile, setProfile] = useState<any>(null);
+  const [view, setView] = useState<View>("root");
+  const [search, setSearch] = useState("");
+  const [profile, setProfile] = useState<DocumentData | null>(null);
 
   const fetchProfile = () => {
     if (!user) return;
-    getDoc(doc(firestore, 'users', user.uid))
-      .then((snap) => { if (snap.exists()) setProfile(snap.data()); })
+    getDoc(doc(firestore, "users", user.uid))
+      .then((snap) => {
+        if (snap.exists()) setProfile(snap.data());
+      })
       .catch(() => {});
   };
 
-  useEffect(() => {
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (isOpen) {
-      setView('root');
-      setSearch('');
+      setView("root");
+      setSearch("");
       fetchProfile();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, user]);
+  }
 
   if (!isOpen) return null;
 
@@ -64,7 +96,7 @@ export function SettingsModal({ isOpen, onClose, onSaved }: SettingsModalProps) 
   const filteredItems = MENU_ITEMS.filter(
     (item) =>
       item.label.toLowerCase().includes(search.toLowerCase()) ||
-      item.subtitle.toLowerCase().includes(search.toLowerCase())
+      item.subtitle.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -74,32 +106,43 @@ export function SettingsModal({ isOpen, onClose, onSaved }: SettingsModalProps) 
       <div className="bg-[#6B1A3B] w-full rounded-t-3xl pt-6 pb-8 px-6 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom-full duration-300 max-h-[85vh] overflow-y-auto no-scrollbar">
         {/* Header */}
         <div className="flex items-center justify-center relative mb-6">
-          {view !== 'root' && (
+          {view !== "root" && (
             <button
-              onClick={() => setView('root')}
+              onClick={() => setView("root")}
               className="absolute left-0 text-white/70 hover:text-white transition-colors"
             >
               <ChevronLeft size={22} />
             </button>
           )}
           <h2 className="text-white text-xl font-bold">{TITLES[view]}</h2>
-          <button onClick={onClose} className="absolute right-0 text-white/70 hover:text-white transition-colors">
+          <button
+            onClick={onClose}
+            className="absolute right-0 text-white/70 hover:text-white transition-colors"
+          >
             <X size={22} />
           </button>
         </div>
 
-        {view === 'root' && (
+        {view === "root" && (
           <>
             {/* Avatar + username */}
             <div className="flex flex-col items-center mb-6">
               <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#D83D75] p-[2px] mb-2 bg-[#4A1128]">
                 {resolveAvatarUrl(profile) ? (
-                  <img src={resolveAvatarUrl(profile)!} alt="avatar" className="w-full h-full object-cover rounded-full" />
+                  <img
+                    src={resolveAvatarUrl(profile)!}
+                    alt="avatar"
+                    className="w-full h-full object-cover rounded-full"
+                  />
                 ) : (
-                  <div className="w-full h-full rounded-full flex items-center justify-center text-2xl bg-[#2D5A9E]">👻</div>
+                  <div className="w-full h-full rounded-full flex items-center justify-center text-2xl bg-[#2D5A9E]">
+                    👻
+                  </div>
                 )}
               </div>
-              <p className="text-white font-semibold">{profile?.username || 'User'}</p>
+              <p className="text-white font-semibold">
+                {profile?.username || "User"}
+              </p>
             </div>
 
             {/* Search */}
@@ -129,16 +172,24 @@ export function SettingsModal({ isOpen, onClose, onSaved }: SettingsModalProps) 
                 </button>
               ))}
               {filteredItems.length === 0 && (
-                <p className="text-white/40 text-sm text-center py-6">No settings found.</p>
+                <p className="text-white/40 text-sm text-center py-6">
+                  No settings found.
+                </p>
               )}
             </div>
           </>
         )}
 
-        {view === 'profile' && <ProfileSettingsPanel profile={profile} onSaved={handleChildSaved} />}
-        {view === 'account' && <AccountSettingsPanel />}
-        {view === 'privacy' && <PrivacySettingsPanel profile={profile} onDeleted={onClose} />}
-        {view === 'blocked' && user && <BlockedSettingsPanel userId={user.uid} />}
+        {view === "profile" && (
+          <ProfileSettingsPanel profile={profile} onSaved={handleChildSaved} />
+        )}
+        {view === "account" && <AccountSettingsPanel />}
+        {view === "privacy" && (
+          <PrivacySettingsPanel profile={profile} onDeleted={onClose} />
+        )}
+        {view === "blocked" && user && (
+          <BlockedSettingsPanel userId={user.uid} />
+        )}
       </div>
     </div>
   );

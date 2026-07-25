@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { firestore } from '@/lib/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, type DocumentData } from 'firebase/firestore';
 import { cn } from '@/lib/utils';
 
 interface PrivacySettingsPanelProps {
-  profile: any;
+  profile: DocumentData | null;
   onDeleted: () => void;
 }
 
@@ -39,8 +39,9 @@ export function PrivacySettingsPanel({ profile, onDeleted }: PrivacySettingsPane
       await logout();
       onDeleted();
       navigate('/');
-    } catch (err: any) {
-      setError(err?.message || 'Failed to delete account. Please try again.');
+    } catch (err) {
+      const error = err as Error;
+      setError(error.message || 'Failed to delete account. Please try again.');
       setDeleting(false);
     }
   };

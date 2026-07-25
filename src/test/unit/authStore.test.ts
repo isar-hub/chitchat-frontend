@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // ── vi.hoisted: variables available before vi.mock hoisting ───────────────────
-const { mockSetDoc, mockDoc, mockOnAuthStateChanged, mockSignInWithPopup, mockSignInAnonymously, mockSignOut } =
+const { mockSetDoc, mockDoc, mockGetDoc, mockOnAuthStateChanged, mockSignInWithPopup, mockSignInAnonymously, mockSignOut } =
   vi.hoisted(() => ({
     mockSetDoc:             vi.fn(() => Promise.resolve()),
-    mockDoc:                vi.fn((db: any, col: string, id: string) => ({ _col: col, _id: id })),
+    mockDoc:                vi.fn((db: unknown, col: string, id: string) => ({ _col: col, _id: id })),
+    mockGetDoc:             vi.fn(() => Promise.resolve({ exists: () => false, data: () => null })),
     mockOnAuthStateChanged: vi.fn(),
     mockSignInWithPopup:    vi.fn(),
     mockSignInAnonymously:  vi.fn(),
@@ -22,12 +23,17 @@ vi.mock('firebase/auth', () => ({
 vi.mock('firebase/firestore', () => ({
   doc:    mockDoc,
   setDoc: mockSetDoc,
+  getDoc: mockGetDoc,
 }));
 
 vi.mock('../../lib/firebase', () => ({
   auth:          { _mock: true },
   googleProvider: {},
   firestore:     { _mock: true },
+}));
+
+vi.mock('../../lib/usernameGenerator', () => ({
+  generateUniqueUsername: vi.fn(() => Promise.resolve('MockGuestName')),
 }));
 
 import { useAuthStore } from '../../store/authStore';

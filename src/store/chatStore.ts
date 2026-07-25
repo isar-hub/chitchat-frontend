@@ -15,6 +15,7 @@ export interface ChatMessage {
   publicId?: string;
   from: 'user' | 'partner' | 'system';
   time: string;
+  timestamp: number;
 }
 
 interface ChatState {
@@ -34,7 +35,7 @@ interface ChatState {
   sendMessage: (text: string, imageUrl?: string, videoUrl?: string, viewOnce?: boolean, publicId?: string) => void;
   markMessageViewed: (messageId: string) => void;
   skipChat: () => void;
-  addMessage: (msg: Omit<ChatMessage, 'id' | 'time'>) => void;
+  addMessage: (msg: Omit<ChatMessage, 'id' | 'time' | 'timestamp'>) => void;
   clearChat: () => void;
   setTyping: (isTyping: boolean) => void;
 }
@@ -154,7 +155,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
             id: Date.now().toString(),
             text: `you're connected with ${matchData.partnerName || 'Stranger'}`,
             from: 'system',
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            timestamp: Date.now(),
           }]
         });
 
@@ -196,13 +198,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
                 time: m.timestamp
                   ? new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                   : 'Just now',
+                timestamp: m.timestamp || Date.now(),
               };
             });
             set((state) => ({
               messages: [
                 ...state.messages.filter(m => m.from === 'system'),
                 ...formattedMessages
-              ].sort((a, b) => a.id.localeCompare(b.id))
+              ].sort((a, b) => a.timestamp - b.timestamp)
             }));
           }
         });
@@ -235,7 +238,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
           offChatListeners(prevChatId, prevPartnerId);
           const publicIds = get().messages.map(m => m.publicId).filter(Boolean) as string[];
           cleanupRandomChatMedia(publicIds);
-          remove(ref(database, `active_chats/${prevChatId}`)).catch(() => {});
           set({
             isMatched: false,
             partnerName: null,
@@ -360,7 +362,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
       const publicIds = get().messages.map(m => m.publicId).filter(Boolean) as string[];
       cleanupRandomChatMedia(publicIds);
-      remove(ref(database, `active_chats/${currentChatId}`)).catch(() => {});
 
       set({ isMatched: false, partnerName: null, partnerTyping: false, currentChatId: null, partnerId: null, partnerOnline: true });
       get().addMessage({ text: 'You skipped this chat', from: 'system' });
@@ -368,10 +369,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
   },
 
   addMessage: (msg) => {
+    const now = Date.now();
     const newMessage: ChatMessage = {
       ...msg,
-      id: Date.now().toString() + Math.random().toString(36).substring(7),
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      id: now.toString() + Math.random().toString(36).substring(7),
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: now,
     };
     set((state) => ({ messages: [...state.messages, newMessage] }));
   },

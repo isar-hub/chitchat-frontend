@@ -17,8 +17,13 @@ export function MediaPreviewModal({ file, isUploading, onSend, onCancel }: Media
 
   useEffect(() => {
     const url = URL.createObjectURL(file);
-    setObjectUrl(url);
-    return () => URL.revokeObjectURL(url);
+    const frameId = requestAnimationFrame(() => {
+      setObjectUrl(url);
+    });
+    return () => {
+      cancelAnimationFrame(frameId);
+      URL.revokeObjectURL(url);
+    };
   }, [file]);
 
   const handleSend = () => {

@@ -57,7 +57,7 @@ export const useAuthStore = create<AuthState>((set, get) => {
             const storedGender = snap.data()?.gender;
             if (storedGender) set({ myGender: storedGender });
           }
-        } catch (_) {
+        } catch {
           // Non-critical — Chat will still work, gender just falls back to 'others'
         }
       }

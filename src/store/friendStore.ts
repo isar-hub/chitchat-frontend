@@ -52,15 +52,18 @@ interface FriendState {
   getRelationStatus: (otherId: string) => RelationStatus;
 }
 
-function mapRecord<T extends FriendProfile>(data: Record<string, any> | null, extraKey: 'addedAt' | 'sentAt'): (T & { id: string })[] {
+function mapRecord<T extends FriendProfile>(data: Record<string, unknown> | null, extraKey: 'addedAt' | 'sentAt'): (T & { id: string })[] {
   if (!data) return [];
-  return Object.keys(data).map(id => ({
-    id,
-    username: data[id]?.username || 'User',
-    profileImageUrl: data[id]?.profileImageUrl ?? null,
-    gender: data[id]?.gender || 'others',
-    [extraKey]: data[id]?.[extraKey] || 0,
-  } as T & { id: string }));
+  return Object.keys(data).map(id => {
+    const item = data[id] as Record<string, unknown> | null;
+    return {
+      id,
+      username: (item?.username as string) || 'User',
+      profileImageUrl: (item?.profileImageUrl as string | null) ?? null,
+      gender: (item?.gender as string) || 'others',
+      [extraKey]: (item?.[extraKey] as number) || 0,
+    } as unknown as T & { id: string };
+  });
 }
 
 export const useFriendStore = create<FriendState>((set, get) => ({
@@ -151,7 +154,7 @@ export const useFriendStore = create<FriendState>((set, get) => ({
 
   propagateProfileUpdate: (myUid, profile) => {
     const { friends, incomingRequests, outgoingRequests } = get();
-    const updates: Record<string, any> = {};
+    const updates: Record<string, unknown> = {};
 
     // Each of these paths stores a denormalized snapshot of MY profile as seen
     // by someone else — update just the profile fields, leaving addedAt/sentAt alone.

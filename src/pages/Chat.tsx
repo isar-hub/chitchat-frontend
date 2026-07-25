@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Menu, MoreVertical, Camera, ArrowUp, X, Loader2, User, Users, Smile, Mic, UserPlus, Check } from 'lucide-react';
+import { Menu, MoreVertical, Camera, ArrowUp, X, User, Users, Smile, Mic, UserPlus, Check } from 'lucide-react';
 import { ChatBubble } from '@/components/ui/ChatBubble';
 import { Sidebar } from '@/components/ui/Sidebar';
 import { ProfileModal } from '@/components/ui/ProfileModal';
@@ -12,8 +12,8 @@ import { useAuthStore } from '../store/authStore';
 import { useFriendStore, type RelationStatus } from '../store/friendStore';
 import { uploadToCloudinary } from '@/lib/cloudinary';
 import { database, firestore } from '@/lib/firebase';
-import { ref, set as firebaseSet, push as firebasePush, serverTimestamp } from 'firebase/database';
-import { doc, getDoc } from 'firebase/firestore';
+import { ref, set as firebaseSet, push as firebasePush } from 'firebase/database';
+import { doc, getDoc, type DocumentData } from 'firebase/firestore';
 import { resolveAvatarUrl } from '@/lib/avatars';
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ type Phase = 'idle' | 'searching' | 'chatting' | 'ended';
 
 export default function Chat() {
   const location = useLocation();
-  const locationState = location.state as any;
+  const locationState = location.state as { phase?: Phase; queueParams?: { gender: string; interest: string; vibes: string[] } } | null;
 
   const [message, setMessage] = useState('');
   const [typingTimeout, setTypingTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
@@ -220,6 +220,33 @@ export default function Chat() {
   const { myGender, user } = useAuthStore();
   const { sendFriendRequest, getRelationStatus, incomingRequests } = useFriendStore();
 
+  // Render-time state adjustments to avoid useEffect and Cascading Renders
+  const [prevPartnerId, setPrevPartnerId] = useState<string | null>(null);
+  if (partnerId && partnerId !== prevPartnerId) {
+    setPrevPartnerId(partnerId);
+    setLastPartnerId(partnerId);
+    setLastPartnerName(partnerName);
+  }
+
+  const [prevIsMatched, setPrevIsMatched] = useState(isMatched);
+  if (isMatched !== prevIsMatched) {
+    setPrevIsMatched(isMatched);
+    if (isMatched) {
+      setPhase('chatting');
+    } else if (phase === 'chatting') {
+      setPhase('ended');
+    }
+  }
+
+  const [prevIsMenuOpen, setPrevIsMenuOpen] = useState(isMenuOpen);
+  if (isMenuOpen !== prevIsMenuOpen) {
+    setPrevIsMenuOpen(isMenuOpen);
+    if (!isMenuOpen) {
+      setMenuAction('none');
+      setMenuMsg('');
+    }
+  }
+
   // Connect on mount
   useEffect(() => {
     if (user?.uid) connect(user.uid);
@@ -232,28 +259,13 @@ export default function Chat() {
       joinQueue({ ...pendingJoinRef.current, userId: user?.uid });
       pendingJoinRef.current = null;
     }
-  }, [isConnected]);
-
-  // Save partner info while matched (before store clears it)
-  useEffect(() => {
-    if (partnerId) {
-      setLastPartnerId(partnerId);
-      setLastPartnerName(partnerName);
-    }
-  }, [partnerId, partnerName]);
+  }, [isConnected, joinQueue, user?.uid]);
 
   // Friend relationship status for the current/last partner — drives Add Friend button state
   const relationTargetId = phase === 'chatting' ? partnerId : lastPartnerId;
   const relationStatus: RelationStatus = relationTargetId ? getRelationStatus(relationTargetId) : 'none';
 
-  // Sync phase with match state
-  useEffect(() => {
-    if (isMatched) {
-      setPhase('chatting');
-    } else if (phase === 'chatting') {
-      setPhase('ended');
-    }
-  }, [isMatched]);
+
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -265,10 +277,7 @@ export default function Chat() {
     if (isMatched) inputRef.current?.focus();
   }, [isMatched]);
 
-  // Reset menu state when closed
-  useEffect(() => {
-    if (!isMenuOpen) { setMenuAction('none'); setMenuMsg(''); }
-  }, [isMenuOpen]);
+
 
   const handleStart = () => {
     joinQueue({
@@ -327,8 +336,9 @@ export default function Chat() {
       const { url, publicId, type } = await uploadToCloudinary(pendingFile);
       sendMessage(caption, type === 'image' ? url : undefined, type === 'video' ? url : undefined, viewOnce, publicId);
       setPendingFile(null);
-    } catch (err: any) {
-      alert(err?.message || 'Upload failed. Please try again.');
+    } catch (err) {
+      const error = err as Error;
+      alert(error.message || 'Upload failed. Please try again.');
     } finally {
       setIsUploading(false);
     }
@@ -344,16 +354,17 @@ export default function Chat() {
         getDoc(doc(firestore, 'users', targetId)),
         getDoc(doc(firestore, 'users', user.uid)),
       ]);
-      const targetData: any = targetSnap.exists() ? targetSnap.data() : {};
-      const myData: any = mySnap.exists() ? mySnap.data() : {};
+      const targetData = (targetSnap.exists() ? targetSnap.data() : {}) as DocumentData;
+      const myData = (mySnap.exists() ? mySnap.data() : {}) as DocumentData;
       await sendFriendRequest(
         user.uid,
         { username: myData.username || 'User', profileImageUrl: resolveAvatarUrl(myData), gender: myData.gender || 'others' },
         targetId,
         { username: targetData.username || targetName || 'Stranger', profileImageUrl: resolveAvatarUrl(targetData), gender: targetData.gender || 'others' }
       );
-    } catch (err: any) {
-      if (err?.message === 'friend_requests_disabled') {
+    } catch (err) {
+      const error = err as Error;
+      if (error.message === 'friend_requests_disabled') {
         alert("This user isn't accepting friend requests.");
       } else {
         console.error('Send friend request failed', err);
@@ -558,7 +569,6 @@ export default function Chat() {
                   viewed={msg.viewed}
                   onView={() => markMessageViewed(msg.id)}
                   time={msg.time}
-                  partnerName={partnerName || undefined}
                 />
               ))}
               {partnerTyping && (

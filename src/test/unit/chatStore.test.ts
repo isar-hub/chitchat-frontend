@@ -16,7 +16,7 @@ const {
   mockOff:         vi.fn(),
   mockOnValue:     vi.fn(),
   mockOnDisconnect:vi.fn(() => ({ remove: vi.fn(() => Promise.resolve()) })),
-  mockRef:         vi.fn((db: any, path?: string) => ({ _path: path ?? '' })),
+  mockRef:         vi.fn((db: unknown, path?: string) => ({ _path: path ?? '' })),
 }));
 
 vi.mock('firebase/database', () => ({
@@ -211,14 +211,14 @@ describe('chatStore — disconnect', () => {
   it('calls off() on .info/connected to clean up presence listener', () => {
     useChatStore.setState({ userId: 'user_1', isConnected: true });
     useChatStore.getState().disconnect();
-    const offPaths = mockOff.mock.calls.map((call: any[]) => call[0]?._path).filter(Boolean);
+    const offPaths = mockOff.mock.calls.map(call => (call[0] as { _path?: string })?._path).filter(Boolean);
     expect(offPaths).toContain('.info/connected');
   });
 
   it('calls off() on currentMatch listener', () => {
     useChatStore.setState({ userId: 'user_1', isConnected: true });
     useChatStore.getState().disconnect();
-    const offPaths = mockOff.mock.calls.map((call: any[]) => call[0]?._path).filter(Boolean);
+    const offPaths = mockOff.mock.calls.map(call => (call[0] as { _path?: string })?._path).filter(Boolean);
     expect(offPaths.some((p: string) => p.includes('currentMatch'))).toBe(true);
   });
 
