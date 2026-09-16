@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { UserX } from 'lucide-react';
 import { database } from '@/lib/firebase';
 import { ref, onValue, off, remove } from 'firebase/database';
+import ghostEmpty from '@/assets/mascots/ghost-empty.png';
 
 interface BlockedUser {
   id: string;
@@ -39,9 +39,12 @@ export function BlockedSettingsPanel({ userId }: BlockedSettingsPanelProps) {
 
   if (blocked.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-center">
-        <UserX size={32} className="text-white/10 mb-3" />
-        <p className="text-white/30 text-sm">No blocked users</p>
+      <div className="flex flex-col items-center justify-center py-8 text-center">
+        <img src={ghostEmpty} alt="" className="w-40 h-auto rounded-2xl mb-4" />
+        <p className="text-white font-bold text-lg">
+          No blocked <span className="text-primary">users</span>
+        </p>
+        <p className="text-white/40 text-sm mt-1">People you block will appear here.</p>
       </div>
     );
   }

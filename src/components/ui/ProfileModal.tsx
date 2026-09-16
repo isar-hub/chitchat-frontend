@@ -14,12 +14,15 @@ interface ProfileModalProps {
   onClose: () => void;
   /** Pass the partner UID directly (e.g. from the ended state where chatStore has already cleared it). */
   overridePartnerId?: string | null;
+  /** Opens the report-user flow. When omitted, the "more options" button is hidden. */
+  onReport?: () => void;
 }
 
 export function ProfileModal({
   isOpen,
   onClose,
   overridePartnerId,
+  onReport,
 }: ProfileModalProps) {
   const { partnerId: storePartnerId } = useChatStore();
   const partnerId = overridePartnerId ?? storePartnerId;
@@ -177,9 +180,15 @@ export function ProfileModal({
                       ? "Accept Request"
                       : "Add Friend"}
               </GlowButton>
-              <button className="w-12 h-12 bg-[#4A1128] rounded-2xl flex items-center justify-center text-white hover:bg-[#5A1532] transition-colors">
-                <MoreHorizontal size={24} />
-              </button>
+              {onReport && (
+                <button
+                  onClick={onReport}
+                  title="Report user"
+                  className="w-12 h-12 bg-[#4A1128] rounded-2xl flex items-center justify-center text-white hover:bg-[#5A1532] transition-colors"
+                >
+                  <MoreHorizontal size={24} />
+                </button>
+              )}
             </div>
 
             {/* Interests — hidden if the partner turned off interest sharing */}

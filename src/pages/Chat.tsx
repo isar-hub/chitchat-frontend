@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Menu, MoreVertical, Camera, ArrowUp, X, User, Users, Smile, Mic, UserPlus, Check } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Menu, MoreVertical, Camera, ArrowUp, ArrowLeft, Crown, X, User, Users, Smile, Mic, UserPlus, Check, Image, RotateCcw } from 'lucide-react';
 import { ChatBubble } from '@/components/ui/ChatBubble';
-import { Sidebar } from '@/components/ui/Sidebar';
 import { ProfileModal } from '@/components/ui/ProfileModal';
 import { EmojiPicker } from '@/components/ui/EmojiPicker';
 import { MediaPreviewModal } from '@/components/ui/MediaPreviewModal';
@@ -15,6 +14,8 @@ import { database, firestore } from '@/lib/firebase';
 import { ref, set as firebaseSet, push as firebasePush } from 'firebase/database';
 import { doc, getDoc, type DocumentData } from 'firebase/firestore';
 import { resolveAvatarUrl } from '@/lib/avatars';
+import { getVideoDuration, MAX_VIDEO_DURATION_SECONDS } from '@/lib/media';
+import { ReferenceButton, ReferenceModal } from '@/components/ui/ReferenceComponents';
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -93,7 +94,7 @@ function SearchingScreen({ connectWith, onCancel }: { connectWith: GenderPref; o
 
 function IdleScreen({
   connectWith, onChangeConnect, onStart, wasEnded,
-  lastPartnerId, lastPartnerName, onAddFriend, onViewProfile, relationStatus,
+  lastPartnerId, lastPartnerName, onAddFriend, onViewProfile, onReport, relationStatus,
 }: {
   connectWith: GenderPref;
   onChangeConnect: (v: GenderPref) => void;
@@ -103,10 +104,17 @@ function IdleScreen({
   lastPartnerName?: string | null;
   onAddFriend?: () => void;
   onViewProfile?: () => void;
+  onReport?: () => void;
   relationStatus?: RelationStatus;
 }) {
   return (
     <div className="flex flex-col items-center justify-center flex-1 gap-7 px-6 pb-6">
+      {wasEnded && (
+        <div className="w-full max-w-3xl border-b border-[#9d2858]/60 pb-5 text-center lg:text-left">
+          <p className="text-xl font-semibold text-white/85 lg:text-2xl">You have skipped the chat</p>
+          <button onClick={onReport} className="mt-3 rounded-lg bg-[#ff5252] px-4 py-2 text-sm font-bold text-white hover:bg-[#ff6262]">⚠ Report</button>
+        </div>
+      )}
       <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
         <Users size={32} className="text-white/30" />
       </div>
@@ -180,41 +188,88 @@ function IdleScreen({
   );
 }
 
+function DesktopChatExperience({ phase, partnerName, partnerTyping, messages, message, onMessageChange, onSend, onSkip, onStart, onCancel, onExit, onReport, interests, interestsEnabled, onInterestsEnabledChange, gender, onGenderChange }: {
+  phase: Phase; partnerName: string | null; partnerTyping: boolean; messages: { id: string; text: string; from: string; time?: string }[];
+  message: string; onMessageChange: (e: React.ChangeEvent<HTMLInputElement>) => void; onSend: () => void; onSkip: () => void;
+  onStart: () => void; onCancel: () => void; onExit?: () => void; onReport: () => void; interests: string[];
+  interestsEnabled: boolean; onInterestsEnabledChange: (value: boolean) => void; gender: GenderPref; onGenderChange: (value: GenderPref) => void;
+}) {
+  const name = partnerName || 'Stranger';
+  const searching = phase === 'searching';
+  const ended = phase === 'ended';
+  return <div className="desktop-state-shell flex flex-col">
+    <button
+      onClick={onExit}
+      className="m-3 flex shrink-0 items-center gap-1.5 self-start text-xs font-semibold text-white/60 transition-colors hover:text-white"
+    >
+      <ArrowLeft size={14} /> Back to Home
+    </button>
+    {searching ? <div className="desktop-state-search">
+      <div className="relative flex h-20 w-20 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full border border-primary/40"/><span className="absolute inset-3 rounded-full border border-primary"/><Users size={28} className="text-primary"/></div>
+      <h2 className="text-lg font-bold">Finding someone to chat with</h2><p className="text-sm text-white/65">Hang tight — we’re looking for your next conversation.</p>
+      <button onClick={onCancel} className="desktop-state-action" data-variant="secondary">Cancel search</button>
+    </div> : <div className="desktop-state-page">
+      <div className="desktop-state-content">
+      <p className="text-sm font-semibold">You're now chatting with {name}. Say hi!</p>
+      <div className="max-w-[430px] space-y-2">{messages.map(item => <div key={item.id} className="desktop-state-message" data-owner={item.from === 'user'}>{item.text}</div>)}</div>
+      {partnerTyping && <p className="text-xs text-white/50">{name} is typing...</p>}
+      {ended && <div className="desktop-state-skip"><span>💔</span><span>You have skipped the chat</span><button onClick={onReport} className="desktop-state-action" data-variant="danger">⚠ Report</button></div>}
+      <div className="space-y-2">
+        <div className="desktop-state-control"><span>⌘ Interests {interests.length ? `(${interests.join(', ')})` : '(none selected)'}</span><button onClick={() => onInterestsEnabledChange(!interestsEnabled)} className="desktop-state-toggle">{interestsEnabled ? 'ON' : 'OFF'}</button></div>
+        <div className="desktop-state-control">⚥ Gender Preference <span>⌄</span></div>
+        <p className="text-center text-sm font-semibold text-[#eb4e89]">choose the gender as your preference</p>
+        <div className="desktop-state-choice-grid">{([{ id: 'male', label: 'Male', icon: '♂' }, { id: 'both', label: 'Both', icon: '♧' }, { id: 'female', label: 'Female', icon: '♀' }] as const).map(option => <button key={option.id} onClick={() => onGenderChange(option.id)} data-selected={gender === option.id} className="desktop-state-choice">{option.id !== 'both' && <Crown size={12} className="mx-auto mb-0.5" />}{option.icon}<br/>{option.label}</button>)}</div>
+      </div>
+      </div>
+      <div className="desktop-state-footer"><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="secondary">{ended ? <RotateCcw size={18}/> : 'Esc'}</button><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="primary">{ended ? 'Start' : 'Skip'}</button><div className="desktop-state-composer flex-1"><Image size={20} className="text-white/60"/><input value={message} onChange={onMessageChange} onKeyDown={event => event.key === 'Enter' && onSend()} placeholder="Send A Message" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/55"/><Mic size={20} className="text-white/60"/><b className="text-sm">GIF</b></div></div>
+    </div>}
+  </div>;
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 type Phase = 'idle' | 'searching' | 'chatting' | 'ended';
 
-export default function Chat() {
+interface ChatProps {
+  embedded?: boolean;
+  initialQueueParams?: { gender: string; interest: string; vibes: string[] };
+  onExit?: () => void;
+}
+
+export default function Chat({ embedded = false, initialQueueParams, onExit }: ChatProps) {
   const location = useLocation();
+  const navigate = useNavigate();
   const locationState = location.state as { phase?: Phase; queueParams?: { gender: string; interest: string; vibes: string[] } } | null;
 
   const [message, setMessage] = useState('');
   const [typingTimeout, setTypingTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
   const [connectWith, setConnectWith] = useState<GenderPref>('both');
-  const [phase, setPhase] = useState<Phase>(locationState?.phase ?? 'idle');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [sidebarTab, setSidebarTab] = useState<'requests' | 'friends'>('friends');
+  const [phase, setPhase] = useState<Phase>(embedded && initialQueueParams ? 'searching' : (locationState?.phase ?? 'idle'));
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuAction, setMenuAction] = useState<'none' | 'blocking' | 'reporting' | 'done'>('none');
   const [menuMsg, setMenuMsg] = useState('');
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState('');
+  const [reportDescription, setReportDescription] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [lastPartnerId, setLastPartnerId] = useState<string | null>(null);
   const [lastPartnerName, setLastPartnerName] = useState<string | null>(null);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [interestsEnabled, setInterestsEnabled] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const pendingJoinRef = useRef<{ gender: string; interest: string; vibes: string[] } | null>(
-    locationState?.queueParams ?? null
+    initialQueueParams ?? locationState?.queueParams ?? null
   );
 
   const {
     messages, isMatched, partnerName, partnerId, partnerTyping, partnerOnline,
-    sendMessage, markMessageViewed, skipChat, joinQueue, connect, disconnect, setTyping,
+    sendMessage, markMessageViewed, skipChat, joinQueue, leaveQueue, connect, disconnect, setTyping,
     isConnected, currentChatId,
   } = useChatStore();
   const { myGender, user } = useAuthStore();
@@ -290,8 +345,13 @@ export default function Chat() {
   };
 
   const handleCancel = () => {
+    leaveQueue();
     skipChat();
-    setPhase('idle');
+    if (embedded) {
+      onExit?.();
+    } else {
+      setPhase('idle');
+    }
   };
 
   const handleSkip = () => {
@@ -322,9 +382,22 @@ export default function Chat() {
     inputRef.current?.focus();
   };
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !isMatched) return;
+    if (file.type.startsWith('video/')) {
+      try {
+        const duration = await getVideoDuration(file);
+        if (duration > MAX_VIDEO_DURATION_SECONDS) {
+          alert('Videos must be 30 seconds or shorter.');
+          if (fileInputRef.current) fileInputRef.current.value = '';
+          return;
+        }
+      } catch {
+        alert('Unable to read this video. Please choose another file.');
+        return;
+      }
+    }
     setPendingFile(file);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
@@ -393,23 +466,63 @@ export default function Chat() {
 
   // ── Report ────────────────────────────────────────────────────────────────
   const handleReport = async () => {
-    if (!user?.uid || !partnerId) return;
+    // Falls back to the last partner so reporting still works from the
+    // post-chat "ended" screen, where partnerId has already been cleared.
+    const reportedId = partnerId || lastPartnerId;
+    if (!user?.uid || !reportedId) return;
     setMenuAction('reporting');
     try {
       await firebasePush(ref(database, 'reports'), {
         reporterId: user.uid,
-        reportedId: partnerId,
+        reportedId,
         chatId: currentChatId || null,
+        reason: reportReason,
+        description: reportDescription.trim() || null,
         timestamp: Date.now(),
       });
       setMenuMsg('Reported — thank you');
       setMenuAction('done');
+      setIsReportOpen(false);
+      setReportReason('');
+      setReportDescription('');
       setTimeout(() => { setIsMenuOpen(false); handleSkip(); }, 1200);
     } catch {
       setMenuMsg('Failed to report. Try again.');
       setMenuAction('done');
     }
   };
+
+  if (embedded) {
+    return <>
+      <DesktopChatExperience
+        phase={phase}
+        partnerName={partnerName}
+        partnerTyping={partnerTyping}
+        messages={messages}
+        message={message}
+        onMessageChange={handleInputChange}
+        onSend={handleSend}
+        onSkip={handleSkip}
+        onStart={handleStart}
+        onCancel={handleCancel}
+        onExit={onExit}
+        onReport={() => setIsReportOpen(true)}
+        interests={initialQueueParams?.vibes ?? []}
+        interestsEnabled={interestsEnabled}
+        onInterestsEnabledChange={setInterestsEnabled}
+        gender={connectWith}
+        onGenderChange={setConnectWith}
+      />
+      <ReferenceModal isOpen={isReportOpen} title={`Report @${partnerName || lastPartnerName || 'Stranger'}`} onClose={() => setIsReportOpen(false)} dialogClassName="lg:max-w-[min(62vw,1200px)] lg:p-9">
+        <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
+        <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
+        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl"><option value="" className="bg-[#3e2734]">Select reason</option><option value="harassment" className="bg-[#3e2734]">Harassment</option><option value="spam" className="bg-[#3e2734]">Spam</option><option value="inappropriate" className="bg-[#3e2734]">Inappropriate content</option><option value="other" className="bg-[#3e2734]">Other</option></select>
+        <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
+        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell Us More About The Issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
+        <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
+      </ReferenceModal>
+    </>;
+  }
 
   return (
     <div className="flex flex-col h-screen w-full bg-background">
@@ -418,7 +531,7 @@ export default function Chat() {
       <div className="flex items-center justify-between px-4 py-3 bg-background/80 backdrop-blur border-b border-white/5 shrink-0">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => { setSidebarTab(incomingRequests.length > 0 ? 'requests' : 'friends'); setIsSidebarOpen(true); }}
+            onClick={() => embedded ? onExit?.() : navigate('/')}
             className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70 hover:text-white relative"
           >
             <Menu size={22} />
@@ -463,7 +576,7 @@ export default function Chat() {
           {/* Friend requests shortcut (non-chatting) */}
           {phase !== 'chatting' && (
             <button
-              onClick={() => { setSidebarTab('requests'); setIsSidebarOpen(true); }}
+              onClick={() => embedded ? onExit?.() : navigate('/')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/50 hover:text-white text-xs font-medium transition-colors relative"
             >
               <UserPlus size={13} />
@@ -519,7 +632,7 @@ export default function Chat() {
                           {menuAction === 'blocking' ? 'Blocking...' : 'Block user'}
                         </button>
                         <button
-                          onClick={handleReport}
+                          onClick={() => { setIsReportOpen(true); setIsMenuOpen(false); }}
                           disabled={menuAction === 'reporting'}
                           className="w-full text-left px-4 py-3 hover:bg-white/5 text-sm text-red-400 transition-colors disabled:opacity-50"
                         >
@@ -551,6 +664,7 @@ export default function Chat() {
             lastPartnerName={lastPartnerName}
             onAddFriend={() => handleAddFriend(lastPartnerId, lastPartnerName)}
             onViewProfile={() => setIsProfileOpen(true)}
+            onReport={() => setIsReportOpen(true)}
             relationStatus={relationStatus}
           />
         )}
@@ -653,16 +767,27 @@ export default function Chat() {
       )}
 
       {/* ── Modals ───────────────────────────────────────────────────────────── */}
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-        initialTab={sidebarTab}
-      />
       <ProfileModal
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
         overridePartnerId={phase !== 'chatting' ? lastPartnerId : undefined}
+        onReport={() => setIsReportOpen(true)}
       />
+
+      <ReferenceModal isOpen={isReportOpen} title={`Report @${partnerName || lastPartnerName || 'Stranger'}`} onClose={() => setIsReportOpen(false)} dialogClassName="lg:max-w-[min(62vw,1200px)] lg:p-9">
+        <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
+        <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
+        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl">
+          <option value="" className="bg-[#3e2734]">Select reason</option>
+          <option value="harassment" className="bg-[#3e2734]">Harassment</option>
+          <option value="spam" className="bg-[#3e2734]">Spam</option>
+          <option value="inappropriate" className="bg-[#3e2734]">Inappropriate content</option>
+          <option value="other" className="bg-[#3e2734]">Other</option>
+        </select>
+        <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
+        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell us more about the issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
+        <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
+      </ReferenceModal>
 
       {pendingFile && (
         <MediaPreviewModal

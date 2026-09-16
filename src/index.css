@@ -3,6 +3,30 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --app-bg: #2b0820;
+    --app-surface: #45132f;
+    --app-sidebar: #55123a;
+    --app-topbar: #d33d78;
+    --app-panel: #573849;
+    --app-panel-strong: #87164a;
+    --app-accent: #df3f82;
+    --app-border: rgb(255 255 255 / 0.1);
+    --app-header-height: 3rem;
+    --app-sidebar-width: clamp(170px, 23vw, 220px);
+    --app-space: 1rem;
+    --app-radius: 0.75rem;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    background-color: #2b0820;
+  }
+
   body {
     @apply bg-background text-text-primary font-sans antialiased;
     background: radial-gradient(circle at top right, #251221 0%, #140E15 40%);
@@ -12,6 +36,167 @@
 }
 
 @layer utilities {
+  /* Desktop application contract: every page state lives inside this shell. */
+  .desktop-app-shell {
+    min-width: 0;
+    height: 100dvh;
+    background: var(--app-bg);
+    color: white;
+  }
+
+  /* Used by a state rendered inside the desktop shell; never creates a second viewport. */
+  .desktop-state-shell {
+    width: 100%;
+    height: calc(100dvh - var(--app-header-height));
+    max-height: calc(100dvh - var(--app-header-height));
+    min-height: 0;
+    overflow: hidden;
+    background: var(--app-surface);
+    color: white;
+  }
+
+  .desktop-sidebar {
+    width: var(--app-sidebar-width);
+    background: var(--app-sidebar);
+    border-color: var(--app-border);
+  }
+
+  .desktop-topbar {
+    height: var(--app-header-height);
+    background: var(--app-topbar);
+  }
+
+  .desktop-state-page {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--app-space);
+    background: var(--app-surface);
+  }
+
+  .desktop-state-content {
+    width: min(100%, 46rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .desktop-state-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .desktop-state-search {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: var(--app-space);
+    text-align: center;
+  }
+
+  .desktop-state-message {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--app-radius);
+    background: var(--app-panel-strong);
+    font-size: 0.875rem;
+  }
+
+  .desktop-state-message[data-owner='true'] {
+    margin-left: auto;
+    background: var(--app-accent);
+  }
+
+  .desktop-state-skip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 55%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .desktop-state-toggle {
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    background: color-mix(in srgb, var(--app-accent) 88%, white);
+    color: white;
+    font-size: 0.75rem;
+  }
+
+  .desktop-state-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--app-radius);
+    background: var(--app-panel-strong);
+    color: white;
+    font-size: 1rem;
+  }
+
+  .desktop-state-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .desktop-state-choice {
+    min-height: 5.5rem;
+    border: 1px solid var(--app-accent);
+    border-radius: var(--app-radius);
+    color: #f05590;
+    font-size: 0.875rem;
+  }
+
+  .desktop-state-choice[data-selected='true'] {
+    background: #7f294d;
+    box-shadow: 0 0 12px rgb(214 46 112 / 0.55);
+  }
+
+  .desktop-state-composer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--app-radius);
+    background: #3f3038;
+  }
+
+  .desktop-state-action {
+    min-height: 3.25rem;
+    padding-inline: 1rem;
+    border-radius: var(--app-radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .desktop-state-action[data-variant='primary'] { background: var(--app-accent); }
+  .desktop-state-action[data-variant='secondary'] { background: var(--app-panel); border: 1px solid var(--app-border); }
+  .desktop-state-action[data-variant='danger'] { background: #ff5555; }
+
+  @media (max-width: 639px) {
+    .desktop-state-page { padding: 0.75rem; }
+    .desktop-state-control { font-size: 0.875rem; }
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

@@ -1,10 +1,20 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { InterestTag } from "@/components/ui/InterestTag";
 import {
+  Bell,
+  ChevronDown,
+  Crown,
+  Ellipsis,
+  Heart,
+  History,
+  MessageCircle,
   MessageSquare,
-  Video,
+  Menu,
+  MoreHorizontal,
+  Settings,
   Sparkles,
+  Users,
+  UserPlus,
   Book,
   Dumbbell,
   Palette,
@@ -13,15 +23,34 @@ import {
 } from "lucide-react";
 
 import { useAuthStore } from "../store/authStore";
+import { useFriendStore } from "@/store/friendStore";
+import { useMatchHistoryStore } from "@/store/matchHistoryStore";
 import { firestore } from "@/lib/firebase";
-import { doc, getDoc, type DocumentData } from "firebase/firestore";
+import { doc, getDoc, setDoc, type DocumentData } from "firebase/firestore";
+import mailboxEmpty from "@/assets/mascots/mailbox-empty.png";
 import { PremiumModal } from "@/components/ui/PremiumModal";
+import { SettingsModal } from "@/components/ui/SettingsModal";
+import Chat from "@/pages/Chat";
+import { ReferenceButton, ReferenceModal, ReferencePanel, ReferencePill, ReferenceSwitch } from "@/components/ui/ReferenceComponents";
 
 export default function HomeDesktop() {
   const navigate = useNavigate();
   const { user, myGender } = useAuthStore();
   const [isPremiumOpen, setIsPremiumOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [noticePanel, setNoticePanel] = useState<"inbox" | "requests" | "history" | null>(null);
+  const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
+  const [isManageOpen, setIsManageOpen] = useState(false);
+  const [chatParams, setChatParams] = useState<{ gender: string; interest: string; vibes: string[] } | null>(null);
+  const [isAddingInterest, setIsAddingInterest] = useState(false);
+  const [genderFilter, setGenderFilter] = useState<"male" | "both" | "female">("both");
+  const [showAllVibes, setShowAllVibes] = useState(false);
+  const [interestsEnabled, setInterestsEnabled] = useState(true);
   const [dbProfile, setDbProfile] = useState<DocumentData | null>(null);
+  const [activeSection, setActiveSection] = useState<"chat" | "friends">("chat");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { friends, incomingRequests, acceptFriendRequest, rejectFriendRequest } = useFriendStore();
+  const recentMatches = useMatchHistoryStore(state => state.entries);
 
   const [vibes, setVibes] = useState([
     {
@@ -50,7 +79,10 @@ export default function HomeDesktop() {
     if (user) {
       getDoc(doc(firestore, "users", user.uid))
         .then((snap) => {
-          if (snap.exists()) setDbProfile(snap.data());
+          if (snap.exists()) {
+            setDbProfile(snap.data());
+            setInterestsEnabled(snap.data()?.interestsEnabled !== false);
+          }
         })
         .catch(() => {});
     }
@@ -63,107 +95,158 @@ export default function HomeDesktop() {
 
   const handleStartChat = () => {
     if (!user?.uid) return;
-    // Pass queue params to Chat — Chat will call joinQueue() after isConnected is true.
-    // Do NOT call connect() or joinQueue() here: isConnected is false at this point
-    // (the Firebase .info/connected callback is async) so the joinQueue call would
-    // silently be dropped.
-    navigate("/chat", {
-      state: {
-        phase: "searching",
-        queueParams: {
-          gender: myGender || "male",
-          interest: "both",
-          vibes: vibes.filter((v) => v.selected).map((v) => v.label),
-        },
-      },
+    setChatParams({
+      gender: myGender || "male",
+      interest: genderFilter,
+      vibes: vibes.filter((v) => v.selected).map((v) => v.label),
     });
   };
 
+  const handleInterestSwitch = async (next: boolean) => {
+    if (!user) return;
+    const previous = interestsEnabled;
+    setInterestsEnabled(next);
+    try {
+      await setDoc(doc(firestore, "users", user.uid), { interestsEnabled: next }, { merge: true });
+    } catch {
+      setInterestsEnabled(previous);
+    }
+  };
+
+  const myFriendProfile = {
+    username: dbProfile?.username || user?.displayName || "User",
+    profileImageUrl: dbProfile?.profileImageUrl || null,
+    gender: dbProfile?.gender || myGender || "others",
+  };
+
+  const handleAcceptRequest = (request: typeof incomingRequests[number]) => {
+    if (!user) return;
+    void acceptFriendRequest(user.uid, request.id, request, myFriendProfile);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* ── Top bar ─────────────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-5 pt-6 pb-2">
-        <div>
-          <p className="text-white/40 text-sm font-medium">Good to see you</p>
-          <h1 className="text-white font-bold text-xl leading-tight">
-            {dbProfile?.username || user?.displayName || "Stranger"}
-          </h1>
-        </div>
-        <button className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/20 transition-colors">
-          <Sparkles size={18} />
-        </button>
-      </div>
-
-      {/* ── Hero card ───────────────────────────────────────────────────────── */}
-      <div className="mx-4 mt-4 rounded-3xl bg-gradient-to-br from-[#3D1230] to-[#1E0E1F] border border-white/5 p-6 shadow-xl">
-        <p className="text-white/50 text-sm font-medium mb-1">
-          Ready to meet someone?
-        </p>
-        <h2 className="text-white font-bold text-2xl leading-snug mb-5">
-          Start a real conversation
-          <br />
-          with a stranger
-        </h2>
-
-        <div className="flex gap-3">
-          <button
-            onClick={handleStartChat}
-            className="flex-1 h-12 rounded-2xl bg-primary hover:bg-primary-hover text-white font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-glow-primary"
-          >
-            <MessageSquare size={18} />
-            Start Chat
-          </button>
-          <button
-            disabled
-            title="Coming soon"
-            className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/25 cursor-not-allowed"
-          >
-            <Video size={18} />
-          </button>
-        </div>
-      </div>
-
-      {/* ── Your vibes ──────────────────────────────────────────────────────── */}
-      <div className="px-4 mt-6">
-        <div className="flex items-center justify-between mb-3">
-          <p className="text-white/60 text-xs font-semibold uppercase tracking-widest">
-            Your Vibes
-          </p>
-          <p className="text-white/30 text-xs">shown to your match</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {vibes.map((vibe) => (
-            <InterestTag
-              key={vibe.id}
-              label={vibe.label}
-              icon={vibe.icon}
-              selected={vibe.selected}
-              onClick={() => toggleVibe(vibe.id)}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* ── Profile preview ─────────────────────────────────────────────────── */}
-      {dbProfile && (
-        <div className="mx-4 mt-5 rounded-2xl bg-white/3 border border-white/5 p-4 flex items-center gap-4">
-          <div className="w-11 h-11 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary font-bold text-base shrink-0">
-            {(dbProfile.username || user?.displayName || "G")[0].toUpperCase()}
+    <div className="desktop-app-shell w-full overflow-hidden">
+      <div className="flex h-full min-h-0 w-full bg-[#38102a] shadow-2xl">
+        <aside className="desktop-sidebar hidden h-full min-h-0 shrink-0 flex-col border-r sm:flex">
+          <div className="flex h-12 items-center border-b border-white/10 px-4">
+            <button onClick={() => setActiveSection("chat")} className={`flex items-center gap-2 px-3 py-3 text-xs font-semibold ${activeSection === "chat" ? "border-b-2 border-white" : "text-white/60"}`}>
+              <MessageCircle size={14} /> Chat
+            </button>
+            <button onClick={() => setActiveSection("friends")} className={`flex items-center gap-2 px-3 py-3 text-xs font-semibold ${activeSection === "friends" ? "border-b-2 border-white text-white" : "text-white/60 hover:text-white"}`}>
+              <Users size={14} /> Friends
+            </button>
           </div>
-          <div className="min-w-0">
-            <p className="text-white font-semibold text-sm truncate">
-              {dbProfile.username || user?.displayName || "Guest"}
-            </p>
-            <p className="text-white/40 text-xs capitalize">
-              {dbProfile.gender || "others"}
-            </p>
+          <div className="flex items-center justify-between px-4 py-4 text-[11px] font-semibold text-white/75">
+            <span className="flex items-center gap-2 before:content-[''] before:h-px before:w-4 before:bg-white/30 after:content-[''] after:h-px after:w-4 after:bg-white/30">{activeSection === "chat" ? "DIRECT MESSAGES" : "YOUR FRIENDS"}</span>
+            <button onClick={() => setIsSettingsOpen(true)} className="text-white/50 hover:text-white" aria-label="More options"><MoreHorizontal size={15} /></button>
           </div>
-          <div className="ml-auto shrink-0">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              <span className="text-green-400 text-xs font-medium">Online</span>
+          <div className="flex flex-1 flex-col overflow-y-auto px-3 py-3">
+            {activeSection === "chat" ? (
+              <div className="flex flex-1 flex-col items-center justify-center px-2 text-center">
+                <img src={mailboxEmpty} alt="" className="mb-3 w-16 h-auto" />
+                <p className="text-xs font-semibold text-white/80">No conversation yet.</p>
+                <p className="mt-1 text-[11px] text-white/55">Connect and start messaging</p>
+              </div>
+            ) : friends.length > 0 ? (
+              friends.map(friend => (
+                <button key={friend.id} onClick={() => navigate(`/chat/friend/${friend.id}`)} className="mb-2 flex items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-white/10">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{friend.profileImageUrl ? <img src={friend.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (friend.username || "F")[0].toUpperCase()}</div>
+                  <span className="truncate text-xs font-semibold">{friend.username || "Friend"}</span>
+                </button>
+              ))
+            ) : (
+              <div className="flex flex-1 items-center justify-center px-2 text-center text-[11px] text-white/55">No friends yet.</div>
+            )}
+          </div>
+          <button onClick={() => setIsPremiumOpen(true)} className="mx-3 mb-3 flex items-center justify-center gap-2 border border-[#eb6a9e]/70 bg-[#a62a68] py-2 text-[11px] font-semibold text-white hover:bg-[#bb3275]">
+            <Heart size={13} /> Get More to Explore
+          </button>
+          <div className="flex items-center gap-2 border-t border-white/10 px-3 py-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ef4b8c] text-xs font-bold">{(dbProfile?.username || user?.displayName || "G")[0].toUpperCase()}</div>
+            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || "Guest"}</p><p className="text-[10px] text-white/55">Guest</p></div>
+            <button onClick={() => setIsSettingsOpen(true)} aria-label="Settings" className="text-white/60 hover:text-white"><Settings size={14} /></button>
+            <button onClick={() => setIsSettingsOpen(true)} aria-label="Profile options" className="text-white/60 hover:text-white"><Ellipsis size={14} /></button>
+          </div>
+        </aside>
+
+        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-[#45132f]">
+          <header className="desktop-topbar flex items-center justify-between border-b border-black/10 px-4 sm:px-5">
+            <div className="flex items-center gap-3">
+              <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open navigation" className="sm:hidden"><Menu size={22} /></button>
+              <h1 className="text-sm font-bold tracking-wide">NEW CHAT</h1>
             </div>
+            <div className="flex items-center gap-5 text-white/85">
+              <button aria-label="Match history" onClick={() => setNoticePanel("history")} className="hover:text-white"><History size={16} /></button>
+              <button aria-label="Notifications" onClick={() => setNoticePanel("inbox")} className="hover:text-white"><Bell size={16} /></button>
+              <button aria-label="Friend requests" onClick={() => setNoticePanel("requests")} className="hover:text-white"><UserPlus size={16} /></button>
+            </div>
+          </header>
+
+          {chatParams ? (
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <Chat embedded initialQueueParams={chatParams} onExit={() => setChatParams(null)} />
+            </div>
+          ) : (
+          <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-8 sm:px-6 lg:px-10">
+            <div className="mt-3 text-center">
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#ec4d91]/30 bg-[#8b2356] text-[#f26ca5]"><Sparkles size={21} /></div>
+              <h2 className="text-3xl font-black tracking-tight">ABC</h2>
+              <p className="mt-1 text-[11px] text-white/80">Talk to strangers.</p>
+              <p className="text-[11px] text-white/80">Stay anonymous.</p>
+            </div>
+
+            <ReferencePanel className="mt-8 mb-8 w-full max-w-[680px] px-4 py-5 sm:px-6">
+              <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">Your Interests(ON)</p><button onClick={() => setIsManageOpen(true)} className="text-[11px] text-white/70 hover:text-white">Manage</button></div>
+              <div className="mb-5 flex flex-wrap gap-2">
+                {(() => {
+                  const selected = vibes.filter(v => v.selected);
+                  if (selected.length === 0) {
+                    return <p className="text-[11px] text-white/45">No interests selected yet — tap Manage to add some.</p>;
+                  }
+                  const shown = showAllVibes ? selected : selected.slice(0, 3);
+                  return <>
+                    {shown.map(v => <ReferencePill key={v.id} onClick={() => toggleVibe(v.id)}>{v.label} ×</ReferencePill>)}
+                    {selected.length > 3 && (
+                      <button onClick={() => setShowAllVibes(prev => !prev)} className="text-[11px] text-white/65 hover:text-white">
+                        {showAllVibes ? "Show less" : `+${selected.length - 3} more`}
+                      </button>
+                    )}
+                  </>;
+                })()}
+              </div>
+              <p className="mb-3 text-sm font-bold">Gender Filter:</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                {[{ label: "Female", icon: "♀" }, { label: "Both", icon: "♧" }, { label: "Male", icon: "♂" }].map(option => (
+                  <ReferenceButton key={option.label} onClick={() => setGenderFilter(option.label === "Female" ? "female" : option.label === "Male" ? "male" : "both")} variant={genderFilter === (option.label === "Female" ? "female" : option.label === "Male" ? "male" : "both") ? "primary" : "outline"} className="min-h-[82px] flex-col rounded-lg px-2">{option.label !== "Both" && <Crown size={13} className="mb-0.5" />}<span className="text-xl">{option.icon}</span><span>{option.label}</span></ReferenceButton>
+                ))}
+              </div>
+              <div className="mt-5 flex items-center justify-center gap-3"><button onClick={() => setIsManageOpen(true)} className="text-[11px] text-white/65 hover:text-white">Manage</button><ReferenceButton onClick={handleStartChat} className="h-10 w-48"><MessageSquare size={14} /> Start chat</ReferenceButton></div>
+            </ReferencePanel>
           </div>
+          )}
+        </main>
+      </div>
+
+      {/* The desktop rail becomes a slide-over on phones, matching the mobile reference states. */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-[90] sm:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <button aria-label="Close navigation" onClick={() => setIsMobileMenuOpen(false)} className="absolute inset-0 bg-black/45" />
+          <aside className="relative flex h-full w-[min(86vw,385px)] flex-col bg-[#731344] shadow-2xl">
+            <div className="flex h-[100px] items-center justify-between bg-[#cf3b78] px-5">
+              <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef79a6] text-sm font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><span className="text-xl font-bold">{dbProfile?.username || user?.displayName || 'Guest'} ★</span></div>
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close navigation" className="text-white"><ChevronDown className="rotate-90" size={28} /></button>
+            </div>
+            <div className="m-3 grid grid-cols-2 rounded-2xl bg-[#5d1239] p-2">
+              <button onClick={() => { setActiveSection('chat'); setIsMobileMenuOpen(false); }} className={`flex items-center justify-center gap-2 rounded-lg py-3 text-base ${activeSection === 'chat' ? 'bg-[#c73d78]' : 'text-white/80'}`}><MessageCircle size={22} />Chat</button>
+              <button onClick={() => { setActiveSection('friends'); setIsMobileMenuOpen(false); }} className={`flex items-center justify-center gap-2 rounded-lg py-3 text-base ${activeSection === 'friends' ? 'bg-[#c73d78]' : 'text-white/80'}`}><Users size={22} />Friends</button>
+            </div>
+            <div className="px-4 py-2 text-center text-lg font-medium">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
+            <div className="flex flex-1 items-center justify-center px-8 text-center text-white/85">
+              {activeSection === 'chat' ? <div><img src={mailboxEmpty} alt="" className="mx-auto mb-5 w-24 h-auto" /><p className="text-lg">No conversation yet. Connect and start messaging</p></div> : <div><div className="mb-5 text-6xl">🫂</div><p className="text-lg">Peace level: unmatched. Add friends if you dare.</p></div>}
+            </div>
+            <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-6 mb-4 flex h-16 items-center justify-center gap-3 rounded-md border-2 border-[#ed4b8b] bg-[#8f1c53] text-xl font-semibold"><Heart size={25} />Get More to Explore</button>
+            <div className="flex items-center gap-3 border-t border-white/10 p-5"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ef79a6] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="flex-1"><p className="font-bold">{dbProfile?.username || user?.displayName || 'Guest'} ★</p><p className="text-white/80">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings"><Settings size={25} /></button></div>
+          </aside>
         </div>
       )}
 
@@ -171,6 +254,49 @@ export default function HomeDesktop() {
         isOpen={isPremiumOpen}
         onClose={() => setIsPremiumOpen(false)}
       />
+      <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
+      <ReferenceModal
+        isOpen={isManageOpen}
+        title="Manage Interests"
+        onClose={() => setIsManageOpen(false)}
+        dialogClassName="lg:max-w-[min(72vw,1180px)] lg:p-10"
+      >
+        <p className="mb-5 text-sm text-white/70">Add and remove interests to help us find better matches for you.</p>
+        <div className="mb-4 flex items-center justify-between"><span className="text-sm font-semibold">Match With interests</span><ReferenceSwitch checked={interestsEnabled} onChange={handleInterestSwitch} label="Match with interests" /></div>
+        <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
+          {vibes.some(vibe => vibe.selected) && <div className="mb-3 flex flex-wrap gap-2">{vibes.filter(vibe => vibe.selected).map(vibe => <ReferencePill key={vibe.id} onClick={() => toggleVibe(vibe.id)}>{vibe.label} ×</ReferencePill>)}</div>}
+          <ReferenceButton variant="soft" onClick={() => setIsAddingInterest(value => !value)}>Add An Interest.....</ReferenceButton>
+          {isAddingInterest && <div className="mt-3 flex flex-wrap gap-2">{vibes.filter(vibe => !vibe.selected).map(vibe => <ReferencePill key={vibe.id} active={false} onClick={() => toggleVibe(vibe.id)}>{vibe.label} +</ReferencePill>)}</div>}
+        </div>
+        <div className="mt-5 flex justify-end"><ReferenceButton onClick={() => setIsManageOpen(false)}>Done</ReferenceButton></div>
+      </ReferenceModal>
+      <ReferenceModal
+        isOpen={noticePanel !== null}
+        title={noticePanel === "inbox" ? "Inbox" : noticePanel === "requests" ? "Friend Requests" : "Match History"}
+        onClose={() => setNoticePanel(null)}
+        placement="top-right"
+      >
+        {noticePanel === "inbox" && <p className="py-10 text-center text-sm text-white/60">No notifications</p>}
+        {noticePanel === "requests" && (incomingRequests.length === 0 ? <p className="py-10 text-center text-sm text-white/60">No pending friend requests</p> : <div className="space-y-2">{incomingRequests.map(request => <div key={request.id} className="flex items-center gap-3 rounded-xl bg-white/10 p-3"><div className="flex-1"><p className="text-sm font-semibold">{request.username}</p><p className="text-xs text-white/50">{request.gender}</p></div><ReferenceButton onClick={() => handleAcceptRequest(request)} className="px-3 py-2">Accept</ReferenceButton><ReferenceButton variant="outline" onClick={() => user && void rejectFriendRequest(user.uid, request.id)} className="px-3 py-2">Decline</ReferenceButton></div>)}</div>)}
+        {noticePanel === "history" && (recentMatches.length === 0 ? <p className="py-10 text-center text-sm text-white/60">No recent matches</p> : <div className="space-y-2">{recentMatches.map(entry => <button key={entry.id} onClick={() => { setNoticePanel(null); setSelectedHistoryId(entry.id); }} className="flex w-full items-center gap-3 rounded-xl bg-white/10 p-3 text-left hover:bg-white/15"><div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</div><span className="flex-1 text-sm font-semibold">{entry.username}</span><span className="text-xs text-white/50">{entry.status.replaceAll("_", " ")}</span></button>)}</div>)}
+      </ReferenceModal>
+      <ReferenceModal
+        isOpen={selectedHistoryId !== null}
+        title={(() => {
+          const entry = recentMatches.find(item => item.id === selectedHistoryId);
+          if (!entry) return "Match History";
+          return <span className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</span>
+            {entry.username}
+          </span>;
+        })()}
+        onClose={() => setSelectedHistoryId(null)}
+      >
+        {(() => {
+          const entry = recentMatches.find(item => item.id === selectedHistoryId);
+          return entry ? <div className="space-y-2"><p className="mb-4 text-xs uppercase tracking-widest text-white/45">{entry.status.replaceAll("_", " ")}</p>{entry.messages.length > 0 ? entry.messages.map(message => <div key={message.id} className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${message.from === "user" ? "ml-auto bg-[#df3f82] text-white" : "bg-white/10 text-white/80"}`}>{message.text}</div>) : <p className="py-10 text-center text-sm text-white/60">No messages saved for this match.</p>}</div> : null;
+        })()}
+      </ReferenceModal>
     </div>
   );
 }

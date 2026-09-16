@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { firestore } from '@/lib/firebase';
 import { doc, setDoc, type DocumentData } from 'firebase/firestore';
-import { cn } from '@/lib/utils';
+import { ReferenceSwitch } from '@/components/ui/ReferenceComponents';
 
 interface PrivacySettingsPanelProps {
   profile: DocumentData | null;
@@ -18,10 +18,23 @@ export function PrivacySettingsPanel({ profile, onDeleted }: PrivacySettingsPane
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Re-sync local toggle state when the profile prop loads/changes (profile arrives async after mount).
+  const [syncedValue, setSyncedValue] = useState(profile?.allowFriendRequests);
+  if (syncedValue !== profile?.allowFriendRequests) {
+    setSyncedValue(profile?.allowFriendRequests);
+    setAllowFriendRequests(profile?.allowFriendRequests !== false);
+  }
+
   const handleToggle = async (next: boolean) => {
     if (!user) return;
+    const previous = allowFriendRequests;
     setAllowFriendRequests(next);
-    await setDoc(doc(firestore, 'users', user.uid), { allowFriendRequests: next }, { merge: true });
+    try {
+      await setDoc(doc(firestore, 'users', user.uid), { allowFriendRequests: next }, { merge: true });
+    } catch (toggleError) {
+      setAllowFriendRequests(previous);
+      setError((toggleError as Error).message || 'Could not update friend request settings.');
+    }
   };
 
   const handleDelete = async () => {
@@ -52,20 +65,7 @@ export function PrivacySettingsPanel({ profile, onDeleted }: PrivacySettingsPane
         <p className="text-white font-bold mb-1">Friend Requests</p>
         <div className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-4 gap-3">
           <p className="text-white/60 text-sm">Anyone can send you a request</p>
-          <button
-            onClick={() => handleToggle(!allowFriendRequests)}
-            className={cn(
-              'w-11 h-6 rounded-full transition-colors relative shrink-0',
-              allowFriendRequests ? 'bg-[#D83D75]' : 'bg-white/10'
-            )}
-          >
-            <span
-              className={cn(
-                'absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform',
-                allowFriendRequests ? 'translate-x-[22px]' : 'translate-x-0.5'
-              )}
-            />
-          </button>
+          <ReferenceSwitch checked={allowFriendRequests} onChange={handleToggle} label="Allow friend requests" />
         </div>
       </div>
 

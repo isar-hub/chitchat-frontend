@@ -8,8 +8,11 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#D8417A',
-          hover: '#c4376b',
+          // Matches --app-accent in index.css and ReferenceComponents.tsx — the single
+          // canonical accent used across the whole app (HomeDesktop, embedded chat, and
+          // every legacy screen that still reads the `primary` token).
+          DEFAULT: '#df3f82',
+          hover: '#c72f6d',
         },
         background: {
           DEFAULT: '#140E15', // Deep dark plum/black
@@ -23,15 +26,15 @@ export default {
         text: {
           primary: '#FFFFFF',
           secondary: '#A19BA0',
-          accent: '#D8417A'
+          accent: '#df3f82'
         }
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'], // Assuming Inter, could be Roboto/Outfit
       },
       boxShadow: {
-        'glow-primary': '0 0 15px rgba(216, 65, 122, 0.4)',
-        'glow-primary-lg': '0 0 25px rgba(216, 65, 122, 0.6)',
+        'glow-primary': '0 0 15px rgba(223, 63, 130, 0.4)',
+        'glow-primary-lg': '0 0 25px rgba(223, 63, 130, 0.6)',
       }
     },
   },

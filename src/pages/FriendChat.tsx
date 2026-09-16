@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Camera,
   ArrowUp,
+  MessageCircle,
   Smile,
   Mic,
   UserPlus,
@@ -20,6 +21,7 @@ import { uploadToCloudinary } from "@/lib/cloudinary";
 import { firestore } from "@/lib/firebase";
 import { doc, getDoc, type DocumentData } from "firebase/firestore";
 import { resolveAvatarUrl } from "@/lib/avatars";
+import { getVideoDuration, MAX_VIDEO_DURATION_SECONDS } from "@/lib/media";
 
 function TypingDots() {
   return (
@@ -173,9 +175,22 @@ export default function FriendChat() {
     inputRef.current?.focus();
   };
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.type.startsWith("video/")) {
+      try {
+        const duration = await getVideoDuration(file);
+        if (duration > MAX_VIDEO_DURATION_SECONDS) {
+          alert("Videos must be 30 seconds or shorter.");
+          if (fileInputRef.current) fileInputRef.current.value = "";
+          return;
+        }
+      } catch {
+        alert("Unable to read this video. Please choose another file.");
+        return;
+      }
+    }
     setPendingFile(file);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
@@ -233,7 +248,14 @@ export default function FriendChat() {
 
       {/* ── Messages ─────────────────────────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
-        <div className="max-w-2xl mx-auto flex flex-col">
+        <div className="max-w-2xl mx-auto flex h-full flex-col">
+          {messages.length === 0 && !partnerTyping && (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
+              <MessageCircle size={56} className="text-primary/40 mb-2" />
+              <p className="text-white font-bold text-lg">This conversation starts here!</p>
+              <p className="text-white/40 text-sm">Drop a message, share a vibe, and start connecting.</p>
+            </div>
+          )}
           {messages.map((msg) => (
             <ChatBubble
               key={msg.id}

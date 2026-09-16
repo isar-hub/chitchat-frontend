@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { database, firestore } from '../lib/firebase';
-import { ref, push, onValue, onDisconnect, set as firebaseSet, update as firebaseUpdate, serverTimestamp, off, remove } from 'firebase/database';
+import { ref, push, onValue, onDisconnect, set as firebaseSet, update as firebaseUpdate, serverTimestamp, off, remove, get as firebaseGet } from 'firebase/database';
 import { doc, getDoc } from 'firebase/firestore';
 import { useMatchHistoryStore } from './matchHistoryStore';
 import { resolveAvatarUrl } from '../lib/avatars';
@@ -32,6 +32,7 @@ interface ChatState {
   connect: (userId: string) => void;
   disconnect: () => void;
   joinQueue: (params: { gender: string; interest: string; vibes: string[]; userId?: string }) => void;
+  leaveQueue: () => void;
   sendMessage: (text: string, imageUrl?: string, videoUrl?: string, viewOnce?: boolean, publicId?: string) => void;
   markMessageViewed: (messageId: string) => void;
   skipChat: () => void;
@@ -46,6 +47,7 @@ const HEARTBEAT_INTERVAL_MS = 20_000; // send a presence ping every 20 s
 // Module-level handles — not serialisable UI state, so kept outside Zustand.
 let activeQueueEntryRef: ReturnType<typeof ref> | null = null;
 let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+let activeMatchHistoryId: string | null = null;
 
 /** Fire-and-forget: ask the backend to delete Cloudinary assets for ephemeral random chat. */
 async function cleanupRandomChatMedia(publicIds: string[]) {
@@ -136,7 +138,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }, HEARTBEAT_INTERVAL_MS);
 
     const matchRef = currentMatchRef;
-    onValue(matchRef, (snapshot) => {
+    onValue(matchRef, async (snapshot) => {
       const matchData = snapshot.val();
       if (matchData && matchData.chatId) {
         // Clean up any stale listeners from a previous match before registering new ones.
@@ -145,6 +147,13 @@ export const useChatStore = create<ChatState>((set, get) => ({
         const prevChatId = get().currentChatId;
         const prevPartnerId = get().partnerId;
         if (prevChatId) offChatListeners(prevChatId, prevPartnerId);
+
+        activeMatchHistoryId = useMatchHistoryStore.getState().recordMatch(userId, {
+          partnerId: matchData.partnerId,
+          username: matchData.partnerName || 'Stranger',
+          profileImageUrl: null,
+          gender: 'others',
+        });
 
         set({
           isMatched: true,
@@ -168,13 +177,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
             if (get().partnerId === matchData.partnerId) {
               set({ partnerName: resolvedName });
             }
-            if (matchData.chatId !== prevChatId) {
-              useMatchHistoryStore.getState().recordMatch(userId, {
-                partnerId: matchData.partnerId,
-                username: resolvedName,
-                profileImageUrl: profile?.profileImageUrl ?? null,
-                gender: profile?.gender || 'others',
-              });
+            if (matchData.chatId !== prevChatId && activeMatchHistoryId) {
+              useMatchHistoryStore.getState().saveMessages(userId, activeMatchHistoryId, get().messages);
             }
           });
         }
@@ -207,6 +211,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
                 ...formattedMessages
               ].sort((a, b) => a.timestamp - b.timestamp)
             }));
+            if (activeMatchHistoryId) {
+              useMatchHistoryStore.getState().saveMessages(userId, activeMatchHistoryId, get().messages);
+            }
           }
         });
 
@@ -235,7 +242,29 @@ export const useChatStore = create<ChatState>((set, get) => ({
         const prevChatId = get().currentChatId;
         const prevPartnerId = get().partnerId;
         if (prevChatId) {
+          // A browser disconnect clears both currentMatch and status. Keep the
+          // chat visible as offline; an online partner means they intentionally skipped.
+          const partnerStatus = prevPartnerId
+            ? (await firebaseGet(ref(database, `status/${prevPartnerId}`))).val()
+            : null;
+          if (prevPartnerId && partnerStatus?.state !== 'online') {
+            if (activeMatchHistoryId) {
+              useMatchHistoryStore.getState().setStatus(userId, activeMatchHistoryId, 'partner_disconnected');
+            }
+            set({ partnerOnline: false });
+            if (!get().messages.some(message => message.text.includes('has gone offline'))) {
+              get().addMessage({ text: `${get().partnerName || 'Stranger'} has gone offline`, from: 'system' });
+            }
+            return;
+          }
+
           offChatListeners(prevChatId, prevPartnerId);
+          get().addMessage({ text: `${get().partnerName || 'Stranger'} skipped this chat`, from: 'system' });
+          if (activeMatchHistoryId) {
+            useMatchHistoryStore.getState().setStatus(userId, activeMatchHistoryId, 'partner_skipped');
+            useMatchHistoryStore.getState().saveMessages(userId, activeMatchHistoryId, get().messages);
+            activeMatchHistoryId = null;
+          }
           const publicIds = get().messages.map(m => m.publicId).filter(Boolean) as string[];
           cleanupRandomChatMedia(publicIds);
           set({
@@ -246,7 +275,6 @@ export const useChatStore = create<ChatState>((set, get) => ({
             partnerTyping: false,
             partnerOnline: true
           });
-          get().addMessage({ text: 'Partner has disconnected', from: 'system' });
         }
       }
     });
@@ -270,6 +298,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
       off(ref(database, '.info/connected'));
       off(ref(database, `users/${userId}/currentMatch`));
       if (currentChatId) offChatListeners(currentChatId, partnerId);
+
+      if (activeMatchHistoryId) {
+        useMatchHistoryStore.getState().setStatus(userId, activeMatchHistoryId, 'you_disconnected');
+        useMatchHistoryStore.getState().saveMessages(userId, activeMatchHistoryId, get().messages);
+        activeMatchHistoryId = null;
+      }
 
       const statusRef = ref(database, `status/${userId}`);
       remove(statusRef).catch(err => console.error('Error removing user status:', err));
@@ -296,6 +330,16 @@ export const useChatStore = create<ChatState>((set, get) => ({
       activeQueueEntryRef = newQueueEntry;
       firebaseSet(newQueueEntry, { ...params, userId: activeUserId, timestamp: serverTimestamp() });
       onDisconnect(newQueueEntry).remove();
+    }
+  },
+
+  // Cancel a pending search before a match is found. Without this, a cancelled
+  // search leaves the queue entry in place and the matchmaker can still pair the
+  // user later, silently dropping them into an unwanted chat.
+  leaveQueue: () => {
+    if (activeQueueEntryRef) {
+      remove(activeQueueEntryRef).catch(() => {});
+      activeQueueEntryRef = null;
     }
   },
 
@@ -361,10 +405,15 @@ export const useChatStore = create<ChatState>((set, get) => ({
       });
 
       const publicIds = get().messages.map(m => m.publicId).filter(Boolean) as string[];
+      get().addMessage({ text: 'You skipped this chat', from: 'system' });
+      if (activeMatchHistoryId) {
+        useMatchHistoryStore.getState().setStatus(userId, activeMatchHistoryId, 'you_skipped');
+        useMatchHistoryStore.getState().saveMessages(userId, activeMatchHistoryId, get().messages);
+        activeMatchHistoryId = null;
+      }
       cleanupRandomChatMedia(publicIds);
 
       set({ isMatched: false, partnerName: null, partnerTyping: false, currentChatId: null, partnerId: null, partnerOnline: true });
-      get().addMessage({ text: 'You skipped this chat', from: 'system' });
     }
   },
 

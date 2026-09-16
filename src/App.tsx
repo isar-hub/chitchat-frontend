@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Onboarding from './pages/Onboarding';
 import Chat from './pages/Chat';
 import FriendChat from './pages/FriendChat';
+import MatchHistoryChat from './pages/MatchHistoryChat';
 import HomeDesktop from './pages/HomeDesktop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastContainer } from './components/ui/ToastContainer';
@@ -96,6 +97,14 @@ function App() {
               element={
                 <RequireAuth>
                   <FriendChat />
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/chat/history/:historyId"
+              element={
+                <RequireAuth>
+                  <MatchHistoryChat />
                 </RequireAuth>
               }
             />

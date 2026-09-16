@@ -16,6 +16,7 @@ import { InterestTag } from "@/components/ui/InterestTag";
 import { GlowButton } from "@/components/ui/GlowButton";
 import { AvatarPickerModal } from "@/components/ui/settings/AvatarPickerModal";
 import { cn } from "@/lib/utils";
+import { ReferenceSwitch } from "@/components/ui/ReferenceComponents";
 
 const AVAILABLE_VIBES = [
   { label: "Gaming", icon: <Gamepad2 size={16} /> },
@@ -42,10 +43,11 @@ export function ProfileSettingsPanel({
   const [isEditingVibes, setIsEditingVibes] = useState(false);
   const [vibes, setVibes] = useState<string[]>(profile?.vibes || []);
   const [saving, setSaving] = useState(false);
+  const [interestsOverride, setInterestsOverride] = useState<boolean | null>(null);
 
   const avatarUrl = resolveAvatarUrl(profile);
   const hasCustomAvatar = !!profile?.profileImageUrl;
-  const interestsEnabled = profile?.interestsEnabled !== false;
+  const interestsEnabled = interestsOverride ?? profile?.interestsEnabled !== false;
 
   // Friends/pending-requests keep their own denormalized copy of your profile
   // (for fast list rendering) — push changes out so those copies don't go stale.
@@ -108,12 +110,17 @@ export function ProfileSettingsPanel({
 
   const handleToggleInterests = async (next: boolean) => {
     if (!user) return;
-    await setDoc(
-      doc(firestore, "users", user.uid),
-      { interestsEnabled: next },
-      { merge: true },
-    );
-    onSaved();
+    setInterestsOverride(next);
+    try {
+      await setDoc(
+        doc(firestore, "users", user.uid),
+        { interestsEnabled: next },
+        { merge: true },
+      );
+      onSaved();
+    } catch {
+      setInterestsOverride(null);
+    }
   };
 
   const handleRemoveAvatar = async () => {
@@ -209,21 +216,8 @@ export function ProfileSettingsPanel({
               ({interestsEnabled ? "on" : "off"})
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => handleToggleInterests(!interestsEnabled)}
-              className={cn(
-                "w-11 h-6 rounded-full transition-colors relative shrink-0",
-                interestsEnabled ? "bg-[#D83D75]" : "bg-white/10",
-              )}
-            >
-              <span
-                className={cn(
-                  "absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform",
-                  interestsEnabled ? "translate-x-[22px]" : "translate-x-0.5",
-                )}
-              />
-            </button>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <ReferenceSwitch checked={interestsEnabled} onChange={handleToggleInterests} label="Match with interests" />
             {!isEditingVibes && (
               <button
                 onClick={() => {

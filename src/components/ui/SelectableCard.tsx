@@ -16,6 +16,10 @@ export function SelectableCard({
 }: SelectableCardProps) {
   return (
     <div
+      role="button"
+      tabIndex={disabled ? -1 : 0}
+      aria-pressed={selected}
+      aria-disabled={disabled}
       className={cn(
         'relative flex flex-col items-center justify-center cursor-pointer transition-all duration-200 overflow-hidden',
         'rounded-3xl border-2',
@@ -28,6 +32,12 @@ export function SelectableCard({
         className
       )}
       onClick={disabled ? undefined : props.onClick}
+      onKeyDown={disabled ? undefined : (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          props.onClick?.(e as unknown as React.MouseEvent<HTMLDivElement>);
+        }
+      }}
       {...props}
     >
       {/* Subtle overlay glow when selected to match the image */}
