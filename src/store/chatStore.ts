@@ -111,9 +111,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
     onValue(connectedRef, (snap) => {
       if (snap.val() === true) {
-        set({ isConnected: true, userId });
-        onDisconnect(userStatusRef).remove().then(() => {
-          firebaseSet(userStatusRef, { state: 'online', last_changed: serverTimestamp() });
+        // Register the disconnect cleanup and write the online status BEFORE flipping
+        // isConnected — joinQueue() fires the instant isConnected is true, and the
+        // matchmaker checks status/{uid} the moment it sees a new queue entry. Setting
+        // isConnected first (status write still in flight) let the matchmaker find no
+        // status yet and purge a perfectly-connected user from the queue as "offline".
+        onDisconnect(userStatusRef).remove();
+        firebaseSet(userStatusRef, { state: 'online', last_changed: serverTimestamp() }).then(() => {
+          set({ isConnected: true, userId });
         });
       } else {
         set({ isConnected: false });
