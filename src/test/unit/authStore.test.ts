@@ -24,6 +24,7 @@ vi.mock('firebase/firestore', () => ({
   doc:    mockDoc,
   setDoc: mockSetDoc,
   getDoc: mockGetDoc,
+  deleteField: () => '__deleteField__',
 }));
 
 vi.mock('../../lib/firebase', () => ({
@@ -120,13 +121,13 @@ describe('authStore — signInWithGoogle', () => {
     expect(mockSignInWithPopup).toHaveBeenCalledOnce();
   });
 
-  it('writes displayName and email to Firestore', async () => {
+  it('writes displayName to Firestore and strips email from the public profile', async () => {
     const mockUser = { uid: 'g1', email: 'alice@gmail.com', displayName: 'Alice', photoURL: 'https://photo.url' };
     mockSignInWithPopup.mockResolvedValue({ user: mockUser });
     await useAuthStore.getState().signInWithGoogle();
     const profileData = mockSetDoc.mock.calls[0][1];
     expect(profileData.username).toBe('Alice');
-    expect(profileData.email).toBe('alice@gmail.com');
+    expect(profileData.email).toBe('__deleteField__');
     expect(profileData.profileImageUrl).toBe('https://photo.url');
   });
 

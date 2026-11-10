@@ -7,7 +7,7 @@ import {
   type User,
 } from "firebase/auth";
 import { auth, googleProvider, firestore } from "../lib/firebase";
-import { doc, setDoc, getDoc } from "firebase/firestore";
+import { doc, setDoc, getDoc, deleteField } from "firebase/firestore";
 import { generateUniqueUsername } from "../lib/usernameGenerator";
 import { randomPresetAvatar } from "../lib/avatars";
 
@@ -32,7 +32,8 @@ const syncProfile = async (user: User, gender: string | null) => {
 
     await setDoc(userRef, {
       id: user.uid,
-      email: user.email || null,
+      // Profiles are readable by every signed-in user, so the email must not live here.
+      email: deleteField(),
       gender: existing?.gender || gender || 'others',
       username,
       profileImageUrl: existing?.profileImageUrl ?? user.photoURL ?? null,

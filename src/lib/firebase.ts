@@ -20,7 +20,8 @@ export const database = getDatabase(app);
 export const firestore = getFirestore(app);
 // Connect to local emulators only when VITE_USE_EMULATORS=true
 if (import.meta.env.VITE_USE_EMULATORS === 'true') {
-  connectFirestoreEmulator(firestore, '127.0.0.1', 8080);
+  // Port is overridable for machines where 8080 is blocked (must match the emulator config).
+  connectFirestoreEmulator(firestore, '127.0.0.1', Number(import.meta.env.VITE_FIRESTORE_EMULATOR_PORT) || 8080);
   connectDatabaseEmulator(database, '127.0.0.1', 9000);
   connectAuthEmulator(auth, 'http://127.0.0.1:9099');
 }

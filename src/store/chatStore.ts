@@ -331,7 +331,9 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
       set({ isMatched: false, messages: [], partnerName: null, currentChatId: null });
 
-      const newQueueEntry = push(ref(database, 'queues/waiting'));
+      // One queue slot per user (keyed by uid): re-joining overwrites instead of
+      // duplicating, and the security rules only let a user touch their own slot.
+      const newQueueEntry = ref(database, `queues/waiting/${activeUserId}`);
       activeQueueEntryRef = newQueueEntry;
       firebaseSet(newQueueEntry, { ...params, userId: activeUserId, timestamp: serverTimestamp() });
       onDisconnect(newQueueEntry).remove();
