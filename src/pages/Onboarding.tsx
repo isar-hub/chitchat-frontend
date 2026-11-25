@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GlowButton } from '@/components/ui/GlowButton';
 import { SelectableCard } from '@/components/ui/SelectableCard';
-import { User, Users } from 'lucide-react';
+import { Check, User, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { useAuthStore } from '../store/authStore';
@@ -69,10 +69,10 @@ export default function Onboarding() {
 
       {/* Main Card */}
       <div className="w-full flex-1 bg-[#2A1D27] rounded-[32px] p-6 pb-8 shadow-2xl relative">
-        <h2 className="text-3xl font-bold text-primary mb-2">Hey Buddy</h2>
-        <p className="text-xl mb-4">before you Start...</p>
+        <h2 className="text-3xl font-bold text-primary mb-2">Hey Stranger</h2>
+        <p className="text-xl mb-4">Before you start...</p>
         <p className="text-text-secondary text-sm mb-6 max-w-[90%]">
-          select your gender so we can match you with the right people
+          Select your gender so we can match you with the right people
         </p>
 
         <p className="font-bold mb-4">I am :</p>
@@ -114,26 +114,26 @@ export default function Onboarding() {
         </div>
 
         <p className="text-xs text-text-secondary mb-8">
-          *you can't change your gender after you register
+          You can't change your gender after you register
         </p>
 
         <div className="h-[1px] w-full bg-surface-light mb-6" />
 
         {/* Terms Agreement */}
         <label className="flex items-start gap-3 mb-8 cursor-pointer">
-          <div className="relative flex items-start mt-1">
+          <div className="relative flex items-start mt-0.5 shrink-0">
             <input
               type="checkbox"
               className="peer sr-only"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
             />
-            <div className="w-5 h-5 rounded border border-surface-light bg-transparent peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center transition-colors">
-              {agreed && <div className="w-2.5 h-2.5 bg-white rounded-sm" />}
+            <div className="w-5 h-5 rounded-md border-2 border-white/60 bg-white/5 peer-checked:bg-primary peer-checked:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary/60 flex items-center justify-center transition-colors">
+              {agreed && <Check size={14} strokeWidth={3.5} className="text-white" />}
             </div>
           </div>
           <p className="text-sm text-text-secondary leading-tight">
-            i'm at least <span className="font-bold text-white">18 years old</span> and have read and agree to the{' '}
+            I'm at least <span className="font-bold text-white">18 years old</span> and have read and agree to the{' '}
             <span className="font-bold text-white">Terms of service</span> and <span className="font-bold text-white">privacy policy</span>
           </p>
         </label>

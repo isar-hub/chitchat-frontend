@@ -31,6 +31,7 @@ import mailboxEmpty from "@/assets/mascots/mailbox-empty.png";
 import { PremiumModal } from "@/components/ui/PremiumModal";
 import { SettingsModal } from "@/components/ui/SettingsModal";
 import Chat from "@/pages/Chat";
+import { BothGenderIcon } from "@/components/ui/BothGenderIcon";
 import { ReferenceButton, ReferenceModal, ReferencePanel, ReferencePill, ReferenceSwitch } from "@/components/ui/ReferenceComponents";
 
 export default function HomeDesktop() {
@@ -98,7 +99,7 @@ export default function HomeDesktop() {
     setChatParams({
       gender: myGender || "male",
       interest: genderFilter,
-      vibes: vibes.filter((v) => v.selected).map((v) => v.label),
+      vibes: interestsEnabled ? vibes.filter((v) => v.selected).map((v) => v.label) : [],
     });
   };
 
@@ -196,13 +197,10 @@ export default function HomeDesktop() {
             </div>
 
             <ReferencePanel className="mt-8 mb-8 w-full max-w-[680px] px-4 py-5 sm:px-6">
-              <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">Your Interests(ON)</p><button onClick={() => setIsManageOpen(true)} className="text-[11px] text-white/70 hover:text-white">Manage</button></div>
-              <div className="mb-5 flex flex-wrap gap-2">
+              <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">Your Interests ({interestsEnabled ? "ON" : "OFF"})</p><ReferenceSwitch checked={interestsEnabled} onChange={handleInterestSwitch} label="Match with interests" /></div>
+              <div className={`mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-white/10 p-2 transition-opacity ${interestsEnabled ? "" : "opacity-50"}`}>
                 {(() => {
                   const selected = vibes.filter(v => v.selected);
-                  if (selected.length === 0) {
-                    return <p className="text-[11px] text-white/45">No interests selected yet — tap Manage to add some.</p>;
-                  }
                   const shown = showAllVibes ? selected : selected.slice(0, 3);
                   return <>
                     {shown.map(v => <ReferencePill key={v.id} onClick={() => toggleVibe(v.id)}>{v.label} ×</ReferencePill>)}
@@ -211,16 +209,17 @@ export default function HomeDesktop() {
                         {showAllVibes ? "Show less" : `+${selected.length - 3} more`}
                       </button>
                     )}
+                    <button onClick={() => setIsManageOpen(true)} className="rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/70 hover:bg-white/15 hover:text-white">Add An Interest.....</button>
                   </>;
                 })()}
               </div>
-              <p className="mb-3 text-sm font-bold">Gender Filter:</p>
+              <p className="mb-3 text-sm font-bold">Connect with:</p>
               <div className="grid grid-cols-3 gap-2 sm:gap-4">
-                {[{ label: "Female", icon: "♀" }, { label: "Both", icon: "♧" }, { label: "Male", icon: "♂" }].map(option => (
+                {[{ label: "Female", icon: "♀" }, { label: "Both", icon: <BothGenderIcon /> }, { label: "Male", icon: "♂" }].map(option => (
                   <ReferenceButton key={option.label} onClick={() => setGenderFilter(option.label === "Female" ? "female" : option.label === "Male" ? "male" : "both")} variant={genderFilter === (option.label === "Female" ? "female" : option.label === "Male" ? "male" : "both") ? "primary" : "outline"} className="min-h-[82px] flex-col rounded-lg px-2">{option.label !== "Both" && <Crown size={13} className="mb-0.5" />}<span className="text-xl">{option.icon}</span><span>{option.label}</span></ReferenceButton>
                 ))}
               </div>
-              <div className="mt-5 flex items-center justify-center gap-3"><button onClick={() => setIsManageOpen(true)} className="text-[11px] text-white/65 hover:text-white">Manage</button><ReferenceButton onClick={handleStartChat} className="h-10 w-48"><MessageSquare size={14} /> Start chat</ReferenceButton></div>
+              <div className="mt-5 flex items-center justify-center"><ReferenceButton onClick={handleStartChat} className="h-10 w-48"><MessageSquare size={14} /> Start chat</ReferenceButton></div>
             </ReferencePanel>
           </div>
           )}

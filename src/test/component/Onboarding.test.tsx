@@ -38,7 +38,7 @@ describe('Onboarding — initial render', () => {
 
   it('renders without crashing', () => {
     renderOnboarding();
-    expect(screen.getByText(/hey buddy/i)).toBeInTheDocument();
+    expect(screen.getByText(/hey stranger/i)).toBeInTheDocument();
   });
 
   // Regression #14: gender must be null by default (no card pre-selected)

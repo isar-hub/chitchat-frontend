@@ -129,13 +129,6 @@
     font-weight: 600;
   }
 
-  .desktop-state-toggle {
-    border-radius: 999px;
-    padding: 0.25rem 0.75rem;
-    background: color-mix(in srgb, var(--app-accent) 88%, white);
-    color: white;
-    font-size: 0.75rem;
-  }
 
   .desktop-state-control {
     display: flex;

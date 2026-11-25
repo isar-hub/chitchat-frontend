@@ -15,7 +15,8 @@ import { ref, set as firebaseSet, push as firebasePush } from 'firebase/database
 import { doc, getDoc, type DocumentData } from 'firebase/firestore';
 import { resolveAvatarUrl } from '@/lib/avatars';
 import { getVideoDuration, MAX_VIDEO_DURATION_SECONDS } from '@/lib/media';
-import { ReferenceButton, ReferenceModal } from '@/components/ui/ReferenceComponents';
+import { ReferenceButton, ReferenceModal, ReferenceSwitch } from '@/components/ui/ReferenceComponents';
+import { BothGenderIcon } from '@/components/ui/BothGenderIcon';
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -215,10 +216,10 @@ function DesktopChatExperience({ phase, partnerName, partnerTyping, messages, me
       {partnerTyping && <p className="text-xs text-white/50">{name} is typing...</p>}
       {ended && <div className="desktop-state-skip"><span>💔</span><span>You have skipped the chat</span><button onClick={onReport} className="desktop-state-action" data-variant="danger">⚠ Report</button></div>}
       <div className="space-y-2">
-        <div className="desktop-state-control"><span>⌘ Interests {interests.length ? `(${interests.join(', ')})` : '(none selected)'}</span><button onClick={() => onInterestsEnabledChange(!interestsEnabled)} className="desktop-state-toggle">{interestsEnabled ? 'ON' : 'OFF'}</button></div>
+        <div className="desktop-state-control"><span>⌘ Interests {interests.length ? `(${interests.join(', ')})` : '(none selected)'}</span><ReferenceSwitch checked={interestsEnabled} onChange={onInterestsEnabledChange} label="Match with interests" /></div>
         <div className="desktop-state-control">⚥ Gender Preference <span>⌄</span></div>
         <p className="text-center text-sm font-semibold text-[#eb4e89]">choose the gender as your preference</p>
-        <div className="desktop-state-choice-grid">{([{ id: 'male', label: 'Male', icon: '♂' }, { id: 'both', label: 'Both', icon: '♧' }, { id: 'female', label: 'Female', icon: '♀' }] as const).map(option => <button key={option.id} onClick={() => onGenderChange(option.id)} data-selected={gender === option.id} className="desktop-state-choice">{option.id !== 'both' && <Crown size={12} className="mx-auto mb-0.5" />}{option.icon}<br/>{option.label}</button>)}</div>
+        <div className="desktop-state-choice-grid">{([{ id: 'male', label: 'Male', icon: '♂' }, { id: 'both', label: 'Both', icon: <BothGenderIcon /> }, { id: 'female', label: 'Female', icon: '♀' }] as const).map(option => <button key={option.id} onClick={() => onGenderChange(option.id)} data-selected={gender === option.id} className="desktop-state-choice">{option.id !== 'both' && <Crown size={12} className="mx-auto mb-0.5" />}{option.icon}<br/>{option.label}</button>)}</div>
       </div>
       </div>
       <div className="desktop-state-footer"><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="secondary">{ended ? <RotateCcw size={18}/> : 'Esc'}</button><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="primary">{ended ? 'Start' : 'Skip'}</button><div className="desktop-state-composer flex-1"><Image size={20} className="text-white/60"/><input value={message} onChange={onMessageChange} onKeyDown={event => event.key === 'Enter' && onSend()} placeholder="Send A Message" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/55"/><Mic size={20} className="text-white/60"/><b className="text-sm">GIF</b></div></div>

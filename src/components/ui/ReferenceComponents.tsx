@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
@@ -53,10 +53,23 @@ interface ReferenceSwitchProps {
 }
 
 export function ReferenceSwitch({ checked, onChange, label }: ReferenceSwitchProps) {
+  const id = useId();
   return (
-    <button type="button" role="switch" aria-label={label} aria-checked={checked} onClick={() => onChange(!checked)} className={cn('relative h-6 w-11 shrink-0 rounded-full border transition-colors', checked ? 'border-[#f36c9f] bg-[#d83d75]' : 'border-white/15 bg-white/10')}>
-      <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform', checked ? 'translate-x-[22px]' : 'translate-x-0.5')} />
-    </button>
+    <div className="relative inline-block h-5 w-11 shrink-0">
+      <input
+        id={id}
+        type="checkbox"
+        role="switch"
+        aria-label={label}
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+        className="peer h-5 w-11 cursor-pointer appearance-none rounded-full bg-white/15 transition-colors duration-300 checked:bg-[#d83d75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f36c9f]/70"
+      />
+      <label
+        htmlFor={id}
+        className="absolute left-0 top-0 h-5 w-5 cursor-pointer rounded-full border border-white/30 bg-white shadow-sm transition-transform duration-300 peer-checked:translate-x-6 peer-checked:border-[#d83d75]"
+      />
+    </div>
   );
 }
 
