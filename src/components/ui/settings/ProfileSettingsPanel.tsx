@@ -173,20 +173,7 @@ export function ProfileSettingsPanel({
 
       {/* Username */}
       <div>
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-white font-bold">Username</p>
-          {!isEditingUsername && (
-            <button
-              onClick={() => {
-                setUsername(profile?.username || "");
-                setIsEditingUsername(true);
-              }}
-              className="px-3 py-1.5 rounded-lg bg-[#D83D75] text-white text-xs font-semibold hover:bg-[#c22f65] transition-colors"
-            >
-              Edit
-            </button>
-          )}
-        </div>
+        <p className="text-white font-bold mb-2">Username</p>
         {isEditingUsername ? (
           <div className="flex gap-2">
             <input
@@ -203,7 +190,18 @@ export function ProfileSettingsPanel({
             </GlowButton>
           </div>
         ) : (
-          <p className="text-white/70">{profile?.username || "User"}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="min-w-0 truncate text-white/70">{profile?.username || "User"}</p>
+            <button
+              onClick={() => {
+                setUsername(profile?.username || "");
+                setIsEditingUsername(true);
+              }}
+              className="shrink-0 px-3 py-1.5 rounded-lg bg-[#D83D75] text-white text-xs font-semibold hover:bg-[#c22f65] transition-colors"
+            >
+              Edit
+            </button>
+          </div>
         )}
       </div>
 

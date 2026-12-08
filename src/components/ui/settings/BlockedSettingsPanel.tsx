@@ -40,7 +40,7 @@ export function BlockedSettingsPanel({ userId }: BlockedSettingsPanelProps) {
   if (blocked.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center">
-        <img src={ghostEmpty} alt="" className="w-40 h-auto rounded-2xl mb-4" />
+        <img src={ghostEmpty} alt="" className="w-40 h-auto mb-4" />
         <p className="text-white font-bold text-lg">
           No blocked <span className="text-primary">users</span>
         </p>

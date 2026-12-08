@@ -92,14 +92,16 @@ export function SettingsModal({
   };
 
   return (
-    <ReferenceModal isOpen={isOpen} title="Settings" onClose={onClose} dialogClassName="lg:max-w-[calc(100vw-32px)] lg:min-h-[calc(100vh-72px)] lg:p-10">
+    // Fixed height (not content-driven) so switching tabs never resizes the dialog.
+    <ReferenceModal isOpen={isOpen} title="Settings" onClose={onClose} dialogClassName="h-[85vh] sm:h-[min(680px,90vh)] lg:h-[calc(100vh-72px)] lg:max-w-[calc(100vw-32px)] lg:p-10">
       <div className="grid gap-6 sm:grid-cols-[220px_minmax(0,1fr)]">
-        <nav className="flex flex-col gap-3">
+        {/* Phones: one horizontally scrollable row of tabs. sm+: vertical list. */}
+        <nav className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-col sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0">
           {MENU_ITEMS.map(item => (
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`flex items-center gap-3 rounded-full border px-5 py-4 text-left transition-colors ${view === item.id ? "border-[#e04486] bg-[#a52e68] text-white" : "border-white/10 bg-white/5 text-white/75 hover:bg-white/10"}`}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-left transition-colors sm:gap-3 sm:px-5 sm:py-4 ${view === item.id ? "border-[#e04486] bg-[#a52e68] text-white" : "border-white/10 bg-white/5 text-white/75 hover:bg-white/10"}`}
             >
               {item.icon}
               <span className="text-sm font-semibold">{item.label}</span>

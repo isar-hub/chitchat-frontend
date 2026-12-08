@@ -170,16 +170,16 @@ export default function HomeDesktop() {
           </div>
         </aside>
 
-        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-[#45132f]">
-          <header className="desktop-topbar flex items-center justify-between border-b border-black/10 px-4 sm:px-5">
+        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#45132f]">
+          <header className="desktop-topbar sticky top-0 z-20 flex shrink-0 items-center justify-between border-b border-black/10 px-4 sm:px-5">
             <div className="flex items-center gap-3">
               <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open navigation" className="sm:hidden"><Menu size={22} /></button>
               <h1 className="text-sm font-bold tracking-wide">NEW CHAT</h1>
             </div>
             <div className="flex items-center gap-5 text-white/85">
-              <button aria-label="Match history" onClick={() => setNoticePanel("history")} className="hover:text-white"><History size={16} /></button>
-              <button aria-label="Notifications" onClick={() => setNoticePanel("inbox")} className="hover:text-white"><Bell size={16} /></button>
-              <button aria-label="Friend requests" onClick={() => setNoticePanel("requests")} className="hover:text-white"><UserPlus size={16} /></button>
+              <button aria-label="Match history" onClick={() => setNoticePanel("history")} className="hover:text-white"><History size={17} /></button>
+              <button aria-label="Notifications" onClick={() => setNoticePanel("inbox")} className="hover:text-white"><Bell size={17} /></button>
+              <button aria-label="Friend requests" onClick={() => setNoticePanel("requests")} className="hover:text-white"><UserPlus size={17} /></button>
             </div>
           </header>
 
@@ -230,21 +230,21 @@ export default function HomeDesktop() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[90] sm:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <button aria-label="Close navigation" onClick={() => setIsMobileMenuOpen(false)} className="absolute inset-0 bg-black/45" />
-          <aside className="relative flex h-full w-[min(86vw,385px)] flex-col bg-[#731344] shadow-2xl">
-            <div className="flex h-[100px] items-center justify-between bg-[#cf3b78] px-5">
-              <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ef79a6] text-sm font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><span className="text-xl font-bold">{dbProfile?.username || user?.displayName || 'Guest'} ★</span></div>
-              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close navigation" className="text-white"><ChevronDown className="rotate-90" size={28} /></button>
+          <aside className="relative flex h-full w-[min(72vw,260px)] flex-col bg-[#731344] shadow-2xl">
+            <div className="flex h-12 shrink-0 items-center justify-between bg-[#cf3b78] px-3">
+              <div className="flex min-w-0 items-center gap-2"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ef79a6] text-[11px] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><span className="truncate text-sm font-bold">{dbProfile?.username || user?.displayName || 'Guest'}</span></div>
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close navigation" className="text-white"><ChevronDown className="rotate-90" size={18} /></button>
             </div>
-            <div className="m-3 grid grid-cols-2 rounded-2xl bg-[#5d1239] p-2">
-              <button onClick={() => { setActiveSection('chat'); setIsMobileMenuOpen(false); }} className={`flex items-center justify-center gap-2 rounded-lg py-3 text-base ${activeSection === 'chat' ? 'bg-[#c73d78]' : 'text-white/80'}`}><MessageCircle size={22} />Chat</button>
-              <button onClick={() => { setActiveSection('friends'); setIsMobileMenuOpen(false); }} className={`flex items-center justify-center gap-2 rounded-lg py-3 text-base ${activeSection === 'friends' ? 'bg-[#c73d78]' : 'text-white/80'}`}><Users size={22} />Friends</button>
+            <div className="mx-3 mt-3 mb-2 grid grid-cols-2 rounded-lg bg-[#5d1239] p-1">
+              <button onClick={() => setActiveSection('chat')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'chat' ? 'bg-[#c73d78]' : 'text-white/80'}`}><MessageCircle size={14} />Chat</button>
+              <button onClick={() => setActiveSection('friends')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'friends' ? 'bg-[#c73d78]' : 'text-white/80'}`}><Users size={14} />Friends</button>
             </div>
-            <div className="px-4 py-2 text-center text-lg font-medium">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
-            <div className="flex flex-1 items-center justify-center px-8 text-center text-white/85">
-              {activeSection === 'chat' ? <div><img src={mailboxEmpty} alt="" className="mx-auto mb-5 w-24 h-auto" /><p className="text-lg">No conversation yet. Connect and start messaging</p></div> : <div><div className="mb-5 text-6xl">🫂</div><p className="text-lg">Peace level: unmatched. Add friends if you dare.</p></div>}
+            <div className="px-3 py-1 text-center text-[10px] font-semibold tracking-wide text-white/65">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
+            <div className="flex flex-1 items-center justify-center px-6 text-center text-white/75">
+              {activeSection === 'chat' ? <div><img src={mailboxEmpty} alt="" className="mx-auto mb-2 w-12 h-auto" /><p className="text-xs">No conversation yet. Connect and start messaging</p></div> : <div><div className="mb-2 text-3xl">🫂</div><p className="text-xs">Peace level: unmatched. Add friends if you dare.</p></div>}
             </div>
-            <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-6 mb-4 flex h-16 items-center justify-center gap-3 rounded-md border-2 border-[#ed4b8b] bg-[#8f1c53] text-xl font-semibold"><Heart size={25} />Get More to Explore</button>
-            <div className="flex items-center gap-3 border-t border-white/10 p-5"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#ef79a6] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="flex-1"><p className="font-bold">{dbProfile?.username || user?.displayName || 'Guest'} ★</p><p className="text-white/80">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings"><Settings size={25} /></button></div>
+            <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-3 mb-3 flex h-9 items-center justify-center gap-2 rounded-md border border-[#ed4b8b] bg-[#8f1c53] text-xs font-semibold"><Heart size={13} />Get More to Explore</button>
+            <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5"><div className="flex h-8 w-8 shrink-0 text-xs items-center justify-center rounded-full bg-[#ef79a6] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || 'Guest'}</p><p className="text-[10px] text-white/55">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings" className="text-white/70"><Settings size={15} /></button></div>
           </aside>
         </div>
       )}
