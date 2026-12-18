@@ -1,0 +1,279 @@
+YAPSHAP – TERMS OF SERVICE
+Last Updated: [Insert Date]
+Effective Date: [Insert Date]
+Welcome to YapShap!
+YapShap is a platform designed to bring people together through spontaneous, anonymous conversations. Users can communicate through text messages, images, GIFs, emojis, stickers, and video clips, including media that can be shared using disappearing-message features.
+These Terms of Service ("Terms") govern your access to and use of the YapShap website, application, and related services.
+By accessing or using YapShap, you confirm that you have read, understood, and agreed to these Terms, our Privacy Policy, and our Community Guidelines.
+If you do not agree with these Terms, please do not use the Service.
+DEFINITIONS
+For the purposes of these Terms:
+* "YapShap", "we", "us", or "our" refers to [Insert Registered Legal Entity Name], the legal entity operating the YapShap platform, based in Kolkata, West Bengal, India.
+* "Service", "Platform", or "App" refers to the YapShap website, application, and associated services.
+* "User", "you", or "your" refers to any individual accessing or using YapShap.
+* "Content" refers to all information, text, messages, photographs, images, GIFs, stickers, emojis, videos, links, files, and other material submitted, uploaded, transmitted, or shared through the Platform.
+* "Chat" or "Conversation" refers to communication between two or more users through the Platform.
+* "Disappearing Media" refers to images, videos, or other supported media that are configured to become inaccessible through the Platform after a specified viewing period or other trigger.
+* "Account" refers to a registered account, temporary account, anonymous identifier, or session used to access YapShap.
+* "Community Guidelines" refers to the rules and standards established by YapShap for appropriate platform usage.
+UNDERSTANDING YAPSHAP
+YapShap is an anonymous social chatting platform that allows users to connect with strangers and engage in spontaneous conversations.
+Our Service may include:
+* Real-time text messaging.
+* Sharing photographs and images.
+* Sharing GIFs, stickers, emojis, and smileys.
+* Sending and receiving video clips.
+* Sending disappearing images and videos.
+* Temporary or session-based conversations.
+* Random matching and anonymous connections.
+* Other messaging features introduced in the future.
+YapShap is designed to provide anonymity between users. However, anonymity does not mean that the Platform cannot process technical or account-related information.
+We do not guarantee that users cannot identify each other or that information shared through conversations will remain private outside the Platform.
+Important: YapShap currently provides messaging and media-sharing functionality. Sending video clips does not mean that YapShap provides live video calling or video conferencing.
+1. ELIGIBILITY AND AGE REQUIREMENTS
+1.1. You must be at least 18 years old to access or use YapShap.
+1.2. By using the Service, you confirm that:
+* You are at least 18 years of age.
+* You have the legal capacity to agree to these Terms.
+* You have read and understood these Terms and our Privacy Policy.
+* You agree to comply with our Community Guidelines.
+* Your use of the Service does not violate any applicable laws.
+1.3. Individuals under 18 years of age are strictly prohibited from accessing or using YapShap.
+1.4. We reserve the right to restrict, suspend, or terminate accounts or sessions if we reasonably suspect that a user is underage.
+1.5. We may introduce age-verification mechanisms where required by applicable law or considered necessary for user safety.
+2. ACCOUNTS AND USER ACCESS
+2.1. YapShap may offer access through temporary sessions, anonymous identifiers, or registered accounts.
+2.2. You are responsible for maintaining the security of any account credentials or access information associated with your use of the Platform.
+2.3. You must not:
+* Impersonate another person or organisation.
+* Create accounts using misleading information.
+* Access another user's account without authorisation.
+* Circumvent account restrictions or bans.
+* Use multiple accounts to harass or manipulate other users.
+* Exploit temporary sessions to evade moderation.
+2.4. We reserve the right to restrict or terminate accounts or sessions that violate these Terms.
+3. ANONYMOUS CHATTING AND USER INTERACTIONS
+3.1. YapShap allows users to communicate with strangers through anonymous or pseudonymous conversations.
+3.2. You acknowledge that:
+* Other users may not disclose their actual identities.
+* Users may provide inaccurate or misleading information.
+* We do not independently verify every user's identity.
+* Conversations may be temporary and may end at any time.
+* We cannot guarantee the intentions or conduct of other users.
+3.3. You must treat other users respectfully and must not threaten, intimidate, harass, or manipulate them.
+3.4. We strongly recommend that you do not share sensitive personal information, including your full name, residential address, phone number, email address, financial details, passwords, government identification, or personal social media accounts.
+3.5. You are responsible for information you voluntarily disclose to other users.
+3.6. Other users may save, screenshot, photograph, screen-record, or otherwise reproduce information or media displayed on their devices. We cannot guarantee that content shared through YapShap will remain confidential.
+4. USER CONTENT AND MULTIMEDIA SHARING
+4.1. YapShap allows users to create, upload, transmit, receive, and share different forms of Content.
+4.2. Supported Content may include:
+* Text messages.
+* Images and photographs.
+* GIFs and animated images.
+* Emojis, smileys, and stickers.
+* Short video clips.
+* Disappearing photographs and videos.
+* Links and other supported attachments.
+4.3. You remain responsible for all Content you upload, send, or share through the Service.
+4.4. You must only upload or share Content that you have the legal right and necessary permission to distribute.
+4.5. You must not share Content that:
+* Is illegal, threatening, abusive, defamatory, or harassing.
+* Contains child sexual abuse or exploitation material.
+* Depicts or promotes terrorism or violent extremism.
+* Encourages serious violence or criminal activity.
+* Contains non-consensual intimate images or videos.
+* Includes sexual exploitation, coercion, or threats.
+* Promotes fraud, phishing, scams, or financial deception.
+* Contains malicious software or harmful links.
+* Violates another person's copyright, privacy, or other legal rights.
+* Is intended to intimidate, exploit, deceive, or harm another user.
+* Violates applicable Indian laws.
+4.6. You must not share intimate images or videos of another person without their valid consent.
+4.7. You must not secretly distribute private photographs, recordings, or other sensitive material belonging to another person.
+4.8. We reserve the right to remove or restrict Content that violates these Terms or applicable law.
+5. DISAPPEARING MESSAGES AND MEDIA
+5.1. YapShap may offer features that allow users to send photographs, videos, or other supported media that automatically become inaccessible after a specified period, viewing event, or other designated trigger.
+5.2. Disappearing Media is designed to provide users with greater control over the visibility and duration of shared Content.
+5.3. By using this feature, you acknowledge and agree that:
+* Disappearing Media may become inaccessible through the Platform after the applicable trigger.
+* Disappearing functionality does not guarantee permanent deletion from every device, server, backup, cache, or storage location.
+* Recipients may capture, screenshot, screen-record, photograph, or otherwise preserve displayed media.
+* Recipients may use another device to record or reproduce the content.
+* Technical failures, connectivity problems, or other circumstances may affect the operation of disappearing features.
+* Certain records may be retained where required for safety, moderation, security, or legal compliance.
+5.4. We do not guarantee that recipients cannot save or reproduce disappearing photographs or videos.
+5.5. You should never share sensitive, intimate, financial, or personally identifying material solely on the assumption that it will permanently disappear.
+5.6. We may temporarily process or retain media for service delivery, moderation, security, and compliance purposes in accordance with our Privacy Policy.
+5.7. We reserve the right to restrict or disable disappearing-media functionality where necessary for security, legal compliance, or technical reasons.
+6. COMMUNITY GUIDELINES AND PROHIBITED CONTENT
+Users must comply with our Community Guidelines.
+The following activities are prohibited:
+* Harassment, bullying, stalking, or targeted abuse.
+* Sexual harassment or unwanted explicit communication.
+* Sharing non-consensual intimate photographs or videos.
+* Child exploitation or abuse material.
+* Threats, blackmail, extortion, or intimidation.
+* Fraudulent activities and financial scams.
+* Impersonation and identity deception intended to cause harm.
+* Distribution of malicious links or harmful files.
+* Spamming or automated messaging.
+* Sharing illegal, violent, or extremist material.
+* Unauthorised collection or distribution of personal information.
+* Circumventing moderation or account restrictions.
+We may take appropriate action against users who violate these rules.
+7. CHAT AND MEDIA MODERATION
+7.1. User safety is important to us.
+7.2. We may use automated moderation systems, machine-learning technologies, and other appropriate tools to identify potentially harmful or prohibited activity.
+7.3. Depending on the features and moderation systems implemented, Content and activity that may be examined include:
+* Text messages.
+* Images and photographs.
+* GIFs and other animated media.
+* Video clips.
+* Links and attachments.
+* User reports and relevant account activity.
+7.4. Automated systems may be used to identify harassment, scams, spam, prohibited material, malicious links, and other violations.
+7.5. Our authorised moderation personnel may review relevant Content when flagged, reported, or reasonably necessary for safety, investigation, or legal compliance.
+7.6. Moderation actions may include:
+* Removing or blocking messages.
+* Restricting access to media-sharing features.
+* Ending conversations.
+* Issuing warnings.
+* Temporarily suspending accounts.
+* Permanently banning users.
+7.7. Some moderation decisions may be automated and may occur before human review.
+7.8. We do not guarantee that all harmful or inappropriate Content will be detected.
+7.9. If you believe a moderation decision was incorrect, contact us at [Insert Support Email].
+8. REPORTING AND BLOCKING USERS
+8.1. Users may report messages, photographs, videos, or other Content that violates these Terms.
+8.2. Where available, users may block other users to prevent unwanted communication.
+8.3. We may investigate reported Content and take appropriate action.
+8.4. Relevant Content or technical information may be preserved where necessary for investigations, platform safety, or legal obligations.
+8.5. False or malicious reporting may itself constitute a violation of these Terms.
+9. PRIVACY AND DATA PROTECTION
+9.1. Our collection and processing of personal information are explained in our separate Privacy Policy.
+9.2. We may process information necessary to operate the Platform, facilitate conversations, deliver media, prevent misuse, moderate Content, and comply with applicable laws.
+9.3. This information may include account information, technical identifiers, device information, session information, messages, photographs, videos, and moderation records, depending on the features used.
+9.4. Although YapShap provides anonymous communication between users, certain technical information may be processed by the Platform.
+9.5. We will handle personal information in accordance with applicable Indian data-protection laws, including the Digital Personal Data Protection Act, 2023, and applicable rules and provisions.
+9.6. Further information is available in our Privacy Policy.
+10. STORAGE AND RETENTION OF CONTENT
+10.1. Messages, photographs, GIFs, videos, and other media may be processed or temporarily stored to provide the Service.
+10.2. The retention period may depend on:
+* The type of Content.
+* Whether the Content is a normal or disappearing message.
+* Platform functionality.
+* Moderation requirements.
+* User reports.
+* Security investigations.
+* Legal or regulatory obligations.
+10.3. Disappearing Content may become inaccessible to users while certain technical copies or records remain temporarily stored.
+10.4. We may preserve relevant Content or associated information where legally required or reasonably necessary for safety, investigations, or the establishment or defence of legal claims.
+10.5. Our Privacy Policy explains our retention and deletion practices in greater detail.
+11. THIRD-PARTY SERVICES AND LINKS
+11.1. YapShap may contain links to external websites, applications, or third-party services.
+11.2. We do not control or accept responsibility for the policies, content, security, or practices of third-party services.
+11.3. Users access external websites at their own risk.
+11.4. We recommend exercising caution before opening links shared by strangers.
+12. INTELLECTUAL PROPERTY RIGHTS
+12.1. YapShap and its authorised licensors own or hold the necessary rights to the Platform's intellectual property.
+12.2. This includes the YapShap brand, name, logo, software, source code, website design, graphics, icons, and other original materials.
+12.3. You may not copy, distribute, modify, reverse-engineer, or commercially exploit our intellectual property without permission, except where permitted by applicable law.
+12.4. You retain the rights you lawfully hold in the Content you upload.
+12.5. By submitting Content, you grant us a limited, non-exclusive, worldwide, royalty-free licence to host, store, process, reproduce, and transmit that Content only as reasonably necessary to operate the Service, provide requested features, maintain security, moderate the Platform, and comply with legal obligations.
+12.6. This licence is subject to applicable law and our Privacy Policy.
+13. SUSPENSION AND TERMINATION
+13.1. We may suspend, restrict, or terminate access to YapShap for violations of these Terms or where necessary to protect users, the Platform, or comply with law.
+13.2. Grounds may include harassment, sharing prohibited Content, fraudulent behaviour, security violations, repeated abuse, or underage access.
+13.3. Depending on the circumstances, restrictions may be imposed with or without prior notice, where permitted by law.
+13.4. Users may discontinue using the Service at any time.
+13.5. Termination does not remove obligations or liabilities that arose before termination.
+13.6. Certain information may be retained after termination where required or permitted by applicable law.
+14. PROHIBITED USE OF THE PLATFORM
+You agree not to:
+* Access systems or accounts without authorisation.
+* Test or exploit vulnerabilities without permission.
+* Circumvent security restrictions.
+* Reverse-engineer Platform software except where permitted by law.
+* Scrape, download, or collect user data using unauthorised automated tools.
+* Distribute malware or harmful code.
+* Overload or disrupt the Service.
+* Manipulate identifiers to facilitate unlawful activities.
+* Exploit Platform features to harass or harm others.
+* Encourage or assist another person in prohibited activities.
+We reserve the right to take appropriate action against violations.
+15. SERVICE AVAILABILITY AND DISCLAIMER
+15.1. YapShap is provided on an "as available" basis.
+15.2. We do not guarantee uninterrupted or error-free operation.
+15.3. We do not guarantee that all Content will be delivered successfully or that disappearing-media functionality will work without technical interruptions.
+15.4. We do not guarantee that users will behave appropriately or that all harmful Content will be detected.
+15.5. We may modify, update, suspend, or discontinue features when necessary.
+15.6. Nothing in these Terms excludes any rights or protections that cannot legally be excluded under Indian law.
+16. USER INTERACTIONS AND LIMITATION OF LIABILITY
+16.1. YapShap facilitates communication between users but is not a party to their private conversations.
+16.2. Users are responsible for their interactions and the Content they choose to share.
+16.3. To the maximum extent permitted by law, we are not liable for indirect or consequential losses arising from:
+* User-generated Content.
+* Conduct of other users.
+* Unauthorised reproduction of shared media.
+* Screenshots or recordings made by recipients.
+* Third-party services.
+* Temporary Service interruptions.
+* Technical failures or data loss.
+16.4. We do not guarantee complete confidentiality or permanent deletion of Content shared through the Platform.
+16.5. Nothing in these Terms excludes or limits liability that cannot legally be excluded under applicable Indian law, including liability arising from our own legally actionable conduct.
+16.6. Your statutory consumer rights remain unaffected.
+17. INDEMNIFICATION
+To the extent permitted by applicable law, you agree to indemnify and hold harmless YapShap and its lawful operators, employees, and representatives against third-party claims, reasonable legal expenses, and liabilities arising directly from:
+* Your violation of these Terms.
+* Your unlawful use of the Service.
+* Your infringement of another person's rights.
+* Your distribution of prohibited Content.
+* Your fraudulent or intentionally harmful conduct.
+This provision does not require indemnification for losses caused by our own unlawful conduct.
+18. CHANGES TO THESE TERMS
+18.1. We may update these Terms to reflect changes in our features, business operations, or legal requirements.
+18.2. Updated Terms will be published on our website with a revised date.
+18.3. Where required by law, we will provide appropriate notice and obtain necessary consent.
+18.4. Continued use of the Service following legally effective updates constitutes acceptance where legally valid.
+19. GRIEVANCE REDRESSAL
+We aim to address legitimate complaints in accordance with applicable Indian laws.
+Complaints concerning unlawful Content, user misconduct, privacy, or other Platform issues may be submitted through the designated reporting channels.
+We will acknowledge and resolve complaints within the timelines prescribed by applicable law.
+20. GOVERNING LAW AND JURISDICTION
+20.1. These Terms shall be governed by and interpreted in accordance with the laws of India.
+20.2. Subject to applicable law, disputes arising out of or relating to these Terms shall fall within the jurisdiction of the competent courts in Kolkata, West Bengal, India.
+20.3. Nothing in these Terms restricts statutory rights or remedies available before competent courts, consumer commissions, or regulatory authorities.
+21. LEGAL COMPLIANCE
+We intend to operate YapShap in accordance with applicable Indian laws and regulations, including, where applicable:
+* Information Technology Act, 2000.
+* Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as amended.
+* Digital Personal Data Protection Act, 2023, and applicable rules and provisions.
+* Consumer Protection Act, 2019.
+* Other applicable Indian laws and regulations.
+Users must comply with all applicable laws while using the Service.
+22. SEVERABILITY
+If any provision of these Terms is held invalid or unenforceable, the remaining provisions shall continue to apply to the extent permitted by law.
+23. ENTIRE AGREEMENT
+These Terms, together with our Privacy Policy and Community Guidelines, constitute the agreement governing your use of YapShap.
+24. FORCE MAJEURE
+We shall not be responsible for delays or failures caused by circumstances beyond our reasonable control, including natural disasters, government restrictions, power failures, internet infrastructure disruptions, cyberattacks, or other unforeseen events.
+25. CHILDREN'S PRIVACY
+YapShap is intended exclusively for adults aged 18 and above.
+We do not knowingly permit individuals under 18 to use the Service. If we become aware of underage use, we will take appropriate steps in accordance with applicable law.
+26. ACCOUNT DELETION AND USER REQUESTS
+26.1. Users may stop using YapShap at any time.
+26.2. Where available, users may use the in-app account deletion feature.
+26.3. Users may contact [Insert Support Email] for account deletion or other account-related requests.
+26.4. Personal information will be handled in accordance with applicable law and our Privacy Policy.
+26.5. Certain records may be retained where legally required or otherwise lawfully permitted.
+CONTACT US
+For questions, complaints, or concerns regarding these Terms, please contact:
+YapShap – Customer Support
+* Legal Entity: [Insert Registered Legal Entity Name]
+* Brand: YapShap
+* Location: Kolkata, West Bengal, India
+* Support Email: [Insert Support Email]
+* Grievance Email: [Insert Grievance Email]
+* Website: [Insert Website URL]
+* Registered Address: [Insert Complete Registered Address]
+Come bored. Meet random. Leave smiling.

@@ -117,6 +117,11 @@ export function SettingsModal({
           {view === "blocked" && user && <BlockedSettingsPanel userId={user.uid} />}
         </div>
       </div>
+      <footer className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/55">
+        {[["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"], ["/refund", "Refund Policy"]].map(([href, label]) => (
+          <a key={href} href={href} target="_blank" rel="noopener" className="hover:text-white hover:underline">{label}</a>
+        ))}
+      </footer>
     </ReferenceModal>
   );
 }

@@ -567,7 +567,7 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
                 <User size={16} className="text-white/40" />
               </div>
               <span className="text-white/40 text-sm font-medium">
-                {phase === 'searching' ? 'Searching...' : 'ChitChat'}
+                {phase === 'searching' ? 'Searching...' : 'YapShap'}
               </span>
             </div>
           )}

@@ -62,7 +62,7 @@ export default function Onboarding() {
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary" />
           </div>
         </div>
-        <h1 className="text-4xl font-bold mb-2 tracking-tight">ABC</h1>
+        <h1 className="text-4xl font-bold mb-2 tracking-tight">YapShap</h1>
         <p className="text-text-secondary text-lg">Talk to strangers.</p>
         <p className="text-text-secondary text-lg">Stay anonymous.</p>
       </div>
@@ -134,7 +134,7 @@ export default function Onboarding() {
           </div>
           <p className="text-sm text-text-secondary leading-tight">
             I'm at least <span className="font-bold text-white">18 years old</span> and have read and agree to the{' '}
-            <span className="font-bold text-white">Terms of service</span> and <span className="font-bold text-white">privacy policy</span>
+            <a href="/terms" target="_blank" rel="noopener" className="font-bold text-white underline underline-offset-2 hover:text-primary">Terms of service</a> and <a href="/privacy" target="_blank" rel="noopener" className="font-bold text-white underline underline-offset-2 hover:text-primary">privacy policy</a>
           </p>
         </label>
 

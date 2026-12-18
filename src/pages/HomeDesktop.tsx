@@ -191,7 +191,7 @@ export default function HomeDesktop() {
           <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-8 sm:px-6 lg:px-10">
             <div className="mt-3 text-center">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#ec4d91]/30 bg-[#8b2356] text-[#f26ca5]"><Sparkles size={21} /></div>
-              <h2 className="text-3xl font-black tracking-tight">ABC</h2>
+              <h2 className="text-3xl font-black tracking-tight">YapShap</h2>
               <p className="mt-1 text-[11px] text-white/80">Talk to strangers.</p>
               <p className="text-[11px] text-white/80">Stay anonymous.</p>
             </div>

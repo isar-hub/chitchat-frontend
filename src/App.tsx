@@ -5,6 +5,7 @@ import Chat from './pages/Chat';
 import FriendChat from './pages/FriendChat';
 import MatchHistoryChat from './pages/MatchHistoryChat';
 import HomeDesktop from './pages/HomeDesktop';
+import LegalPage from './pages/LegalPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { useAuthStore } from './store/authStore';
@@ -74,6 +75,11 @@ function App() {
                 </RedirectIfAuthed>
               }
             />
+
+            {/* Public legal pages — readable signed in or not */}
+            <Route path="/privacy" element={<LegalPage doc="privacy" />} />
+            <Route path="/terms" element={<LegalPage doc="terms" />} />
+            <Route path="/refund" element={<LegalPage doc="refund" />} />
 
             {/* Protected — requires sign-in */}
             <Route

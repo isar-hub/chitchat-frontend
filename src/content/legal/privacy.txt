@@ -1,0 +1,293 @@
+YAPSHAP – PRIVACY POLICY
+Last Updated: [Insert Date]
+Effective Date: [Insert Date]
+At YapShap, your privacy matters to us.
+YapShap is an anonymous social chatting platform that allows people to connect and communicate through text messages, photographs, images, GIFs, emojis, stickers, and video clips. Certain media may also be shared using disappearing-message functionality.
+This Privacy Policy explains how we collect, use, process, store, share, and protect information when you access or use our website or application.
+We are committed to handling personal information responsibly and in accordance with applicable Indian data-protection laws.
+By accessing or using YapShap, you acknowledge that you have read this Privacy Policy.
+1. WHO WE ARE
+YapShap is operated by:
+* Platform Name: YapShap
+* Business Location: Kolkata, West Bengal, India.
+* Contact Email: [Insert Privacy Contact Email]
+* Website: [Insert Website URL]
+For the purposes of applicable data-protection laws, the legal entity operating YapShap will act in the relevant capacity of a Data Fiduciary or other applicable regulated entity, as determined by the nature of its processing activities.
+2. INFORMATION WE COLLECT
+Depending on how you use YapShap and which features you access, we may collect or process the following categories of information.
+2.1. Account and Session Information
+When you access YapShap, we may collect:
+* Account identifiers.
+* Anonymous usernames or display names.
+* Session identifiers.
+* Account creation information.
+* Login and authentication information, where applicable.
+* Account preferences and settings.
+* Account status and moderation history.
+If you use YapShap without creating a permanent account, certain session-related information may still be processed to provide the Service.
+2.2. Technical and Device Information
+We may automatically collect technical information such as:
+* IP address.
+* Browser type and version.
+* Device type.
+* Operating system.
+* Device and session identifiers.
+* Approximate location derived from IP address, where enabled and necessary.
+* Connection information.
+* Error logs and diagnostic information.
+* Usage timestamps.
+This information may be used to maintain security, troubleshoot issues, prevent abuse, and improve platform performance.
+2.3. Text Messages and Conversations
+When you use YapShap, we may process:
+* Messages you send.
+* Messages you receive.
+* Conversation identifiers.
+* Message timestamps.
+* Delivery and viewing status, where supported.
+* Information associated with reported conversations.
+This information is processed to facilitate communication and provide the messaging features of the Platform.
+2.4. Images, Photographs, GIFs, and Stickers
+When you share images, photographs, GIFs, or other visual content, we may process:
+* The uploaded media files.
+* File formats and sizes.
+* Upload and delivery timestamps.
+* Associated conversation identifiers.
+* Technical metadata associated with the files.
+* Relevant moderation information.
+We may temporarily store or process such files to deliver them to intended recipients, provide media functionality, and maintain platform safety.
+2.5. Video Clips
+YapShap allows users to send and receive video clips through supported messaging features.
+When users upload or share videos, we may process:
+* The uploaded video files.
+* Video formats and file sizes.
+* Upload and delivery information.
+* Associated message and conversation identifiers.
+* Technical metadata.
+* Moderation and safety-related information.
+Videos are treated as user-generated Content.
+Important: YapShap's video-sharing functionality does not mean that the Platform provides live video calling, video conferencing, or camera-based communication.
+2.6. Disappearing Photos and Videos
+YapShap may offer features that allow users to send photographs and videos that automatically become inaccessible after a designated viewing period or other trigger.
+When you use these features, we may process:
+* The uploaded media.
+* The sender and recipient identifiers.
+* The relevant conversation identifier.
+* Delivery timestamps.
+* Viewing or expiration status, where supported.
+* Technical records required to operate the feature.
+* Relevant moderation or safety information.
+Disappearing media is designed to provide temporary visibility within the Platform.
+However, disappearance from the chat interface does not necessarily mean that every technical copy or associated record is immediately and permanently erased.
+We may retain limited information where necessary for platform security, moderation, legal compliance, or other lawful purposes.
+2.7. Reports and Moderation Information
+If you report another user or Content, we may collect:
+* Your report.
+* The reported user's identifier.
+* Relevant messages or media.
+* Conversation references.
+* Report timestamps.
+* Information necessary to investigate the complaint.
+* Moderation decisions and related records.
+This information helps us investigate violations and maintain a safer platform.
+3. HOW WE USE YOUR INFORMATION
+We may use collected information for the following purposes:
+3.1. Providing the Service
+* Creating and managing accounts or sessions.
+* Connecting users.
+* Delivering text messages.
+* Uploading and displaying photographs and GIFs.
+* Delivering video clips.
+* Operating disappearing-media functionality.
+* Maintaining messaging functionality.
+3.2. Platform Safety and Moderation
+* Detecting abusive behaviour.
+* Identifying spam and suspicious activity.
+* Detecting harmful or prohibited Content.
+* Investigating user reports.
+* Preventing fraud and misuse.
+* Enforcing our Terms of Service and Community Guidelines.
+3.3. Security and Fraud Prevention
+* Detecting unauthorised access.
+* Identifying suspicious login activity.
+* Preventing automated abuse.
+* Protecting our systems and infrastructure.
+* Investigating security incidents.
+3.4. Platform Improvement
+* Understanding how users interact with the Platform.
+* Identifying technical issues.
+* Improving performance and reliability.
+* Developing new features.
+* Evaluating moderation and safety systems.
+3.5. Legal Compliance
+We may process information to:
+* Comply with applicable Indian laws.
+* Respond to lawful government or law enforcement requests.
+* Meet applicable regulatory requirements.
+* Resolve disputes.
+* Protect our legal rights.
+* Investigate suspected illegal activity.
+4. ANONYMITY AND YOUR PRIVACY
+YapShap is designed to allow users to communicate without necessarily revealing their real-world identities.
+However, it is important to understand the difference between anonymity and complete privacy.
+4.1. Other users may not be able to see your real identity unless you choose to disclose it.
+4.2. We may still process technical information such as IP addresses, session identifiers, device information, and other relevant records.
+4.3. We do not guarantee that users cannot identify one another through information voluntarily shared during conversations.
+4.4. You should avoid sharing personally identifying or sensitive information with strangers.
+4.5. Anonymous communication does not mean that unlawful activity is untraceable or exempt from investigation.
+4.6. Where legally required, we may disclose relevant information to authorised authorities.
+5. HOW DISAPPEARING MEDIA WORKS
+This section is particularly important for users of YapShap.
+5.1. Certain messaging features may allow photographs or videos to disappear after they have been viewed or after another specified trigger.
+5.2. The purpose of disappearing media is to limit how long Content remains accessible through the normal Platform interface.
+5.3. However, disappearing media does not guarantee that the Content cannot be saved or reproduced.
+5.4. Recipients may be able to:
+* Take screenshots.
+* Record their screens.
+* Photograph their screens using another device.
+* Capture or reproduce displayed media through other methods.
+5.5. We cannot guarantee that a recipient will not preserve Content before it disappears.
+5.6. Some technical information may remain temporarily in system storage, backups, caches, or other infrastructure even after Content becomes inaccessible through the chat interface.
+5.7. Where necessary, we may preserve limited Content or associated information for moderation, security investigations, legal compliance, or the establishment or defence of legal claims.
+5.8. Users should not rely on disappearing-media features to share highly sensitive, intimate, confidential, or personally identifying information.
+Our principle: Disappearing means temporary visibility within the Platform, not guaranteed permanent erasure from every possible location or device.
+6. HOW WE SHARE INFORMATION
+We do not treat your personal information as public information simply because you use an anonymous chatting platform.
+However, information may be shared in the following circumstances.
+6.1. With Other Users
+Information you intentionally send to another user, including messages, photographs, GIFs, and videos, will be made available to the intended recipient according to the relevant messaging feature.
+Once shared, the recipient may save or reproduce the information.
+6.2. With Service Providers
+We may use third-party service providers to operate YapShap.
+These may include providers offering:
+* Cloud hosting and infrastructure.
+* Database and storage services.
+* Content delivery networks.
+* Security and fraud prevention.
+* Automated moderation.
+* Error monitoring and diagnostics.
+* Email and customer support.
+* Analytics and technical services.
+These providers may process information on our behalf as necessary to provide their services, subject to appropriate contractual and legal safeguards.
+6.3. With Moderators
+Authorised moderation personnel may access relevant messages, photographs, videos, reports, or associated information when necessary to investigate suspected violations, user complaints, safety concerns, or legal matters.
+Access should be limited to what is reasonably necessary for the relevant purpose.
+6.4. With Government and Law Enforcement Authorities
+We may disclose information when required by applicable law, valid legal process, or lawful requests from authorised authorities.
+We may also take appropriate action where disclosure is necessary or legally permitted to address serious safety concerns or suspected unlawful activity.
+6.5. Business Transfers
+If YapShap undergoes a merger, acquisition, restructuring, or sale of assets, relevant information may be transferred as part of that transaction, subject to applicable legal requirements and appropriate safeguards.
+7. DATA STORAGE AND RETENTION
+7.1. We retain information only for as long as reasonably necessary for the purposes described in this Privacy Policy, subject to applicable legal requirements.
+7.2. Different categories of information may have different retention periods.
+7.3. Retention may depend on:
+* The type of information.
+* Whether the information is associated with a temporary or registered account.
+* Whether Content is a normal or disappearing message.
+* Platform functionality.
+* User reports and moderation requirements.
+* Security investigations.
+* Legal or regulatory obligations.
+7.4. Disappearing media may become inaccessible to users before all associated technical records have been deleted.
+7.5. We may retain certain information for longer periods where required by law or reasonably necessary to address disputes, prevent abuse, investigate security incidents, or protect legal rights.
+7.6. We will implement retention and deletion procedures appropriate to our operational requirements and applicable law.
+7.7. Further information about specific retention periods will be provided in our data-retention practices once finalised.
+8. DATA SECURITY
+8.1. We take reasonable technical and organisational measures to protect information processed through YapShap.
+8.2. These measures may include:
+* Access restrictions.
+* Authentication and authorisation controls.
+* Secure data transmission.
+* Server and infrastructure security.
+* Monitoring for suspicious activity.
+* Appropriate safeguards for stored information.
+* Security reviews and updates.
+8.3. No internet-based platform can guarantee absolute security.
+8.4. We cannot guarantee that unauthorised access, cyberattacks, data breaches, or technical failures will never occur.
+8.5. In the event of a personal data breach, we will take appropriate steps and provide notifications as required by applicable law.
+9. COOKIES AND SIMILAR TECHNOLOGIES
+9.1. YapShap may use cookies, local storage, session identifiers, and similar technologies to operate and improve the Platform.
+9.2. These technologies may be used to:
+* Maintain user sessions.
+* Remember preferences.
+* Support authentication.
+* Improve website performance.
+* Detect suspicious activity.
+* Analyse technical usage.
+9.3. You may be able to manage certain cookie settings through your browser.
+9.4. Disabling essential cookies or storage technologies may affect the functionality of the Service.
+9.5. Any non-essential analytics or advertising technologies will be implemented in accordance with applicable consent and legal requirements.
+10. THIRD-PARTY SERVICES
+10.1. YapShap may rely on external providers for hosting, storage, security, moderation, analytics, and other technical functions.
+10.2. We may also provide links to third-party websites or services.
+10.3. We are not responsible for the privacy practices of independent third-party websites.
+10.4. We encourage users to review the relevant privacy policies before interacting with external services.
+10.5. Where third-party providers process personal data on our behalf, we will seek to ensure that appropriate contractual and legal safeguards are in place.
+11. INTERNATIONAL DATA TRANSFERS
+11.1. Depending on the infrastructure and service providers used by YapShap, certain information may be processed or stored on servers located outside India.
+11.2. Where personal data is transferred outside India, we will comply with applicable Indian data-protection laws and any relevant restrictions or requirements imposed by the Government of India.
+11.3. We will take appropriate steps to ensure that such processing is carried out with suitable safeguards.
+12. YOUR PRIVACY RIGHTS
+Subject to applicable law, you may have rights concerning your personal information, including:
+* The right to access information about personal data being processed.
+* The right to request correction of inaccurate or incomplete information.
+* The right to request erasure of personal data where applicable.
+* The right to withdraw consent where processing is based on consent.
+* The right to raise grievances.
+* The right to nominate another individual where provided under applicable law.
+You may exercise applicable rights by contacting us through the details provided in this Privacy Policy.
+We may need to verify your identity or request additional information before processing certain requests.
+Certain information may be retained where required by law or where another lawful ground applies.
+13. ACCOUNT DELETION AND DATA DELETION
+13.1. Users may stop using YapShap at any time.
+13.2. Where available, users may delete their accounts through the in-app account deletion feature.
+13.3. If account deletion functionality is not available, users may contact us at [Insert Privacy Contact Email].
+13.4. Following a valid deletion request, we will take appropriate steps to erase personal information that is no longer necessary to retain, subject to applicable law.
+13.5. Certain information may need to be retained for:
+* Legal and regulatory compliance.
+* Security investigations.
+* Fraud prevention.
+* Pending complaints.
+* Dispute resolution.
+* Establishment, exercise, or defence of legal claims.
+13.6. Deleting an account does not necessarily remove copies of Content already saved independently by another user.
+13.7. Content previously shared with other users may remain on their devices or in their possession.
+14. CHILDREN'S PRIVACY
+14.1. YapShap is intended exclusively for individuals aged 18 and above.
+14.2. We do not knowingly permit individuals under 18 to use our Service.
+14.3. We do not knowingly seek to collect personal information from individuals under 18 in violation of applicable law.
+14.4. If we become aware of underage use, we will take appropriate steps to restrict access and address the relevant personal information in accordance with applicable legal requirements.
+14.5. If you believe an underage individual is using YapShap, please contact us at [Insert Support Email].
+15. CHANGES TO THIS PRIVACY POLICY
+15.1. We may update this Privacy Policy from time to time.
+15.2. Changes may be made to reflect new features, technical developments, changes in our data practices, or legal requirements.
+15.3. Updated versions will be published on our website with a revised "Last Updated" date.
+15.4. Where required by law, we will provide appropriate notice and obtain necessary consent.
+15.5. We encourage users to review this Privacy Policy periodically.
+16. GRIEVANCE REDRESSAL
+If you have questions, concerns, or complaints about how your personal information is collected, processed, stored, or shared, you may contact our designated grievance contact.
+Privacy and Grievance Contact
+* Name: [Insert Grievance Officer Name]
+* Designation: Grievance Officer / Privacy Contact
+* Email: [Insert Grievance Email]
+* Address: [Insert Complete Business Address]
+* Location: Kolkata, West Bengal, India.
+We will handle complaints and requests in accordance with applicable Indian data-protection laws and other relevant legal requirements.
+17. APPLICABLE LAW
+This Privacy Policy shall be interpreted in accordance with applicable laws of India, including, where applicable:
+* Digital Personal Data Protection Act, 2023, and applicable rules and provisions.
+* Information Technology Act, 2000.
+* Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as amended.
+* Other applicable Indian laws and regulations.
+Subject to applicable law, disputes relating to this Privacy Policy shall fall within the jurisdiction of the competent courts in Kolkata, West Bengal, India.
+CONTACT US
+For questions, concerns, privacy requests, or complaints, please contact:
+YapShap – Privacy Support
+* Legal Entity: [Insert Registered Legal Entity Name]
+* Platform: YapShap
+* Location: Kolkata, West Bengal, India.
+* Privacy Email: [Insert Privacy Contact Email]
+* Support Email: [Insert Support Email]
+* Grievance Email: [Insert Grievance Email]
+* Website: [Insert Website URL]
+* Registered Address: [Insert Complete Registered Address]
+Your conversations are yours. Your privacy matters.
