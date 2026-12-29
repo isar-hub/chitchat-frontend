@@ -1,6 +1,6 @@
 YAPSHAP – TERMS OF SERVICE
-Last Updated: [Insert Date]
-Effective Date: [Insert Date]
+Last Updated: 19 December , 2026
+Effective Date: 19 December , 2026
 Welcome to YapShap!
 YapShap is a platform designed to bring people together through spontaneous, anonymous conversations. Users can communicate through text messages, images, GIFs, emojis, stickers, and video clips, including media that can be shared using disappearing-message features.
 These Terms of Service ("Terms") govern your access to and use of the YapShap website, application, and related services.
@@ -267,13 +267,11 @@ We do not knowingly permit individuals under 18 to use the Service. If we become
 26.4. Personal information will be handled in accordance with applicable law and our Privacy Policy.
 26.5. Certain records may be retained where legally required or otherwise lawfully permitted.
 CONTACT US
-For questions, complaints, or concerns regarding these Terms, please contact:
+For questions, complaints, or concerns regarding these Terms, please contact: yapshapchat@gmail.com
 YapShap – Customer Support
-* Legal Entity: [Insert Registered Legal Entity Name]
-* Brand: YapShap
-* Location: Kolkata, West Bengal, India
-* Support Email: [Insert Support Email]
-* Grievance Email: [Insert Grievance Email]
-* Website: [Insert Website URL]
-* Registered Address: [Insert Complete Registered Address]
+* Platform: YapShap
+* Location: Kolkata, West Bengal, India.
+* Support Email: yapshapchat@gmail.com
+* Website: https://yapshap.com/
+* Address: 9, Nawab Abdur Rahman Street , Kolkata 700016 , West Bengal , India
 Come bored. Meet random. Leave smiling.

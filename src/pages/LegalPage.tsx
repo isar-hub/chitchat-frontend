@@ -17,6 +17,8 @@ const DOCS: Record<LegalDoc, { text: string; label: string; path: string }> = {
   refund: { text: refundText, label: 'Refund Policy', path: '/refund' },
 };
 
+const UNNUMBERED_HEADINGS = new Set(['DEFINITIONS', 'UNDERSTANDING YAPSHAP', 'CONTACT US']);
+
 type Block =
   | { kind: 'h2' | 'h3' | 'p'; text: string }
   | { kind: 'ul'; items: string[] };
@@ -36,8 +38,9 @@ function parse(text: string): { title: string; meta: string[]; blocks: Block[] }
       else blocks.push({ kind: 'ul', items: [line.slice(2)] });
       continue;
     }
-    // "1. WHO WE ARE", "1. Eligible Refund Requests", "DEFINITIONS", "CONTACT US"
-    if (/^\d+\. .*[^.:]$/.test(line) || /^[A-Z][A-Z\s&'’–-]{3,}$/.test(line)) { blocks.push({ kind: 'h2', text: line }); continue; }
+    // "1. WHO WE ARE", "1. Eligible Refund Requests", plus the doc's few unnumbered section titles.
+    // (Other all-caps lines, like "YAPSHAP SUPPORT", are plain text in the doc, so they stay paragraphs.)
+    if (/^\d+\. .*[^.:]$/.test(line) || UNNUMBERED_HEADINGS.has(line)) { blocks.push({ kind: 'h2', text: line }); continue; }
     // "2.1. Account and Session Information" (numbered clauses that end in "." or ":" stay paragraphs)
     if (/^\d+\.\d+\. .*[^.:]$/.test(line)) { blocks.push({ kind: 'h3', text: line }); continue; }
     blocks.push({ kind: 'p', text: line });

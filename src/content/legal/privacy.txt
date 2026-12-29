@@ -1,6 +1,6 @@
 YAPSHAP – PRIVACY POLICY
-Last Updated: [Insert Date]
-Effective Date: [Insert Date]
+Last Updated: 19 December , 2026
+Effective Date: 19 December , 2026
 At YapShap, your privacy matters to us.
 YapShap is an anonymous social chatting platform that allows people to connect and communicate through text messages, photographs, images, GIFs, emojis, stickers, and video clips. Certain media may also be shared using disappearing-message functionality.
 This Privacy Policy explains how we collect, use, process, store, share, and protect information when you access or use our website or application.
@@ -10,8 +10,7 @@ By accessing or using YapShap, you acknowledge that you have read this Privacy P
 YapShap is operated by:
 * Platform Name: YapShap
 * Business Location: Kolkata, West Bengal, India.
-* Contact Email: [Insert Privacy Contact Email]
-* Website: [Insert Website URL]
+* Contact Email: yapshapchat@gmail.com
 For the purposes of applicable data-protection laws, the legal entity operating YapShap will act in the relevant capacity of a Data Fiduciary or other applicable regulated entity, as determined by the nature of its processing activities.
 2. INFORMATION WE COLLECT
 Depending on how you use YapShap and which features you access, we may collect or process the following categories of information.
@@ -240,7 +239,7 @@ Certain information may be retained where required by law or where another lawfu
 13. ACCOUNT DELETION AND DATA DELETION
 13.1. Users may stop using YapShap at any time.
 13.2. Where available, users may delete their accounts through the in-app account deletion feature.
-13.3. If account deletion functionality is not available, users may contact us at [Insert Privacy Contact Email].
+13.3. If account deletion functionality is not available, users may contact us at yapshapchat@gmail.com
 13.4. Following a valid deletion request, we will take appropriate steps to erase personal information that is no longer necessary to retain, subject to applicable law.
 13.5. Certain information may need to be retained for:
 * Legal and regulatory compliance.
@@ -256,7 +255,7 @@ Certain information may be retained where required by law or where another lawfu
 14.2. We do not knowingly permit individuals under 18 to use our Service.
 14.3. We do not knowingly seek to collect personal information from individuals under 18 in violation of applicable law.
 14.4. If we become aware of underage use, we will take appropriate steps to restrict access and address the relevant personal information in accordance with applicable legal requirements.
-14.5. If you believe an underage individual is using YapShap, please contact us at [Insert Support Email].
+14.5. If you believe an underage individual is using YapShap, please contact us at yapshapchat@gmail.com.
 15. CHANGES TO THIS PRIVACY POLICY
 15.1. We may update this Privacy Policy from time to time.
 15.2. Changes may be made to reflect new features, technical developments, changes in our data practices, or legal requirements.
@@ -266,10 +265,9 @@ Certain information may be retained where required by law or where another lawfu
 16. GRIEVANCE REDRESSAL
 If you have questions, concerns, or complaints about how your personal information is collected, processed, stored, or shared, you may contact our designated grievance contact.
 Privacy and Grievance Contact
-* Name: [Insert Grievance Officer Name]
-* Designation: Grievance Officer / Privacy Contact
-* Email: [Insert Grievance Email]
-* Address: [Insert Complete Business Address]
+YAPSHAP SUPPORT
+* Email: yapshapchat@gmail.com
+* Address: 9, Nawab Abdur Rahman Street , kolkata 700016 , West Bengal , India
 * Location: Kolkata, West Bengal, India.
 We will handle complaints and requests in accordance with applicable Indian data-protection laws and other relevant legal requirements.
 17. APPLICABLE LAW
@@ -282,12 +280,10 @@ Subject to applicable law, disputes relating to this Privacy Policy shall fall w
 CONTACT US
 For questions, concerns, privacy requests, or complaints, please contact:
 YapShap – Privacy Support
-* Legal Entity: [Insert Registered Legal Entity Name]
 * Platform: YapShap
 * Location: Kolkata, West Bengal, India.
-* Privacy Email: [Insert Privacy Contact Email]
-* Support Email: [Insert Support Email]
-* Grievance Email: [Insert Grievance Email]
-* Website: [Insert Website URL]
-* Registered Address: [Insert Complete Registered Address]
+* Support Email: yapshapchat@gmail.com
+* Website: https://yapshap.com/
+* Address: 9, Nawab Abdur Rahman Street , Kolkata
+*  700016 , West Bengal , India
 Your conversations are yours. Your privacy matters.
