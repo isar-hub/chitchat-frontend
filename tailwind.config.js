@@ -7,34 +7,51 @@ export default {
   theme: {
     extend: {
       colors: {
+        // YapShap universal palette — values live in src/index.css (--ys-*).
+        ys: {
+          'bg': 'rgb(var(--ys-bg) / <alpha-value>)',
+          'deep': 'rgb(var(--ys-deep) / <alpha-value>)',
+          'wine': 'rgb(var(--ys-wine) / <alpha-value>)',
+          'panel': 'rgb(var(--ys-panel) / <alpha-value>)',
+          'surface': 'rgb(var(--ys-surface) / <alpha-value>)',
+          'raised': 'rgb(var(--ys-raised) / <alpha-value>)',
+          'header': 'rgb(var(--ys-header) / <alpha-value>)',
+          'accent': 'rgb(var(--ys-accent) / <alpha-value>)',
+          'accent-hover': 'rgb(var(--ys-accent-hover) / <alpha-value>)',
+          'neon': 'rgb(var(--ys-neon) / <alpha-value>)',
+          'border': 'rgb(var(--ys-border) / <alpha-value>)',
+          'ring': 'rgb(var(--ys-ring) / <alpha-value>)',
+          'light': 'rgb(var(--ys-light) / <alpha-value>)',
+          'soft': 'rgb(var(--ys-soft) / <alpha-value>)',
+          'dashed': 'rgb(var(--ys-dashed) / <alpha-value>)',
+          'icon': 'rgb(var(--ys-icon) / <alpha-value>)',
+          'muted': 'rgb(var(--ys-muted) / <alpha-value>)',
+        },
         primary: {
-          // Matches --app-accent in index.css and ReferenceComponents.tsx — the single
-          // canonical accent used across the whole app (HomeDesktop, embedded chat, and
-          // every legacy screen that still reads the `primary` token).
-          DEFAULT: '#df3f82',
-          hover: '#c72f6d',
+          DEFAULT: 'rgb(var(--ys-accent) / <alpha-value>)',
+          hover: 'rgb(var(--ys-accent-hover) / <alpha-value>)',
         },
         background: {
-          DEFAULT: '#140E15', // Deep dark plum/black
-          card: '#291825',    // Slightly lighter card background
-          modal: '#5F1433'    // The deep magenta used for the modals
+          DEFAULT: 'rgb(var(--ys-bg) / <alpha-value>)',
+          card: 'rgb(var(--ys-wine) / <alpha-value>)',
+          modal: 'rgb(var(--ys-surface) / <alpha-value>)',
         },
         surface: {
-          light: '#362330', // Unselected tags, inputs
-          dark: '#1C151D'
+          light: 'rgb(var(--ys-panel) / <alpha-value>)',
+          dark: 'rgb(var(--ys-deep) / <alpha-value>)',
         },
         text: {
           primary: '#FFFFFF',
-          secondary: '#A19BA0',
-          accent: '#df3f82'
-        }
+          secondary: 'rgb(var(--ys-muted) / <alpha-value>)',
+          accent: 'rgb(var(--ys-neon) / <alpha-value>)',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'], // Assuming Inter, could be Roboto/Outfit
       },
       boxShadow: {
-        'glow-primary': '0 0 15px rgba(223, 63, 130, 0.4)',
-        'glow-primary-lg': '0 0 25px rgba(223, 63, 130, 0.6)',
+        'glow-primary': '0 0 15px rgb(var(--ys-neon) / 0.4)',
+        'glow-primary-lg': '0 0 25px rgb(var(--ys-neon) / 0.6)',
       }
     },
   },

@@ -4,13 +4,33 @@
 
 @layer base {
   :root {
-    --app-bg: #2b0820;
-    --app-surface: #45132f;
-    --app-sidebar: #55123a;
-    --app-topbar: #d33d78;
-    --app-panel: #573849;
-    --app-panel-strong: #87164a;
-    --app-accent: #df3f82;
+    /* YapShap universal palette (from the chat-style inspiration). Single source of
+       truth: Tailwind's `ys-*`, `primary`, `background` tokens all read these. */
+    --ys-bg: 56 13 37; /* #380d25 */
+    --ys-deep: 49 11 32; /* #310b20 */
+    --ys-wine: 74 17 40; /* #4a1128 */
+    --ys-panel: 80 22 54; /* #501636 */
+    --ys-surface: 102 27 65; /* #661b41 */
+    --ys-raised: 127 20 74; /* #7f144a */
+    --ys-header: 205 52 117; /* #cd3475 */
+    --ys-accent: 219 38 114; /* #db2672 */
+    --ys-accent-hover: 236 53 132; /* #ec3584 */
+    --ys-neon: 255 49 149; /* #ff3195 */
+    --ys-border: 185 35 102; /* #b92366 */
+    --ys-ring: 250 108 176; /* #fa6cb0 */
+    --ys-light: 255 168 223; /* #ffa8df */
+    --ys-soft: 237 172 206; /* #edacce */
+    --ys-dashed: 225 145 186; /* #e191ba */
+    --ys-icon: 245 194 220; /* #f5c2dc */
+    --ys-muted: 201 138 171; /* #c98aab */
+
+    --app-bg: rgb(var(--ys-bg));
+    --app-surface: rgb(var(--ys-wine));
+    --app-sidebar: rgb(var(--ys-wine));
+    --app-topbar: rgb(var(--ys-header));
+    --app-panel: rgb(var(--ys-panel));
+    --app-panel-strong: rgb(var(--ys-raised));
+    --app-accent: rgb(var(--ys-accent));
     --app-border: rgb(255 255 255 / 0.1);
     --app-header-height: 3rem;
     --app-sidebar-width: clamp(170px, 23vw, 220px);
@@ -24,12 +44,12 @@
     width: 100%;
     min-width: 100%;
     min-height: 100%;
-    background-color: #2b0820;
+    background-color: rgb(var(--ys-bg));
   }
 
   body {
     @apply bg-background text-text-primary font-sans antialiased;
-    background: radial-gradient(circle at top right, #251221 0%, #140E15 40%);
+    background: radial-gradient(circle at top right, rgb(var(--ys-wine)) 0%, rgb(var(--ys-bg)) 45%);
     background-attachment: fixed;
     min-height: 100vh;
   }
@@ -154,13 +174,13 @@
     min-height: 5.5rem;
     border: 1px solid var(--app-accent);
     border-radius: var(--app-radius);
-    color: #f05590;
+    color: rgb(var(--ys-neon));
     font-size: 0.875rem;
   }
 
   .desktop-state-choice[data-selected='true'] {
-    background: #7f294d;
-    box-shadow: 0 0 12px rgb(214 46 112 / 0.55);
+    background: rgb(var(--ys-raised));
+    box-shadow: 0 0 12px rgb(var(--ys-neon) / 0.55);
   }
 
   .desktop-state-composer {
@@ -170,7 +190,7 @@
     min-height: 3.25rem;
     padding: 0.5rem 0.75rem;
     border-radius: var(--app-radius);
-    background: #3f3038;
+    background: rgb(var(--ys-deep));
   }
 
   .desktop-state-action {

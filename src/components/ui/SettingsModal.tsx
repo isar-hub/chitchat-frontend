@@ -101,7 +101,7 @@ export function SettingsModal({
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-left transition-colors sm:gap-3 sm:px-5 sm:py-4 ${view === item.id ? "border-[#e04486] bg-[#a52e68] text-white" : "border-white/10 bg-white/5 text-white/75 hover:bg-white/10"}`}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-left transition-colors sm:gap-3 sm:px-5 sm:py-4 ${view === item.id ? "border-ys-accent-hover bg-ys-border text-white" : "border-white/10 bg-white/5 text-white/75 hover:bg-white/10"}`}
             >
               {item.icon}
               <span className="text-sm font-semibold">{item.label}</span>

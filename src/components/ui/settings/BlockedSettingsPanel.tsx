@@ -52,7 +52,7 @@ export function BlockedSettingsPanel({ userId }: BlockedSettingsPanelProps) {
   return (
     <div className="flex flex-col gap-2">
       {blocked.map((entry) => (
-        <div key={entry.id} className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-3">
+        <div key={entry.id} className="flex items-center justify-between bg-ys-wine rounded-2xl px-4 py-3">
           <p className="text-white font-semibold text-sm truncate">{entry.username}</p>
           <button
             onClick={() => handleUnblock(entry.id)}

@@ -22,7 +22,7 @@ export function AccountSettingsPanel() {
     <div className="flex flex-col gap-6">
       <div>
         <p className="text-white font-bold mb-2">Signed in as</p>
-        <div className="bg-[#4A1128] rounded-2xl px-4 py-3">
+        <div className="bg-ys-wine rounded-2xl px-4 py-3">
           <p className="text-white/70 text-sm">{signInMethod}</p>
         </div>
       </div>
@@ -30,7 +30,7 @@ export function AccountSettingsPanel() {
       <div>
         <p className="text-white font-bold mb-2">Linked Account</p>
         {googleAccount ? (
-          <div className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-4 gap-3">
+          <div className="flex items-center justify-between bg-ys-wine rounded-2xl px-4 py-4 gap-3">
             <div className="min-w-0">
               <p className="text-white font-semibold text-sm">Google</p>
               <p className="text-white/50 text-xs truncate">{googleAccount.email}</p>
@@ -38,7 +38,7 @@ export function AccountSettingsPanel() {
             <Pencil size={16} className="text-white/40 shrink-0" />
           </div>
         ) : (
-          <div className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-4 opacity-60">
+          <div className="flex items-center justify-between bg-ys-wine rounded-2xl px-4 py-4 opacity-60">
             <div>
               <p className="text-white font-semibold text-sm">Connect more sign-in methods</p>
               <p className="text-white/40 text-xs">Link additional accounts to this profile</p>

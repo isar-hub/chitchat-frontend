@@ -24,9 +24,9 @@ export function SelectableCard({
         'relative flex flex-col items-center justify-center cursor-pointer transition-all duration-200 overflow-hidden',
         'rounded-3xl border-2',
         // Unselected state
-        !selected && 'border-transparent bg-[#1A1A1A] hover:bg-[#252525]',
+        !selected && 'border-transparent bg-ys-deep hover:bg-ys-bg',
         // Selected state
-        selected && 'border-primary bg-background-card shadow-glow-primary',
+        selected && 'border-primary bg-ys-surface shadow-glow-primary',
         // Disabled state
         disabled && 'opacity-50 cursor-not-allowed',
         className

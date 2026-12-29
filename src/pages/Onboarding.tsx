@@ -55,7 +55,7 @@ export default function Onboarding() {
     <div className="flex flex-col md:flex-row items-center justify-center min-h-screen px-4 py-8 max-w-md md:max-w-5xl mx-auto md:gap-16 w-full">
       {/* Header / Logo */}
       <div className="flex flex-col items-center md:items-start mb-10 md:mb-0 text-center md:text-left flex-1 w-full">
-        <div className="w-16 h-16 rounded-2xl bg-[#291825] flex items-center justify-center mb-6 shadow-glow-primary">
+        <div className="w-16 h-16 rounded-2xl bg-ys-deep flex items-center justify-center mb-6 shadow-glow-primary">
           <div className="relative w-8 h-8">
             <div className="absolute top-0 right-0 w-4 h-4 rounded-full border-2 border-primary" />
             <div className="absolute bottom-0 left-0 w-5 h-5 rounded-full border-2 border-primary" />
@@ -68,7 +68,7 @@ export default function Onboarding() {
       </div>
 
       {/* Main Card */}
-      <div className="w-full flex-1 bg-[#2A1D27] rounded-[32px] p-6 pb-8 shadow-2xl relative">
+      <div className="w-full flex-1 bg-ys-wine rounded-[32px] p-6 pb-8 shadow-2xl relative">
         <h2 className="text-3xl font-bold text-primary mb-2">Hey Stranger</h2>
         <p className="text-xl mb-4">Before you start...</p>
         <p className="text-text-secondary text-sm mb-6 max-w-[90%]">

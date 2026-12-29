@@ -55,7 +55,7 @@ export function AvatarPickerModal({ isOpen, hasCustomAvatar, onClose, onSaved, o
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="bg-[#6B1A3B] w-full max-w-sm rounded-3xl p-6 shadow-2xl relative border border-white/10 z-10">
+      <div className="bg-ys-surface w-full max-w-sm rounded-3xl p-6 shadow-2xl relative border border-white/10 z-10">
         <button onClick={onClose} className="absolute right-4 top-4 text-white/60 hover:text-white transition-colors">
           <X size={22} />
         </button>
@@ -67,7 +67,7 @@ export function AvatarPickerModal({ isOpen, hasCustomAvatar, onClose, onSaved, o
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="aspect-square rounded-full bg-[#4A1128] border-2 border-dashed border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors disabled:opacity-50"
+            className="aspect-square rounded-full bg-ys-wine border-2 border-dashed border-white/20 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors disabled:opacity-50"
           >
             {isUploading ? <Loader2 size={20} className="animate-spin" /> : <Upload size={20} />}
           </button>
@@ -75,7 +75,7 @@ export function AvatarPickerModal({ isOpen, hasCustomAvatar, onClose, onSaved, o
             <button
               key={url}
               onClick={() => handlePickPreset(url)}
-              className="aspect-square rounded-full overflow-hidden border-2 border-transparent hover:border-[#D83D75] transition-colors"
+              className="aspect-square rounded-full overflow-hidden border-2 border-transparent hover:border-ys-header transition-colors"
             >
               <img src={url} alt={`avatar ${idx + 1}`} className="w-full h-full object-cover" />
             </button>

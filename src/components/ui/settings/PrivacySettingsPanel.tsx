@@ -63,7 +63,7 @@ export function PrivacySettingsPanel({ profile, onDeleted }: PrivacySettingsPane
     <div className="flex flex-col gap-6">
       <div>
         <p className="text-white font-bold mb-1">Friend Requests</p>
-        <div className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-4 gap-3">
+        <div className="flex items-center justify-between bg-ys-wine rounded-2xl px-4 py-4 gap-3">
           <p className="text-white/60 text-sm">Anyone can send you a request</p>
           <ReferenceSwitch checked={allowFriendRequests} onChange={handleToggle} label="Allow friend requests" />
         </div>
@@ -71,7 +71,7 @@ export function PrivacySettingsPanel({ profile, onDeleted }: PrivacySettingsPane
 
       <div>
         <p className="text-white font-bold mb-1">Account Removal</p>
-        <div className="flex items-center justify-between bg-[#4A1128] rounded-2xl px-4 py-4 gap-3">
+        <div className="flex items-center justify-between bg-ys-wine rounded-2xl px-4 py-4 gap-3">
           <p className="text-white/60 text-sm">permanently delete your account</p>
           {confirmingDelete ? (
             <div className="flex gap-2 shrink-0">

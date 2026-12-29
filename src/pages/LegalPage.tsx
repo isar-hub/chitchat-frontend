@@ -72,8 +72,8 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
   }, [doc]);
 
   return (
-    <div className="h-dvh overflow-y-auto bg-[#38102a] text-white">
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-[#38102a]/95 backdrop-blur">
+    <div className="h-dvh overflow-y-auto bg-ys-bg text-white">
+      <header className="sticky top-0 z-10 border-b border-white/10 bg-ys-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-1.5 text-xs font-semibold text-white/65 hover:text-white">
             <ArrowLeft size={14} /> YapShap
@@ -83,7 +83,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
               <Link
                 key={key}
                 to={DOCS[key].path}
-                className={cn('whitespace-nowrap rounded-full px-3 py-1.5 transition-colors', key === doc ? 'bg-[#df3f82] font-semibold' : 'text-white/65 hover:bg-white/10 hover:text-white')}
+                className={cn('whitespace-nowrap rounded-full px-3 py-1.5 transition-colors', key === doc ? 'bg-ys-accent font-semibold' : 'text-white/65 hover:bg-white/10 hover:text-white')}
               >
                 {DOCS[key].label}
               </Link>
@@ -100,9 +100,9 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
         <div className="mt-6 space-y-3 text-sm leading-relaxed text-white/80">
           {blocks.map((block, i) => {
             switch (block.kind) {
-              case 'h2': return <h2 key={i} id={slug(block.text)} className="!mt-9 scroll-mt-20 text-base font-bold uppercase tracking-wide text-[#f26ca5]">{block.text}</h2>;
+              case 'h2': return <h2 key={i} id={slug(block.text)} className="!mt-9 scroll-mt-20 text-base font-bold uppercase tracking-wide text-ys-ring">{block.text}</h2>;
               case 'h3': return <h3 key={i} className="!mt-5 font-semibold text-white">{block.text}</h3>;
-              case 'ul': return <ul key={i} className="list-disc space-y-1 pl-5 marker:text-[#df3f82]">{block.items.map((item, j) => <li key={j}>{rich(item)}</li>)}</ul>;
+              case 'ul': return <ul key={i} className="list-disc space-y-1 pl-5 marker:text-ys-accent">{block.items.map((item, j) => <li key={j}>{rich(item)}</li>)}</ul>;
               default: return <p key={i}>{rich(block.text)}</p>;
             }
           })}

@@ -17,7 +17,7 @@ export function ToastContainer() {
             'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-2xl border text-sm font-medium max-w-sm w-full cursor-pointer animate-in slide-in-from-top-4 fade-in duration-300',
             toast.type === 'success'
               ? 'bg-[#1E4B2E] border-green-500/30 text-green-100'
-              : 'bg-[#2A1D27] border-primary/30 text-white'
+              : 'bg-ys-deep border-ys-border/60 text-white'
           )}
         >
           {toast.type === 'success' ? (

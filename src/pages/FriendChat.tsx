@@ -1,19 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import {
-  ArrowLeft,
-  Camera,
-  ArrowUp,
-  MessageCircle,
-  Smile,
-  Mic,
-  UserPlus,
-  Check,
-} from "lucide-react";
-import { ChatBubble } from "@/components/ui/ChatBubble";
+import { MessageCircle, UserPlus, Check } from "lucide-react";
+import { ChatBubble, TypingBubble } from "@/components/ui/ChatBubble";
+import { ChatComposer, ChatHeader } from "@/components/ui/ChatChrome";
 import { EmojiPicker } from "@/components/ui/EmojiPicker";
 import { MediaPreviewModal } from "@/components/ui/MediaPreviewModal";
-import { cn } from "@/lib/utils";
 import { useDirectChatStore } from "../store/directChatStore";
 import { useAuthStore } from "../store/authStore";
 import { useFriendStore } from "../store/friendStore";
@@ -22,22 +13,6 @@ import { firestore } from "@/lib/firebase";
 import { doc, getDoc, type DocumentData } from "firebase/firestore";
 import { resolveAvatarUrl } from "@/lib/avatars";
 import { getVideoDuration, MAX_VIDEO_DURATION_SECONDS } from "@/lib/media";
-
-function TypingDots() {
-  return (
-    <div className="flex items-end gap-1 px-4 py-3 bg-[#2A1D27] rounded-2xl rounded-bl-sm w-fit mb-2 border border-white/5">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className="w-1.5 h-1.5 rounded-full bg-white/50 block"
-          style={{
-            animation: `typingBounce 1.2s ease-in-out ${i * 0.15}s infinite`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function FriendChat() {
   const { friendId } = useParams<{ friendId: string }>();
@@ -218,36 +193,17 @@ export default function FriendChat() {
   const friendName = friendProfile?.username || "Friend";
 
   return (
-    <div className="flex flex-col h-screen w-full bg-background">
+    <div className="flex flex-col h-screen w-full bg-ys-bg">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-3 px-4 py-3 bg-background/80 backdrop-blur border-b border-white/5 shrink-0">
-        <button
-          onClick={() => navigate(-1)}
-          className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70 hover:text-white"
-        >
-          <ArrowLeft size={20} />
-        </button>
-
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-sm overflow-hidden">
-            {friendProfile?.profileImageUrl ? (
-              <img
-                src={friendProfile.profileImageUrl}
-                className="w-full h-full object-cover"
-                alt="avatar"
-              />
-            ) : (
-              friendName[0].toUpperCase()
-            )}
-          </div>
-          <span className="text-white font-semibold text-sm leading-none">
-            {friendName}
-          </span>
-        </div>
-      </div>
+      <ChatHeader
+        title={friendName}
+        subtitle={partnerTyping ? "typing…" : "Friend"}
+        avatarUrl={resolveAvatarUrl(friendProfile)}
+        onBack={() => navigate(-1)}
+      />
 
       {/* ── Messages ─────────────────────────────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
+      <div className="flex-1 overflow-y-auto no-scrollbar px-3 py-4">
         <div className="max-w-2xl mx-auto flex h-full flex-col">
           {messages.length === 0 && !partnerTyping && (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
@@ -269,93 +225,40 @@ export default function FriendChat() {
               time={msg.time}
             />
           ))}
-          {partnerTyping && (
-            <div className="flex justify-start mt-1">
-              <TypingDots />
-            </div>
-          )}
+          {partnerTyping && <TypingBubble />}
           <div ref={messagesEndRef} />
         </div>
       </div>
 
       {/* ── Bottom bar ───────────────────────────────────────────────────────── */}
-      <div className="relative border-t border-white/5 bg-background/90 backdrop-blur px-3 py-3 shrink-0">
-        {showEmojiPicker && (
-          <div className="absolute left-3">
-            <EmojiPicker
-              onSelect={handleEmojiSelect}
-              onClose={() => setShowEmojiPicker(false)}
+      <div className="relative px-3 py-3 shrink-0">
+        {isFriend ? (
+          <div className="max-w-2xl mx-auto relative">
+            {showEmojiPicker && (
+              <EmojiPicker
+                onSelect={handleEmojiSelect}
+                onClose={() => setShowEmojiPicker(false)}
+              />
+            )}
+            <input
+              type="file"
+              ref={fileInputRef}
+              hidden
+              accept="image/*,video/*"
+              onChange={handleFileSelect}
+            />
+            <ChatComposer
+              value={message}
+              onChange={handleInputChange}
+              onSend={handleSend}
+              onAttach={() => fileInputRef.current?.click()}
+              onToggleEmoji={() => setShowEmojiPicker((v) => !v)}
+              emojiOpen={showEmojiPicker}
+              inputRef={inputRef}
             />
           </div>
-        )}
-        {isFriend ? (
-          <div className="max-w-2xl mx-auto flex items-center gap-2">
-            <div className="flex-1 flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 focus-within:border-primary/40 transition-colors">
-              <input
-                type="file"
-                ref={fileInputRef}
-                hidden
-                accept="image/*,video/*"
-                onChange={handleFileSelect}
-              />
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="shrink-0 text-white/30 hover:text-white/70 transition-colors p-0.5"
-              >
-                <Camera size={18} />
-              </button>
-
-              <button
-                onClick={() => setShowEmojiPicker((v) => !v)}
-                title="Emoji"
-                className={cn(
-                  "shrink-0 transition-colors p-0.5",
-                  showEmojiPicker
-                    ? "text-primary"
-                    : "text-white/30 hover:text-white/70",
-                )}
-              >
-                <Smile size={18} />
-              </button>
-
-              <input
-                ref={inputRef}
-                type="text"
-                value={message}
-                onChange={handleInputChange}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    handleSend();
-                  }
-                }}
-                placeholder="Message..."
-                className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/25 text-sm min-w-0"
-              />
-
-              <button
-                title="Voice — coming soon"
-                className="shrink-0 text-white/20 cursor-default p-0.5"
-              >
-                <Mic size={18} />
-              </button>
-            </div>
-
-            <button
-              onClick={handleSend}
-              disabled={!message.trim()}
-              className={cn(
-                "shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all",
-                message.trim()
-                  ? "bg-primary hover:bg-primary-hover text-white shadow-glow-primary active:scale-95"
-                  : "bg-white/5 text-white/20 cursor-not-allowed",
-              )}
-            >
-              <ArrowUp size={18} />
-            </button>
-          </div>
         ) : (
-          <div className="max-w-2xl mx-auto w-full bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div className="max-w-2xl mx-auto w-full bg-ys-deep border border-ys-border rounded-2xl p-4 flex items-center justify-between gap-3">
             <div className="flex-1">
               <p className="text-white text-sm font-semibold">
                 Connect with {friendName}

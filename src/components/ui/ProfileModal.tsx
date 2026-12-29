@@ -126,7 +126,7 @@ export function ProfileModal({
       <div className="fixed inset-0 bg-black/40 -z-10" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="bg-[#6B1A3B] w-full rounded-t-3xl pt-8 pb-10 px-6 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom-full duration-300">
+      <div className="bg-ys-surface w-full rounded-t-3xl pt-8 pb-10 px-6 shadow-[0_-10px_40px_rgba(0,0,0,0.3)] animate-in slide-in-from-bottom-full duration-300">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10 text-white">
             <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-white mb-2"></div>
@@ -136,7 +136,7 @@ export function ProfileModal({
           <>
             {/* User Info */}
             <div className="flex flex-col items-center mb-6">
-              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#D83D75] p-[2px] mb-3 bg-[#4A1128]">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-ys-header p-[2px] mb-3 bg-ys-wine">
                 {resolveAvatarUrl(partnerProfile) ? (
                   <img
                     src={resolveAvatarUrl(partnerProfile)!}
@@ -144,7 +144,7 @@ export function ProfileModal({
                     className="w-full h-full object-cover rounded-full"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full overflow-hidden bg-[#2D5A9E] flex items-center justify-center text-3xl">
+                  <div className="w-full h-full rounded-full overflow-hidden bg-ys-surface flex items-center justify-center text-3xl">
                     🐉
                   </div>
                 )}
@@ -184,7 +184,7 @@ export function ProfileModal({
                 <button
                   onClick={onReport}
                   title="Report user"
-                  className="w-12 h-12 bg-[#4A1128] rounded-2xl flex items-center justify-center text-white hover:bg-[#5A1532] transition-colors"
+                  className="w-12 h-12 bg-ys-wine rounded-2xl flex items-center justify-center text-white hover:bg-ys-wine transition-colors"
                 >
                   <MoreHorizontal size={24} />
                 </button>
@@ -197,7 +197,7 @@ export function ProfileModal({
                 <h3 className="text-white/80 text-xs font-bold tracking-[0.2em] mb-4 uppercase">
                   Vibes
                 </h3>
-                <div className="bg-[#4A1128] w-full rounded-2xl p-4">
+                <div className="bg-ys-wine w-full rounded-2xl p-4">
                   <div className="grid grid-cols-2 gap-3">
                     {partnerProfile.vibes && partnerProfile.vibes.length > 0 ? (
                       partnerProfile.vibes.map((vibe: string, idx: number) => (
@@ -205,7 +205,7 @@ export function ProfileModal({
                           key={idx}
                           label={vibe}
                           selected={true}
-                          className="bg-[#D83D75] text-white border-none w-full justify-center"
+                          className="bg-ys-header text-white border-none w-full justify-center"
                         />
                       ))
                     ) : (

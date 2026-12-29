@@ -127,7 +127,7 @@ export default function HomeDesktop() {
 
   return (
     <div className="desktop-app-shell w-full overflow-hidden">
-      <div className="flex h-full min-h-0 w-full bg-[#38102a] shadow-2xl">
+      <div className="flex h-full min-h-0 w-full bg-ys-bg shadow-2xl">
         <aside className="desktop-sidebar hidden h-full min-h-0 shrink-0 flex-col border-r sm:flex">
           <div className="flex h-12 items-center border-b border-white/10 px-4">
             <button onClick={() => setActiveSection("chat")} className={`flex items-center gap-2 px-3 py-3 text-xs font-semibold ${activeSection === "chat" ? "border-b-2 border-white" : "text-white/60"}`}>
@@ -151,7 +151,7 @@ export default function HomeDesktop() {
             ) : friends.length > 0 ? (
               friends.map(friend => (
                 <button key={friend.id} onClick={() => navigate(`/chat/friend/${friend.id}`)} className="mb-2 flex items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-white/10">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{friend.profileImageUrl ? <img src={friend.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (friend.username || "F")[0].toUpperCase()}</div>
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ys-accent-hover text-xs font-bold">{friend.profileImageUrl ? <img src={friend.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (friend.username || "F")[0].toUpperCase()}</div>
                   <span className="truncate text-xs font-semibold">{friend.username || "Friend"}</span>
                 </button>
               ))
@@ -159,19 +159,19 @@ export default function HomeDesktop() {
               <div className="flex flex-1 items-center justify-center px-2 text-center text-[11px] text-white/55">No friends yet.</div>
             )}
           </div>
-          <button onClick={() => setIsPremiumOpen(true)} className="mx-3 mb-3 flex items-center justify-center gap-2 border border-[#eb6a9e]/70 bg-[#a62a68] py-2 text-[11px] font-semibold text-white hover:bg-[#bb3275]">
+          <button onClick={() => setIsPremiumOpen(true)} className="mx-3 mb-3 flex items-center justify-center gap-2 border border-ys-ring/70 bg-ys-border py-2 text-[11px] font-semibold text-white hover:bg-ys-header">
             <Heart size={13} /> Get More to Explore
           </button>
           <div className="flex items-center gap-2 border-t border-white/10 px-3 py-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ef4b8c] text-xs font-bold">{(dbProfile?.username || user?.displayName || "G")[0].toUpperCase()}</div>
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-ys-accent-hover text-xs font-bold">{(dbProfile?.username || user?.displayName || "G")[0].toUpperCase()}</div>
             <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || "Guest"}</p><p className="text-[10px] text-white/55">Guest</p></div>
             <button onClick={() => setIsSettingsOpen(true)} aria-label="Settings" className="text-white/60 hover:text-white"><Settings size={14} /></button>
             <button onClick={() => setIsSettingsOpen(true)} aria-label="Profile options" className="text-white/60 hover:text-white"><Ellipsis size={14} /></button>
           </div>
         </aside>
 
-        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#45132f]">
-          <header className="desktop-topbar sticky top-0 z-20 flex shrink-0 items-center justify-between border-b border-black/10 px-4 sm:px-5">
+        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-ys-wine">
+          <header className={`desktop-topbar sticky top-0 z-20 shrink-0 items-center justify-between border-b border-black/10 px-4 sm:flex sm:px-5 ${chatParams ? "hidden" : "flex"}`}>
             <div className="flex items-center gap-3">
               <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open navigation" className="sm:hidden"><Menu size={22} /></button>
               <h1 className="text-sm font-bold tracking-wide">NEW CHAT</h1>
@@ -190,7 +190,7 @@ export default function HomeDesktop() {
           ) : (
           <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-4 py-8 sm:px-6 lg:px-10">
             <div className="mt-3 text-center">
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#ec4d91]/30 bg-[#8b2356] text-[#f26ca5]"><Sparkles size={21} /></div>
+              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-ys-accent-hover/30 bg-ys-raised text-ys-ring"><Sparkles size={21} /></div>
               <h2 className="text-3xl font-black tracking-tight">YapShap</h2>
               <p className="mt-1 text-[11px] text-white/80">Talk to strangers.</p>
               <p className="text-[11px] text-white/80">Stay anonymous.</p>
@@ -230,21 +230,21 @@ export default function HomeDesktop() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[90] sm:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <button aria-label="Close navigation" onClick={() => setIsMobileMenuOpen(false)} className="absolute inset-0 bg-black/45" />
-          <aside className="relative flex h-full w-[min(72vw,260px)] flex-col bg-[#731344] shadow-2xl">
-            <div className="flex h-12 shrink-0 items-center justify-between bg-[#cf3b78] px-3">
-              <div className="flex min-w-0 items-center gap-2"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ef79a6] text-[11px] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><span className="truncate text-sm font-bold">{dbProfile?.username || user?.displayName || 'Guest'}</span></div>
+          <aside className="relative flex h-full w-[min(72vw,260px)] flex-col bg-ys-raised shadow-2xl">
+            <div className="flex h-12 shrink-0 items-center justify-between bg-ys-header px-3">
+              <div className="flex min-w-0 items-center gap-2"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ys-ring text-[11px] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><span className="truncate text-sm font-bold">{dbProfile?.username || user?.displayName || 'Guest'}</span></div>
               <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close navigation" className="text-white"><ChevronDown className="rotate-90" size={18} /></button>
             </div>
-            <div className="mx-3 mt-3 mb-2 grid grid-cols-2 rounded-lg bg-[#5d1239] p-1">
-              <button onClick={() => setActiveSection('chat')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'chat' ? 'bg-[#c73d78]' : 'text-white/80'}`}><MessageCircle size={14} />Chat</button>
-              <button onClick={() => setActiveSection('friends')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'friends' ? 'bg-[#c73d78]' : 'text-white/80'}`}><Users size={14} />Friends</button>
+            <div className="mx-3 mt-3 mb-2 grid grid-cols-2 rounded-lg bg-ys-surface p-1">
+              <button onClick={() => setActiveSection('chat')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'chat' ? 'bg-ys-header' : 'text-white/80'}`}><MessageCircle size={14} />Chat</button>
+              <button onClick={() => setActiveSection('friends')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'friends' ? 'bg-ys-header' : 'text-white/80'}`}><Users size={14} />Friends</button>
             </div>
             <div className="px-3 py-1 text-center text-[10px] font-semibold tracking-wide text-white/65">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
             <div className="flex flex-1 items-center justify-center px-6 text-center text-white/75">
               {activeSection === 'chat' ? <div><img src={mailboxEmpty} alt="" className="mx-auto mb-2 w-12 h-auto" /><p className="text-xs">No conversation yet. Connect and start messaging</p></div> : <div><div className="mb-2 text-3xl">🫂</div><p className="text-xs">Peace level: unmatched. Add friends if you dare.</p></div>}
             </div>
-            <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-3 mb-3 flex h-9 items-center justify-center gap-2 rounded-md border border-[#ed4b8b] bg-[#8f1c53] text-xs font-semibold"><Heart size={13} />Get More to Explore</button>
-            <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5"><div className="flex h-8 w-8 shrink-0 text-xs items-center justify-center rounded-full bg-[#ef79a6] font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || 'Guest'}</p><p className="text-[10px] text-white/55">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings" className="text-white/70"><Settings size={15} /></button></div>
+            <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-3 mb-3 flex h-9 items-center justify-center gap-2 rounded-md border border-ys-accent-hover bg-ys-raised text-xs font-semibold"><Heart size={13} />Get More to Explore</button>
+            <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5"><div className="flex h-8 w-8 shrink-0 text-xs items-center justify-center rounded-full bg-ys-ring font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || 'Guest'}</p><p className="text-[10px] text-white/55">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings" className="text-white/70"><Settings size={15} /></button></div>
           </aside>
         </div>
       )}
@@ -277,7 +277,7 @@ export default function HomeDesktop() {
       >
         {noticePanel === "inbox" && <p className="py-10 text-center text-sm text-white/60">No notifications</p>}
         {noticePanel === "requests" && (incomingRequests.length === 0 ? <p className="py-10 text-center text-sm text-white/60">No pending friend requests</p> : <div className="space-y-2">{incomingRequests.map(request => <div key={request.id} className="flex items-center gap-3 rounded-xl bg-white/10 p-3"><div className="flex-1"><p className="text-sm font-semibold">{request.username}</p><p className="text-xs text-white/50">{request.gender}</p></div><ReferenceButton onClick={() => handleAcceptRequest(request)} className="px-3 py-2">Accept</ReferenceButton><ReferenceButton variant="outline" onClick={() => user && void rejectFriendRequest(user.uid, request.id)} className="px-3 py-2">Decline</ReferenceButton></div>)}</div>)}
-        {noticePanel === "history" && (recentMatches.length === 0 ? <p className="py-10 text-center text-sm text-white/60">No recent matches</p> : <div className="space-y-2">{recentMatches.map(entry => <button key={entry.id} onClick={() => { setNoticePanel(null); setSelectedHistoryId(entry.id); }} className="flex w-full items-center gap-3 rounded-xl bg-white/10 p-3 text-left hover:bg-white/15"><div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</div><span className="flex-1 text-sm font-semibold">{entry.username}</span><span className="text-xs text-white/50">{entry.status.replaceAll("_", " ")}</span></button>)}</div>)}
+        {noticePanel === "history" && (recentMatches.length === 0 ? <p className="py-10 text-center text-sm text-white/60">No recent matches</p> : <div className="space-y-2">{recentMatches.map(entry => <button key={entry.id} onClick={() => { setNoticePanel(null); setSelectedHistoryId(entry.id); }} className="flex w-full items-center gap-3 rounded-xl bg-white/10 p-3 text-left hover:bg-white/15"><div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ys-accent-hover text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</div><span className="flex-1 text-sm font-semibold">{entry.username}</span><span className="text-xs text-white/50">{entry.status.replaceAll("_", " ")}</span></button>)}</div>)}
       </ReferenceModal>
       <ReferenceModal
         isOpen={selectedHistoryId !== null}
@@ -285,7 +285,7 @@ export default function HomeDesktop() {
           const entry = recentMatches.find(item => item.id === selectedHistoryId);
           if (!entry) return "Match History";
           return <span className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ef4b8c] text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ys-accent-hover text-xs font-bold">{entry.profileImageUrl ? <img src={entry.profileImageUrl} alt="" className="h-full w-full object-cover" /> : (entry.username || "S")[0].toUpperCase()}</span>
             {entry.username}
           </span>;
         })()}
@@ -293,7 +293,7 @@ export default function HomeDesktop() {
       >
         {(() => {
           const entry = recentMatches.find(item => item.id === selectedHistoryId);
-          return entry ? <div className="space-y-2"><p className="mb-4 text-xs uppercase tracking-widest text-white/45">{entry.status.replaceAll("_", " ")}</p>{entry.messages.length > 0 ? entry.messages.map(message => <div key={message.id} className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${message.from === "user" ? "ml-auto bg-[#df3f82] text-white" : "bg-white/10 text-white/80"}`}>{message.text}</div>) : <p className="py-10 text-center text-sm text-white/60">No messages saved for this match.</p>}</div> : null;
+          return entry ? <div className="space-y-2"><p className="mb-4 text-xs uppercase tracking-widest text-white/45">{entry.status.replaceAll("_", " ")}</p>{entry.messages.length > 0 ? entry.messages.map(message => <div key={message.id} className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${message.from === "user" ? "ml-auto bg-ys-accent text-white" : "bg-white/10 text-white/80"}`}>{message.text}</div>) : <p className="py-10 text-center text-sm text-white/60">No messages saved for this match.</p>}</div> : null;
         })()}
       </ReferenceModal>
     </div>

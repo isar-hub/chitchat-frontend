@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Menu, MoreVertical, Camera, ArrowUp, ArrowLeft, Crown, X, User, Users, Smile, Mic, UserPlus, Check, Image, RotateCcw } from 'lucide-react';
-import { ChatBubble } from '@/components/ui/ChatBubble';
+import { MoreVertical, Crown, X, Users, UserPlus, Check, RotateCcw } from 'lucide-react';
+import { ChatBubble, TypingBubble } from '@/components/ui/ChatBubble';
+import { ChatComposer, ChatHeader, chatHeaderButton } from '@/components/ui/ChatChrome';
 import { ProfileModal } from '@/components/ui/ProfileModal';
 import { EmojiPicker } from '@/components/ui/EmojiPicker';
 import { MediaPreviewModal } from '@/components/ui/MediaPreviewModal';
@@ -19,20 +20,6 @@ import { ReferenceButton, ReferenceModal, ReferenceSwitch } from '@/components/u
 import { BothGenderIcon } from '@/components/ui/BothGenderIcon';
 
 // ── Sub-components ────────────────────────────────────────────────────────────
-
-function TypingDots() {
-  return (
-    <div className="flex items-end gap-1 px-4 py-3 bg-[#2A1D27] rounded-2xl rounded-bl-sm w-fit mb-2 border border-white/5">
-      {[0, 1, 2].map(i => (
-        <span
-          key={i}
-          className="w-1.5 h-1.5 rounded-full bg-white/50 block"
-          style={{ animation: `typingBounce 1.2s ease-in-out ${i * 0.15}s infinite` }}
-        />
-      ))}
-    </div>
-  );
-}
 
 type GenderPref = 'male' | 'both' | 'female';
 
@@ -111,7 +98,7 @@ function IdleScreen({
   return (
     <div className="flex flex-col items-center justify-center flex-1 gap-7 px-6 pb-6">
       {wasEnded && (
-        <div className="w-full max-w-3xl border-b border-[#9d2858]/60 pb-5 text-center lg:text-left">
+        <div className="w-full max-w-3xl border-b border-ys-border/60 pb-5 text-center lg:text-left">
           <p className="text-xl font-semibold text-white/85 lg:text-2xl">You have skipped the chat</p>
           <button onClick={onReport} className="mt-3 rounded-lg bg-[#ff5252] px-4 py-2 text-sm font-bold text-white hover:bg-[#ff6262]">⚠ Report</button>
         </div>
@@ -189,41 +176,52 @@ function IdleScreen({
   );
 }
 
-function DesktopChatExperience({ phase, partnerName, partnerTyping, messages, message, onMessageChange, onSend, onSkip, onStart, onCancel, onExit, onReport, interests, interestsEnabled, onInterestsEnabledChange, gender, onGenderChange }: {
-  phase: Phase; partnerName: string | null; partnerTyping: boolean; messages: { id: string; text: string; from: string; time?: string }[];
-  message: string; onMessageChange: (e: React.ChangeEvent<HTMLInputElement>) => void; onSend: () => void; onSkip: () => void;
+function DesktopChatExperience({ phase, partnerName, partnerOnline, messageList, composer, onSkip, onStart, onCancel, onExit, onReport, interests, interestsEnabled, onInterestsEnabledChange, gender, onGenderChange }: {
+  phase: Phase; partnerName: string | null; partnerOnline: boolean; messageList: ReactNode;
+  composer: (before: ReactNode) => ReactNode; onSkip: () => void;
   onStart: () => void; onCancel: () => void; onExit?: () => void; onReport: () => void; interests: string[];
   interestsEnabled: boolean; onInterestsEnabledChange: (value: boolean) => void; gender: GenderPref; onGenderChange: (value: GenderPref) => void;
 }) {
   const name = partnerName || 'Stranger';
   const searching = phase === 'searching';
   const ended = phase === 'ended';
-  return <div className="desktop-state-shell flex flex-col">
-    <button
-      onClick={onExit}
-      className="m-3 flex shrink-0 items-center gap-1.5 self-start text-xs font-semibold text-white/60 transition-colors hover:text-white"
-    >
-      <ArrowLeft size={14} /> Back to Home
-    </button>
+  // Fills whatever space the home page gives it (the home top bar is hidden on phones during a chat).
+  return <div className="flex h-full min-h-0 flex-col bg-ys-bg text-white">
+    <ChatHeader
+      title={searching ? 'Finding someone…' : name}
+      subtitle={searching ? 'Searching' : ended ? 'Chat ended' : `Anonymous · ${partnerOnline ? 'Online' : 'Offline'}`}
+      onBack={onExit}
+      backLabel="Back to home"
+      actions={!searching && !ended && (
+        <button onClick={onSkip} className="rounded-full bg-white/20 px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-white/30">Skip</button>
+      )}
+    />
     {searching ? <div className="desktop-state-search">
       <div className="relative flex h-20 w-20 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full border border-primary/40"/><span className="absolute inset-3 rounded-full border border-primary"/><Users size={28} className="text-primary"/></div>
       <h2 className="text-lg font-bold">Finding someone to chat with</h2><p className="text-sm text-white/65">Hang tight — we’re looking for your next conversation.</p>
       <button onClick={onCancel} className="desktop-state-action" data-variant="secondary">Cancel search</button>
-    </div> : <div className="desktop-state-page">
-      <div className="desktop-state-content">
-      <p className="text-sm font-semibold">You're now chatting with {name}. Say hi!</p>
-      <div className="max-w-[430px] space-y-2">{messages.map(item => <div key={item.id} className="desktop-state-message" data-owner={item.from === 'user'}>{item.text}</div>)}</div>
-      {partnerTyping && <p className="text-xs text-white/50">{name} is typing...</p>}
-      {ended && <div className="desktop-state-skip"><span>💔</span><span>You have skipped the chat</span><button onClick={onReport} className="desktop-state-action" data-variant="danger">⚠ Report</button></div>}
-      <div className="space-y-2">
-        <div className="desktop-state-control"><span>⌘ Interests {interests.length ? `(${interests.join(', ')})` : '(none selected)'}</span><ReferenceSwitch checked={interestsEnabled} onChange={onInterestsEnabledChange} label="Match with interests" /></div>
-        <div className="desktop-state-control">⚥ Gender Preference <span>⌄</span></div>
-        <p className="text-center text-sm font-semibold text-[#eb4e89]">choose the gender as your preference</p>
-        <div className="desktop-state-choice-grid">{([{ id: 'male', label: 'Male', icon: '♂' }, { id: 'both', label: 'Both', icon: <BothGenderIcon /> }, { id: 'female', label: 'Female', icon: '♀' }] as const).map(option => <button key={option.id} onClick={() => onGenderChange(option.id)} data-selected={gender === option.id} className="desktop-state-choice">{option.id !== 'both' && <Crown size={12} className="mx-auto mb-0.5" />}{option.icon}<br/>{option.label}</button>)}</div>
+    </div> : <>
+      <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar px-3 py-4">
+        <div className="mx-auto flex max-w-2xl flex-col">
+          {messageList}
+          {/* After the chat ends: what happened, then the settings for the next match. */}
+          {ended && <div className="mt-4 space-y-2">
+            <div className="desktop-state-skip"><span>💔</span><span>You have skipped the chat</span><button onClick={onReport} className="desktop-state-action" data-variant="danger">⚠ Report</button></div>
+            <div className="desktop-state-control"><span>⌘ Interests {interests.length ? `(${interests.join(', ')})` : '(none selected)'}</span><ReferenceSwitch checked={interestsEnabled} onChange={onInterestsEnabledChange} label="Match with interests" /></div>
+            <div className="desktop-state-control">⚥ Gender Preference <span>⌄</span></div>
+            <p className="text-center text-sm font-semibold text-ys-accent-hover">choose the gender as your preference</p>
+            <div className="desktop-state-choice-grid">{([{ id: 'male', label: 'Male', icon: '♂' }, { id: 'both', label: 'Both', icon: <BothGenderIcon /> }, { id: 'female', label: 'Female', icon: '♀' }] as const).map(option => <button key={option.id} onClick={() => onGenderChange(option.id)} data-selected={gender === option.id} className="desktop-state-choice">{option.id !== 'both' && <Crown size={12} className="mx-auto mb-0.5" />}{option.icon}<br/>{option.label}</button>)}</div>
+          </div>}
+        </div>
       </div>
+      <div className="shrink-0 px-3 py-3">
+        <div className="mx-auto max-w-2xl">
+          {ended
+            ? <button onClick={onStart} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ys-accent py-3.5 text-sm font-semibold transition-colors hover:bg-ys-accent-hover"><RotateCcw size={18} /> Find next match</button>
+            : composer(null)}
+        </div>
       </div>
-      <div className="desktop-state-footer"><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="secondary">{ended ? <RotateCcw size={18}/> : 'Esc'}</button><button onClick={ended ? onStart : onSkip} className="desktop-state-action" data-variant="primary">{ended ? 'Start' : 'Skip'}</button><div className="desktop-state-composer flex-1"><Image size={20} className="text-white/60"/><input value={message} onChange={onMessageChange} onKeyDown={event => event.key === 'Enter' && onSend()} placeholder="Send A Message" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/55"/><Mic size={20} className="text-white/60"/><b className="text-sm">GIF</b></div></div>
-    </div>}
+    </>}
   </div>;
 }
 
@@ -493,16 +491,58 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
     }
   };
 
+  const messageList = <>
+    {messages.map(msg => (
+      <ChatBubble
+        key={msg.id}
+        type={msg.from}
+        message={msg.text}
+        imageUrl={msg.imageUrl}
+        videoUrl={msg.videoUrl}
+        viewOnce={msg.viewOnce}
+        viewed={msg.viewed}
+        onView={() => markMessageViewed(msg.id)}
+        time={msg.time}
+      />
+    ))}
+    {partnerTyping && <TypingBubble />}
+    <div ref={messagesEndRef} />
+  </>;
+
+  const composer = (before?: ReactNode) => (
+    <div className="relative">
+      {showEmojiPicker && <EmojiPicker onSelect={handleEmojiSelect} onClose={() => setShowEmojiPicker(false)} />}
+      <input type="file" ref={fileInputRef} hidden accept="image/*,video/*" onChange={handleFileSelect} />
+      <ChatComposer
+        value={message}
+        onChange={handleInputChange}
+        onSend={handleSend}
+        onAttach={() => fileInputRef.current?.click()}
+        onToggleEmoji={() => setShowEmojiPicker(v => !v)}
+        emojiOpen={showEmojiPicker}
+        inputRef={inputRef}
+        before={before}
+      />
+    </div>
+  );
+
+  const mediaPreview = pendingFile && (
+    <MediaPreviewModal
+      file={pendingFile}
+      isUploading={isUploading}
+      onSend={handleSendMedia}
+      onCancel={() => setPendingFile(null)}
+    />
+  );
+
   if (embedded) {
     return <>
       <DesktopChatExperience
         phase={phase}
         partnerName={partnerName}
-        partnerTyping={partnerTyping}
-        messages={messages}
-        message={message}
-        onMessageChange={handleInputChange}
-        onSend={handleSend}
+        partnerOnline={partnerOnline}
+        messageList={messageList}
+        composer={composer}
         onSkip={handleSkip}
         onStart={handleStart}
         onCancel={handleCancel}
@@ -517,73 +557,31 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
       <ReferenceModal isOpen={isReportOpen} title={`Report @${partnerName || lastPartnerName || 'Stranger'}`} onClose={() => setIsReportOpen(false)} dialogClassName="lg:max-w-[min(62vw,1200px)] lg:p-9">
         <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
-        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl"><option value="" className="bg-[#3e2734]">Select reason</option><option value="harassment" className="bg-[#3e2734]">Harassment</option><option value="spam" className="bg-[#3e2734]">Spam</option><option value="inappropriate" className="bg-[#3e2734]">Inappropriate content</option><option value="other" className="bg-[#3e2734]">Other</option></select>
+        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl"><option value="" className="bg-ys-panel">Select reason</option><option value="harassment" className="bg-ys-panel">Harassment</option><option value="spam" className="bg-ys-panel">Spam</option><option value="inappropriate" className="bg-ys-panel">Inappropriate content</option><option value="other" className="bg-ys-panel">Other</option></select>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
         <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell Us More About The Issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
         <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
       </ReferenceModal>
+      {mediaPreview}
     </>;
   }
 
   return (
-    <div className="flex flex-col h-screen w-full bg-background">
+    <div className="flex flex-col h-screen w-full bg-ys-bg">
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between px-4 py-3 bg-background/80 backdrop-blur border-b border-white/5 shrink-0">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => embedded ? onExit?.() : navigate('/')}
-            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70 hover:text-white relative"
-          >
-            <Menu size={22} />
-            {phase === 'chatting' && incomingRequests.length > 0 && (
-              <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">
-                {incomingRequests.length}
-              </span>
-            )}
-          </button>
-
-          {phase === 'chatting' ? (
-            <button
-              onClick={() => setIsProfileOpen(true)}
-              className="flex items-center gap-2.5 hover:bg-white/5 rounded-xl px-2 py-1.5 transition-colors -ml-1"
-            >
-              <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-primary font-bold text-sm">
-                {partnerName ? partnerName[0].toUpperCase() : 'S'}
-              </div>
-              <div className="flex flex-col items-start">
-                <span className="text-white font-semibold text-sm leading-none">{partnerName || 'Stranger'}</span>
-                <span className={cn(
-                  "text-[10px] font-medium mt-0.5 transition-colors",
-                  partnerOnline ? "text-primary" : "text-white/30"
-                )}>
-                  {partnerOnline ? "● Online" : "● Offline"}
-                </span>
-              </div>
-            </button>
-          ) : (
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-                <User size={16} className="text-white/40" />
-              </div>
-              <span className="text-white/40 text-sm font-medium">
-                {phase === 'searching' ? 'Searching...' : 'YapShap'}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center gap-1">
+      <ChatHeader
+        title={phase === 'chatting' ? (partnerName || 'Stranger') : phase === 'searching' ? 'Searching...' : 'YapShap'}
+        subtitle={phase === 'chatting' ? `Anonymous · ${partnerOnline ? 'Online' : 'Offline'}` : 'Anonymous chat'}
+        onBack={() => navigate('/')}
+        onTitleClick={phase === 'chatting' ? () => setIsProfileOpen(true) : undefined}
+        actions={<>
           {/* Friend requests shortcut (non-chatting) */}
           {phase !== 'chatting' && (
-            <button
-              onClick={() => embedded ? onExit?.() : navigate('/')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/50 hover:text-white text-xs font-medium transition-colors relative"
-            >
-              <UserPlus size={13} />
-              Requests
+            <button onClick={() => navigate('/')} aria-label="Friend requests" className={cn(chatHeaderButton, 'relative')}>
+              <UserPlus size={18} />
               {incomingRequests.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[10px] font-bold text-ys-header">
                   {incomingRequests.length}
                 </span>
               )}
@@ -596,31 +594,24 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
               <button
                 onClick={() => handleAddFriend()}
                 disabled={relationStatus !== 'none'}
+                aria-label="Add friend"
                 title={
                   relationStatus === 'friends' ? 'Already friends'
                   : relationStatus === 'outgoing' ? 'Request sent'
                   : relationStatus === 'incoming' ? 'They sent you a request — check Requests'
                   : 'Add Friend'
                 }
-                className={cn(
-                  'w-9 h-9 flex items-center justify-center rounded-xl transition-colors',
-                  relationStatus !== 'none'
-                    ? 'text-primary/60 cursor-not-allowed'
-                    : 'text-white/60 hover:text-primary hover:bg-white/5'
-                )}
+                className={chatHeaderButton}
               >
                 {relationStatus === 'none' ? <UserPlus size={18} /> : <Check size={18} />}
               </button>
 
               <div className="relative">
-                <button
-                  onClick={() => setIsMenuOpen(v => !v)}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-white/70 hover:text-white"
-                >
+                <button onClick={() => setIsMenuOpen(v => !v)} aria-label="More options" className={chatHeaderButton}>
                   <MoreVertical size={20} />
                 </button>
                 {isMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-44 bg-[#1E1420] rounded-xl shadow-2xl overflow-hidden border border-white/10 z-50">
+                  <div className="absolute right-0 top-full mt-2 w-44 bg-ys-deep rounded-xl shadow-2xl overflow-hidden border border-ys-border/50 z-50">
                     {menuMsg ? (
                       <div className="px-4 py-3 text-xs text-white/60">{menuMsg}</div>
                     ) : (
@@ -646,8 +637,8 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
               </div>
             </>
           )}
-        </div>
-      </div>
+        </>}
+      />
 
       {/* ── Main area ────────────────────────────────────────────────────────── */}
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -671,98 +662,24 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
         )}
 
         {phase === 'chatting' && (
-          <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
-            <div className="max-w-2xl mx-auto flex flex-col">
-              {messages.map(msg => (
-                <ChatBubble
-                  key={msg.id}
-                  type={msg.from}
-                  message={msg.text}
-                  imageUrl={msg.imageUrl}
-                  videoUrl={msg.videoUrl}
-                  viewOnce={msg.viewOnce}
-                  viewed={msg.viewed}
-                  onView={() => markMessageViewed(msg.id)}
-                  time={msg.time}
-                />
-              ))}
-              {partnerTyping && (
-                <div className="flex justify-start mt-1">
-                  <TypingDots />
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
+          <div className="flex-1 overflow-y-auto no-scrollbar px-3 py-4">
+            <div className="max-w-2xl mx-auto flex flex-col">{messageList}</div>
           </div>
         )}
       </div>
 
       {/* ── Bottom bar (chat mode) ───────────────────────────────────────────── */}
       {phase === 'chatting' && (
-        <div className="relative border-t border-white/5 bg-background/90 backdrop-blur px-3 py-3 shrink-0">
-          {showEmojiPicker && (
-            <div className="absolute left-3">
-              <EmojiPicker onSelect={handleEmojiSelect} onClose={() => setShowEmojiPicker(false)} />
-            </div>
-          )}
-          <div className="max-w-2xl mx-auto flex items-center gap-2">
-            <button
-              onClick={handleSkip}
-              className="shrink-0 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white text-sm font-semibold transition-all"
-            >
-              Skip
-            </button>
-
-            <div className="flex-1 flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 focus-within:border-primary/40 transition-colors">
-              <input type="file" ref={fileInputRef} hidden accept="image/*,video/*" onChange={handleFileSelect} />
+        <div className="shrink-0 px-3 py-3">
+          <div className="max-w-2xl mx-auto">
+            {composer(
               <button
-                onClick={() => fileInputRef.current?.click()}
-                className="shrink-0 text-white/30 hover:text-white/70 transition-colors p-0.5"
+                onClick={handleSkip}
+                className="shrink-0 rounded-2xl border border-ys-border bg-ys-deep px-4 py-3 text-sm font-semibold text-white/75 transition-colors hover:text-white"
               >
-                <Camera size={18} />
+                Skip
               </button>
-
-              <button
-                onClick={() => setShowEmojiPicker(v => !v)}
-                title="Emoji"
-                className={cn(
-                  'shrink-0 transition-colors p-0.5',
-                  showEmojiPicker ? 'text-primary' : 'text-white/30 hover:text-white/70'
-                )}
-              >
-                <Smile size={18} />
-              </button>
-
-              <input
-                ref={inputRef}
-                type="text"
-                value={message}
-                onChange={handleInputChange}
-                onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
-                placeholder="Message..."
-                className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/25 text-sm min-w-0"
-              />
-
-              <button
-                title="Voice — coming soon"
-                className="shrink-0 text-white/20 cursor-default p-0.5"
-              >
-                <Mic size={18} />
-              </button>
-            </div>
-
-            <button
-              onClick={handleSend}
-              disabled={!message.trim()}
-              className={cn(
-                'shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all',
-                message.trim()
-                  ? 'bg-primary hover:bg-primary-hover text-white shadow-glow-primary active:scale-95'
-                  : 'bg-white/5 text-white/20 cursor-not-allowed'
-              )}
-            >
-              <ArrowUp size={18} />
-            </button>
+            )}
           </div>
         </div>
       )}
@@ -779,25 +696,18 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
         <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
         <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl">
-          <option value="" className="bg-[#3e2734]">Select reason</option>
-          <option value="harassment" className="bg-[#3e2734]">Harassment</option>
-          <option value="spam" className="bg-[#3e2734]">Spam</option>
-          <option value="inappropriate" className="bg-[#3e2734]">Inappropriate content</option>
-          <option value="other" className="bg-[#3e2734]">Other</option>
+          <option value="" className="bg-ys-panel">Select reason</option>
+          <option value="harassment" className="bg-ys-panel">Harassment</option>
+          <option value="spam" className="bg-ys-panel">Spam</option>
+          <option value="inappropriate" className="bg-ys-panel">Inappropriate content</option>
+          <option value="other" className="bg-ys-panel">Other</option>
         </select>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
         <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell us more about the issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
         <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
       </ReferenceModal>
 
-      {pendingFile && (
-        <MediaPreviewModal
-          file={pendingFile}
-          isUploading={isUploading}
-          onSend={handleSendMedia}
-          onCancel={() => setPendingFile(null)}
-        />
-      )}
+      {mediaPreview}
     </div>
   );
 }

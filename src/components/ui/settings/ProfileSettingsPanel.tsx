@@ -140,7 +140,7 @@ export function ProfileSettingsPanel({
       <div>
         <p className="text-white font-bold mb-3">Avatar</p>
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#D83D75] p-[2px] bg-[#4A1128] shrink-0">
+          <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-ys-header p-[2px] bg-ys-wine shrink-0">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -148,7 +148,7 @@ export function ProfileSettingsPanel({
                 className="w-full h-full object-cover rounded-full"
               />
             ) : (
-              <div className="w-full h-full rounded-full flex items-center justify-center text-2xl bg-[#2D5A9E]">
+              <div className="w-full h-full rounded-full flex items-center justify-center text-2xl bg-ys-surface">
                 👻
               </div>
             )}
@@ -156,14 +156,14 @@ export function ProfileSettingsPanel({
           <div className="flex gap-2">
             <button
               onClick={() => setIsPickerOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#D83D75] text-white text-sm font-semibold hover:bg-[#c22f65] transition-colors"
+              className="px-4 py-2 rounded-xl bg-ys-header text-white text-sm font-semibold hover:bg-ys-border transition-colors"
             >
               change
             </button>
             <button
               onClick={handleRemoveAvatar}
               disabled={!hasCustomAvatar}
-              className="px-4 py-2 rounded-xl border border-[#D83D75] text-[#D83D75] text-sm font-semibold hover:bg-[#D83D75]/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-xl border border-ys-header text-ys-header text-sm font-semibold hover:bg-ys-header/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               Remove
             </button>
@@ -179,7 +179,7 @@ export function ProfileSettingsPanel({
             <input
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="flex-1 bg-[#4A1128] border border-white/10 focus:border-[#D83D75] rounded-xl px-4 py-2.5 text-white outline-none transition-colors"
+              className="flex-1 bg-ys-wine border border-white/10 focus:border-ys-header rounded-xl px-4 py-2.5 text-white outline-none transition-colors"
             />
             <GlowButton
               size="sm"
@@ -197,7 +197,7 @@ export function ProfileSettingsPanel({
                 setUsername(profile?.username || "");
                 setIsEditingUsername(true);
               }}
-              className="shrink-0 px-3 py-1.5 rounded-lg bg-[#D83D75] text-white text-xs font-semibold hover:bg-[#c22f65] transition-colors"
+              className="shrink-0 px-3 py-1.5 rounded-lg bg-ys-header text-white text-xs font-semibold hover:bg-ys-border transition-colors"
             >
               Edit
             </button>
@@ -222,7 +222,7 @@ export function ProfileSettingsPanel({
                   setVibes(profile?.vibes || []);
                   setIsEditingVibes(true);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#D83D75] text-white text-xs font-semibold hover:bg-[#c22f65] transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-ys-header text-white text-xs font-semibold hover:bg-ys-border transition-colors"
               >
                 Edit
               </button>
@@ -244,8 +244,8 @@ export function ProfileSettingsPanel({
                     className={cn(
                       "w-full justify-center text-xs font-bold py-3 transition-all",
                       isSelected
-                        ? "bg-[#D83D75] text-white border-none"
-                        : "bg-[#4A1128] text-white/60 hover:text-white border-white/5",
+                        ? "bg-ys-header text-white border-none"
+                        : "bg-ys-wine text-white/60 hover:text-white border-white/5",
                     )}
                   />
                 );
