@@ -146,7 +146,7 @@ export default function HomeDesktop() {
               <div className="flex flex-1 flex-col items-center justify-center px-2 text-center">
                 <img src={mailboxEmpty} alt="" className="mb-3 w-16 h-auto" />
                 <p className="text-xs font-semibold text-white/80">No conversation yet.</p>
-                <p className="mt-1 text-[11px] text-white/55">Connect and start messaging</p>
+                <p className="mt-1 text-[11px] text-white/60">Connect and start messaging</p>
               </div>
             ) : friends.length > 0 ? (
               friends.map(friend => (
@@ -156,7 +156,7 @@ export default function HomeDesktop() {
                 </button>
               ))
             ) : (
-              <div className="flex flex-1 items-center justify-center px-2 text-center text-[11px] text-white/55">No friends yet.</div>
+              <div className="flex flex-1 items-center justify-center px-2 text-center text-[11px] text-white/60">No friends yet.</div>
             )}
           </div>
           <button onClick={() => setIsPremiumOpen(true)} className="mx-3 mb-3 flex items-center justify-center gap-2 border border-ys-ring/70 bg-ys-border py-2 text-[11px] font-semibold text-white hover:bg-ys-header">
@@ -164,7 +164,7 @@ export default function HomeDesktop() {
           </button>
           <div className="flex items-center gap-2 border-t border-white/10 px-3 py-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-ys-accent-hover text-xs font-bold">{(dbProfile?.username || user?.displayName || "G")[0].toUpperCase()}</div>
-            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || "Guest"}</p><p className="text-[10px] text-white/55">Guest</p></div>
+            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || "Guest"}</p><p className="text-[10px] text-white/60">Guest</p></div>
             <button onClick={() => setIsSettingsOpen(true)} aria-label="Settings" className="text-white/60 hover:text-white"><Settings size={14} /></button>
             <button onClick={() => setIsSettingsOpen(true)} aria-label="Profile options" className="text-white/60 hover:text-white"><Ellipsis size={14} /></button>
           </div>
@@ -176,7 +176,7 @@ export default function HomeDesktop() {
               <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open navigation" className="sm:hidden"><Menu size={22} /></button>
               <h1 className="text-sm font-bold tracking-wide">NEW CHAT</h1>
             </div>
-            <div className="flex items-center gap-5 text-white/85">
+            <div className="flex items-center gap-5 text-white/90">
               <button aria-label="Match history" onClick={() => setNoticePanel("history")} className="hover:text-white"><History size={17} /></button>
               <button aria-label="Notifications" onClick={() => setNoticePanel("inbox")} className="hover:text-white"><Bell size={17} /></button>
               <button aria-label="Friend requests" onClick={() => setNoticePanel("requests")} className="hover:text-white"><UserPlus size={17} /></button>
@@ -205,11 +205,11 @@ export default function HomeDesktop() {
                   return <>
                     {shown.map(v => <ReferencePill key={v.id} onClick={() => toggleVibe(v.id)}>{v.label} ×</ReferencePill>)}
                     {selected.length > 3 && (
-                      <button onClick={() => setShowAllVibes(prev => !prev)} className="text-[11px] text-white/65 hover:text-white">
+                      <button onClick={() => setShowAllVibes(prev => !prev)} className="text-[11px] text-white/60 hover:text-white">
                         {showAllVibes ? "Show less" : `+${selected.length - 3} more`}
                       </button>
                     )}
-                    <button onClick={() => setIsManageOpen(true)} className="rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/70 hover:bg-white/15 hover:text-white">Add An Interest.....</button>
+                    <button onClick={() => setIsManageOpen(true)} className="rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/75 hover:bg-white/15 hover:text-white">Add An Interest.....</button>
                   </>;
                 })()}
               </div>
@@ -239,12 +239,12 @@ export default function HomeDesktop() {
               <button onClick={() => setActiveSection('chat')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'chat' ? 'bg-ys-header' : 'text-white/80'}`}><MessageCircle size={14} />Chat</button>
               <button onClick={() => setActiveSection('friends')} className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-semibold ${activeSection === 'friends' ? 'bg-ys-header' : 'text-white/80'}`}><Users size={14} />Friends</button>
             </div>
-            <div className="px-3 py-1 text-center text-[10px] font-semibold tracking-wide text-white/65">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
+            <div className="px-3 py-1 text-center text-[10px] font-semibold tracking-wide text-white/60">{activeSection === 'chat' ? '━━ DIRECT MESSAGES ━━' : '━━ FRIENDS LIST ━━'}</div>
             <div className="flex flex-1 items-center justify-center px-6 text-center text-white/75">
               {activeSection === 'chat' ? <div><img src={mailboxEmpty} alt="" className="mx-auto mb-2 w-12 h-auto" /><p className="text-xs">No conversation yet. Connect and start messaging</p></div> : <div><div className="mb-2 text-3xl">🫂</div><p className="text-xs">Peace level: unmatched. Add friends if you dare.</p></div>}
             </div>
             <button onClick={() => { setIsPremiumOpen(true); setIsMobileMenuOpen(false); }} className="mx-3 mb-3 flex h-9 items-center justify-center gap-2 rounded-md border border-ys-accent-hover bg-ys-raised text-xs font-semibold"><Heart size={13} />Get More to Explore</button>
-            <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5"><div className="flex h-8 w-8 shrink-0 text-xs items-center justify-center rounded-full bg-ys-ring font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || 'Guest'}</p><p className="text-[10px] text-white/55">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings" className="text-white/70"><Settings size={15} /></button></div>
+            <div className="flex items-center gap-3 border-t border-white/10 px-3 py-2.5"><div className="flex h-8 w-8 shrink-0 text-xs items-center justify-center rounded-full bg-ys-ring font-bold">{(dbProfile?.username || user?.displayName || 'G')[0].toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{dbProfile?.username || user?.displayName || 'Guest'}</p><p className="text-[10px] text-white/60">Guest</p></div><button onClick={() => { setIsSettingsOpen(true); setIsMobileMenuOpen(false); }} aria-label="Settings" className="text-white/75"><Settings size={15} /></button></div>
           </aside>
         </div>
       )}
@@ -260,7 +260,7 @@ export default function HomeDesktop() {
         onClose={() => setIsManageOpen(false)}
         dialogClassName="lg:max-w-[min(72vw,1180px)] lg:p-10"
       >
-        <p className="mb-5 text-sm text-white/70">Add and remove interests to help us find better matches for you.</p>
+        <p className="mb-5 text-sm text-white/75">Add and remove interests to help us find better matches for you.</p>
         <div className="mb-4 flex items-center justify-between"><span className="text-sm font-semibold">Match With interests</span><ReferenceSwitch checked={interestsEnabled} onChange={handleInterestSwitch} label="Match with interests" /></div>
         <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
           {vibes.some(vibe => vibe.selected) && <div className="mb-3 flex flex-wrap gap-2">{vibes.filter(vibe => vibe.selected).map(vibe => <ReferencePill key={vibe.id} onClick={() => toggleVibe(vibe.id)}>{vibe.label} ×</ReferencePill>)}</div>}
@@ -293,7 +293,7 @@ export default function HomeDesktop() {
       >
         {(() => {
           const entry = recentMatches.find(item => item.id === selectedHistoryId);
-          return entry ? <div className="space-y-2"><p className="mb-4 text-xs uppercase tracking-widest text-white/45">{entry.status.replaceAll("_", " ")}</p>{entry.messages.length > 0 ? entry.messages.map(message => <div key={message.id} className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${message.from === "user" ? "ml-auto bg-ys-accent text-white" : "bg-white/10 text-white/80"}`}>{message.text}</div>) : <p className="py-10 text-center text-sm text-white/60">No messages saved for this match.</p>}</div> : null;
+          return entry ? <div className="space-y-2"><p className="mb-4 text-xs uppercase tracking-widest text-white/50">{entry.status.replaceAll("_", " ")}</p>{entry.messages.length > 0 ? entry.messages.map(message => <div key={message.id} className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${message.from === "user" ? "ml-auto bg-ys-accent text-white" : "bg-white/10 text-white/80"}`}>{message.text}</div>) : <p className="py-10 text-center text-sm text-white/60">No messages saved for this match.</p>}</div> : null;
         })()}
       </ReferenceModal>
     </div>

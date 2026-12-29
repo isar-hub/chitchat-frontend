@@ -75,7 +75,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
     <div className="h-dvh overflow-y-auto bg-ys-bg text-white">
       <header className="sticky top-0 z-10 border-b border-white/10 bg-ys-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-1.5 text-xs font-semibold text-white/65 hover:text-white">
+          <Link to="/" className="flex items-center gap-1.5 text-xs font-semibold text-white/60 hover:text-white">
             <ArrowLeft size={14} /> YapShap
           </Link>
           <nav className="ml-auto flex gap-1 overflow-x-auto text-xs [scrollbar-width:none]">
@@ -83,12 +83,12 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
               <Link
                 key={key}
                 to={DOCS[key].path}
-                className={cn('whitespace-nowrap rounded-full px-3 py-1.5 transition-colors', key === doc ? 'bg-ys-accent font-semibold' : 'text-white/65 hover:bg-white/10 hover:text-white')}
+                className={cn('whitespace-nowrap rounded-full px-3 py-1.5 transition-colors', key === doc ? 'bg-ys-accent font-semibold' : 'text-white/60 hover:bg-white/10 hover:text-white')}
               >
                 {DOCS[key].label}
               </Link>
             ))}
-            <a href="#contact-us" className="whitespace-nowrap rounded-full px-3 py-1.5 text-white/65 transition-colors hover:bg-white/10 hover:text-white">Contact</a>
+            <a href="#contact-us" className="whitespace-nowrap rounded-full px-3 py-1.5 text-white/60 transition-colors hover:bg-white/10 hover:text-white">Contact</a>
           </nav>
         </div>
       </header>

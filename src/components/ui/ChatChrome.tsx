@@ -16,7 +16,7 @@ interface ChatHeaderProps {
   actions?: ReactNode;
 }
 
-export const chatHeaderButton = 'flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60';
+export const chatHeaderButton = 'flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-50';
 
 export function ChatHeader({ title, subtitle, onBack, backLabel = 'Back', avatarUrl, onTitleClick, actions }: ChatHeaderProps) {
   const identity = (

@@ -50,7 +50,7 @@ export default function MatchHistoryChat() {
               />
             ))
           ) : (
-            <p className="py-16 text-center text-sm text-white/35">
+            <p className="py-16 text-center text-sm text-white/40">
               No messages were saved for this match.
             </p>
           )}

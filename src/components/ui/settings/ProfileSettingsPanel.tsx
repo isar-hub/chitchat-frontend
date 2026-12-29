@@ -163,7 +163,7 @@ export function ProfileSettingsPanel({
             <button
               onClick={handleRemoveAvatar}
               disabled={!hasCustomAvatar}
-              className="px-4 py-2 rounded-xl border border-ys-header text-ys-header text-sm font-semibold hover:bg-ys-header/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-xl border border-ys-header text-ys-header text-sm font-semibold hover:bg-ys-header/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Remove
             </button>
@@ -179,7 +179,7 @@ export function ProfileSettingsPanel({
             <input
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="flex-1 bg-ys-wine border border-white/10 focus:border-ys-header rounded-xl px-4 py-2.5 text-white outline-none transition-colors"
+              className="flex-1 bg-ys-deep border border-ys-border/60 focus:border-ys-neon rounded-xl px-4 py-2.5 text-white outline-none transition-colors"
             />
             <GlowButton
               size="sm"
@@ -191,7 +191,7 @@ export function ProfileSettingsPanel({
           </div>
         ) : (
           <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-white/70">{profile?.username || "User"}</p>
+            <p className="min-w-0 truncate text-white/75">{profile?.username || "User"}</p>
             <button
               onClick={() => {
                 setUsername(profile?.username || "");

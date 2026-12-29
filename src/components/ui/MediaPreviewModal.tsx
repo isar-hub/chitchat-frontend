@@ -37,7 +37,7 @@ export function MediaPreviewModal({ file, isUploading, onSend, onCancel }: Media
         <button
           onClick={onCancel}
           disabled={isUploading}
-          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors disabled:opacity-40"
+          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors disabled:opacity-50"
         >
           <X size={20} />
         </button>
@@ -82,7 +82,7 @@ export function MediaPreviewModal({ file, isUploading, onSend, onCancel }: Media
           )}
         </button>
 
-        <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 focus-within:border-primary/40 transition-colors">
+        <div className="flex items-center gap-2 bg-ys-deep border border-ys-border/60 rounded-2xl px-4 py-3 focus-within:border-ys-neon transition-colors">
           <input
             type="text"
             value={caption}
@@ -90,7 +90,7 @@ export function MediaPreviewModal({ file, isUploading, onSend, onCancel }: Media
             onKeyDown={e => { if (e.key === 'Enter') handleSend(); }}
             placeholder="Add a caption..."
             disabled={isUploading}
-            className="flex-1 bg-transparent outline-none text-white placeholder:text-white/30 text-sm disabled:opacity-60"
+            className="flex-1 bg-transparent outline-none text-white placeholder:text-ys-muted text-sm disabled:opacity-50"
             autoFocus
           />
           <button

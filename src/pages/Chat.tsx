@@ -99,12 +99,12 @@ function IdleScreen({
     <div className="flex flex-col items-center justify-center flex-1 gap-7 px-6 pb-6">
       {wasEnded && (
         <div className="w-full max-w-3xl border-b border-ys-border/60 pb-5 text-center lg:text-left">
-          <p className="text-xl font-semibold text-white/85 lg:text-2xl">You have skipped the chat</p>
+          <p className="text-xl font-semibold text-white/90 lg:text-2xl">You have skipped the chat</p>
           <button onClick={onReport} className="mt-3 rounded-lg bg-[#ff5252] px-4 py-2 text-sm font-bold text-white hover:bg-[#ff6262]">⚠ Report</button>
         </div>
       )}
       <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-        <Users size={32} className="text-white/30" />
+        <Users size={32} className="text-white/40" />
       </div>
 
       <div className="text-center space-y-1.5">
@@ -198,7 +198,7 @@ function DesktopChatExperience({ phase, partnerName, partnerOnline, messageList,
     />
     {searching ? <div className="desktop-state-search">
       <div className="relative flex h-20 w-20 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full border border-primary/40"/><span className="absolute inset-3 rounded-full border border-primary"/><Users size={28} className="text-primary"/></div>
-      <h2 className="text-lg font-bold">Finding someone to chat with</h2><p className="text-sm text-white/65">Hang tight — we’re looking for your next conversation.</p>
+      <h2 className="text-lg font-bold">Finding someone to chat with</h2><p className="text-sm text-white/60">Hang tight — we’re looking for your next conversation.</p>
       <button onClick={onCancel} className="desktop-state-action" data-variant="secondary">Cancel search</button>
     </div> : <>
       <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar px-3 py-4">
@@ -557,9 +557,9 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
       <ReferenceModal isOpen={isReportOpen} title={`Report @${partnerName || lastPartnerName || 'Stranger'}`} onClose={() => setIsReportOpen(false)} dialogClassName="lg:max-w-[min(62vw,1200px)] lg:p-9">
         <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
-        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl"><option value="" className="bg-ys-panel">Select reason</option><option value="harassment" className="bg-ys-panel">Harassment</option><option value="spam" className="bg-ys-panel">Spam</option><option value="inappropriate" className="bg-ys-panel">Inappropriate content</option><option value="other" className="bg-ys-panel">Other</option></select>
+        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-ys-border/60 bg-ys-deep px-5 py-4 text-base text-white outline-none transition-colors focus:border-ys-neon lg:text-xl"><option value="" className="bg-ys-panel">Select reason</option><option value="harassment" className="bg-ys-panel">Harassment</option><option value="spam" className="bg-ys-panel">Spam</option><option value="inappropriate" className="bg-ys-panel">Inappropriate content</option><option value="other" className="bg-ys-panel">Other</option></select>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
-        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell Us More About The Issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
+        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell Us More About The Issue" className="min-h-36 w-full resize-y rounded-2xl border border-ys-border/60 bg-ys-deep px-5 py-4 text-base text-white outline-none transition-colors focus:border-ys-neon placeholder:text-ys-muted lg:min-h-48 lg:text-xl" />
         <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
       </ReferenceModal>
       {mediaPreview}
@@ -695,7 +695,7 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
       <ReferenceModal isOpen={isReportOpen} title={`Report @${partnerName || lastPartnerName || 'Stranger'}`} onClose={() => setIsReportOpen(false)} dialogClassName="lg:max-w-[min(62vw,1200px)] lg:p-9">
         <p className="mb-8 text-center text-base text-white/80 lg:text-2xl">Please select the reason that best describes your problem.</p>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Reason</label>
-        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none lg:text-xl">
+        <select value={reportReason} onChange={event => setReportReason(event.target.value)} className="mb-6 w-full rounded-2xl border border-ys-border/60 bg-ys-deep px-5 py-4 text-base text-white outline-none transition-colors focus:border-ys-neon lg:text-xl">
           <option value="" className="bg-ys-panel">Select reason</option>
           <option value="harassment" className="bg-ys-panel">Harassment</option>
           <option value="spam" className="bg-ys-panel">Spam</option>
@@ -703,7 +703,7 @@ export default function Chat({ embedded = false, initialQueueParams, onExit }: C
           <option value="other" className="bg-ys-panel">Other</option>
         </select>
         <label className="mb-3 block text-base font-semibold text-white lg:text-2xl">Description</label>
-        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell us more about the issue" className="min-h-36 w-full resize-y rounded-2xl border border-white/20 bg-white/15 px-5 py-4 text-base text-white outline-none placeholder:text-white/40 lg:min-h-48 lg:text-xl" />
+        <textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} placeholder="Tell us more about the issue" className="min-h-36 w-full resize-y rounded-2xl border border-ys-border/60 bg-ys-deep px-5 py-4 text-base text-white outline-none transition-colors focus:border-ys-neon placeholder:text-ys-muted lg:min-h-48 lg:text-xl" />
         <div className="mt-6 flex justify-end"><ReferenceButton disabled={!reportReason || menuAction === 'reporting'} onClick={() => void handleReport()} className="px-7 py-3 text-sm">{menuAction === 'reporting' ? 'Sending...' : 'Submit report'}</ReferenceButton></div>
       </ReferenceModal>
 

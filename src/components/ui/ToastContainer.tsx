@@ -26,7 +26,7 @@ export function ToastContainer() {
             <UserPlus size={18} className="text-primary shrink-0" />
           )}
           <span className="flex-1 min-w-0">{toast.message}</span>
-          <X size={14} className="text-white/30 shrink-0" />
+          <X size={14} className="text-white/40 shrink-0" />
         </div>
       ))}
     </div>

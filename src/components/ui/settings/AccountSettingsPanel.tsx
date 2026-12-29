@@ -23,7 +23,7 @@ export function AccountSettingsPanel() {
       <div>
         <p className="text-white font-bold mb-2">Signed in as</p>
         <div className="bg-ys-wine rounded-2xl px-4 py-3">
-          <p className="text-white/70 text-sm">{signInMethod}</p>
+          <p className="text-white/75 text-sm">{signInMethod}</p>
         </div>
       </div>
 

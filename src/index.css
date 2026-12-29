@@ -47,6 +47,14 @@
     background-color: rgb(var(--ys-bg));
   }
 
+  /* One keyboard-focus treatment for every control (mouse clicks don't show it). */
+  :where(button, a, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid rgb(var(--ys-ring));
+    outline-offset: 2px;
+  }
+
+  ::placeholder { color: rgb(var(--ys-muted)); opacity: 1; }
+
   body {
     @apply bg-background text-text-primary font-sans antialiased;
     background: radial-gradient(circle at top right, rgb(var(--ys-wine)) 0%, rgb(var(--ys-bg)) 45%);

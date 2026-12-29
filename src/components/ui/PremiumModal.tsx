@@ -24,20 +24,20 @@ export function PremiumModal({ isOpen, onClose }: PremiumModalProps) {
         <h3 className="text-center text-3xl font-semibold">Pick a plan</h3>
         <p className="mt-5 text-center text-xl text-white/90">Choose what works best for you</p>
         <div className="mx-auto mt-12 flex w-fit rounded-xl bg-ys-raised p-2 text-xl">
-          <button onClick={() => setYearly(false)} className={`rounded-md px-3 py-2 ${!yearly ? 'bg-ys-header text-white' : 'text-white/55'}`}>Monthly</button>
-          <button onClick={() => setYearly(true)} className={`rounded-md px-3 py-2 ${yearly ? 'bg-ys-header text-white' : 'text-white/55'}`}>✧ yearly <span className="rounded bg-ys-header px-1.5 py-0.5 text-white">16% off</span></button>
+          <button onClick={() => setYearly(false)} className={`rounded-md px-3 py-2 ${!yearly ? 'bg-ys-header text-white' : 'text-white/60'}`}>Monthly</button>
+          <button onClick={() => setYearly(true)} className={`rounded-md px-3 py-2 ${yearly ? 'bg-ys-header text-white' : 'text-white/60'}`}>✧ yearly <span className="rounded bg-ys-header px-1.5 py-0.5 text-white">16% off</span></button>
         </div>
         <div className="mt-12 space-y-8">
           {plans.map((plan, index) => {
             const price = yearly ? (plan.monthly * 10).toFixed(2) : plan.monthly.toFixed(2);
-            return <section key={plan.name} className={`rounded-[24px] bg-ys-raised p-4 sm:p-6 ${plan.featured ? 'border-2 border-ys-accent shadow-[0_0_12px_#e31865]' : ''}`}>
+            return <section key={plan.name} className={`rounded-[24px] bg-ys-raised p-4 sm:p-6 ${plan.featured ? 'border-2 border-ys-accent shadow-glow-primary' : ''}`}>
               <h4 className="text-2xl font-bold text-ys-ring">{plan.name}</h4>
               <p className="mt-4 text-4xl font-bold">${price}<span className="text-3xl font-normal">/{yearly ? 'year' : 'month'}</span></p>
-              <p className="mt-2 text-white/85">Billed {yearly ? 'yearly' : 'monthly'}</p>
+              <p className="mt-2 text-white/90">Billed {yearly ? 'yearly' : 'monthly'}</p>
               <button onClick={onClose} className="mt-8 w-full rounded-md bg-ys-accent py-3 text-2xl font-semibold hover:bg-ys-accent">Subscribe</button>
               <p className="mt-5 text-lg text-white/90">switch to {yearly ? 'monthly' : 'yearly'} billing {yearly ? '' : 'save 16%'}</p>
               <button onClick={() => setOpenPlan(openPlan === index ? null : index)} className="mt-6 flex w-full items-center justify-between text-left text-xl">what’s included ? <ChevronDown className={openPlan === index ? 'rotate-180' : ''} /></button>
-              {openPlan === index && <ul className="mt-3 space-y-1 border-t border-white/15 pt-3 text-white/85"><li>Gender matching</li><li>Priority matching queue</li><li>Premium profile badge</li></ul>}
+              {openPlan === index && <ul className="mt-3 space-y-1 border-t border-white/15 pt-3 text-white/90"><li>Gender matching</li><li>Priority matching queue</li><li>Premium profile badge</li></ul>}
             </section>;
           })}
         </div>

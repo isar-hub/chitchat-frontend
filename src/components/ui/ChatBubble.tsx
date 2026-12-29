@@ -74,12 +74,12 @@ export function ChatBubble({ type, message, imageUrl, videoUrl, viewOnce, viewed
       <EyeOff size={24} className="shrink-0 text-ys-icon" />
       <div className="text-sm leading-snug">
         {viewed ? (
-          <p className="text-white/55">Opened · this {mediaLabel} has disappeared</p>
+          <p className="text-white/60">Opened · this {mediaLabel} has disappeared</p>
         ) : isUser ? (
-          <p className="text-white/85">This {mediaLabel} will disappear after it's viewed</p>
+          <p className="text-white/90">This {mediaLabel} will disappear after it's viewed</p>
         ) : (
           <>
-            <p className="text-white/85">This {mediaLabel} will disappear after viewing</p>
+            <p className="text-white/90">This {mediaLabel} will disappear after viewing</p>
             <button onClick={() => setShowViewer(true)} className="mt-1 font-semibold text-ys-ring hover:text-white">
               Tap to view
             </button>
